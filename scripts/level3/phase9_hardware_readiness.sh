@@ -39,7 +39,7 @@ find_devbind() {
 }
 
 {
-    echo "PulseBook Level 3 Phase 9A - Physical NIC Readiness Report"
+    echo "PulseBook physical NIC readiness report"
     echo "Generated: $(date -Is)"
     echo "Host: $(hostname)"
     echo
@@ -263,7 +263,7 @@ find_devbind() {
         cat "${directory}/free_hugepages" 2>/dev/null || true
     done
 
-    section "12. Phase 9A Classification Checklist"
+    section "12. Hardware readiness checklist"
     echo "[ ] Wired Ethernet interface exists"
     echo "[ ] Ethernet interface maps to PCI BDF rather than unsupported USB-only path"
     echo "[ ] Exact vendor/device ID captured"

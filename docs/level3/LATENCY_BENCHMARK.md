@@ -1,4 +1,4 @@
-# PulseBook Level 3 Phase 6: Virtual DPDK Latency Benchmark
+# Ring PMD latency benchmark
 
 ## Benchmark Classification
 

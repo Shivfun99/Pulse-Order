@@ -8,7 +8,7 @@ OUT="${OUT_DIR}/dpdk_status_$(date +%Y%m%d_%H%M%S).txt"
 
 {
     echo "============================================================"
-    echo "PulseBook Level 3 - DPDK Status Report"
+    echo "PulseBook DPDK status report"
     echo "============================================================"
     echo "Generated: $(date -Is)"
     echo

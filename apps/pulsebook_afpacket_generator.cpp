@@ -283,7 +283,7 @@ int main(int argc, char** argv) {
     }
 
     std::printf("============================================================\n");
-    std::printf("PulseBook Level 3 Phase 9B - Raw Packet Generator\n");
+    std::printf("PulseBook - Raw Packet Generator\n");
     std::printf("============================================================\n");
     std::printf("Interface:                 %s\n", interface_name);
     std::printf("Market packets sent:       11\n");

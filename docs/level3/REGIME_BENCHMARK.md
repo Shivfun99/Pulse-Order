@@ -1,4 +1,4 @@
-# PulseBook Level 3 Phase 8: Regime-Specific Virtual DPDK Benchmark
+# Ring PMD regime benchmarks
 
 ## Purpose
 

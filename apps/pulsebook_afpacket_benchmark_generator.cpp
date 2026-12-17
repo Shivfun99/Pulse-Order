@@ -15,60 +15,16 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include "pulsebook/bench/benchmark_support.hpp"
 #include "pulsebook/wire/ethernet_frame.hpp"
 
 namespace {
 
+using pulsebook::bench::kWarmupEvents;
+using pulsebook::bench::kMeasuredEvents;
+
 inline constexpr const char* kDefaultInterface = "pb_peer";
 inline constexpr int kOrderTimeoutMs = 5000;
-inline constexpr std::size_t kWarmupOrders = 100'000;
-inline constexpr std::size_t kMeasuredOrders = 1'000'000;
-
-pulsebook::wire::EthernetEnvelope market_envelope() noexcept {
-    pulsebook::wire::EthernetEnvelope envelope{};
-
-    envelope.destination = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x20},
-    };
-
-    envelope.source = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x10},
-    };
-
-    return envelope;
-}
-
-pulsebook::wire::MarketDataMessage make_message(
-    const std::uint32_t sequence_number,
-    const pulsebook::wire::Side side,
-    const std::uint16_t level,
-    const std::int64_t price_ticks,
-    const std::uint32_t quantity) noexcept {
-    pulsebook::wire::MarketDataMessage message{};
-
-    message.sequence_number = sequence_number;
-    message.exchange_timestamp_ns =
-        static_cast<std::uint64_t>(sequence_number) * 1000ULL;
-    message.instrument_id = 77;
-    message.price_ticks = price_ticks;
-    message.quantity = quantity;
-    message.side = side;
-    message.action = pulsebook::wire::UpdateAction::modify;
-    message.level = level;
-    message.source_flags = 0;
-
-    return message;
-}
 
 bool send_market_message(
     const int socket_fd,
@@ -77,7 +33,7 @@ bool send_market_message(
     pulsebook::wire::EthernetFrame frame{};
 
     if (!pulsebook::wire::encode_market_data_frame(
-            market_envelope(),
+            pulsebook::bench::make_market_envelope(),
             message,
             frame)) {
         return false;
@@ -165,7 +121,7 @@ bool send_trigger_and_validate_order(
     if (!send_market_message(
             socket_fd,
             destination,
-            make_message(
+            pulsebook::bench::make_message(
                 sequence_number,
                 pulsebook::wire::Side::buy,
                 0,
@@ -233,7 +189,7 @@ int main(int argc, char** argv) {
     destination.sll_ifindex = static_cast<int>(interface_index);
     destination.sll_halen = 6;
 
-    const auto envelope = market_envelope();
+    const auto envelope = pulsebook::bench::make_market_envelope();
 
     for (std::size_t index = 0;
          index < envelope.destination.size();
@@ -249,7 +205,7 @@ int main(int argc, char** argv) {
         if (!send_market_message(
                 socket_fd,
                 destination,
-                make_message(
+                pulsebook::bench::make_message(
                     sequence_number++,
                     pulsebook::wire::Side::sell,
                     level,
@@ -267,7 +223,7 @@ int main(int argc, char** argv) {
         if (!send_market_message(
                 socket_fd,
                 destination,
-                make_message(
+                pulsebook::bench::make_message(
                     sequence_number++,
                     pulsebook::wire::Side::buy,
                     level,
@@ -282,16 +238,16 @@ int main(int argc, char** argv) {
     }
 
     std::printf("============================================================\n");
-    std::printf("PulseBook Level 3 Phase 9C - AF_PACKET Generator\n");
+    std::printf("PulseBook - AF_PACKET Generator\n");
     std::printf("============================================================\n");
     std::printf("Interface:                 %s\n", interface_name);
     std::printf("Seed market packets sent:  10\n");
-    std::printf("Warmup orders to request:  %zu\n", kWarmupOrders);
-    std::printf("Measured orders to request:%zu\n", kMeasuredOrders);
+    std::printf("Warmup orders to request:  %zu\n", kWarmupEvents);
+    std::printf("Measured orders to request:%zu\n", kMeasuredEvents);
     std::fflush(stdout);
 
     for (std::size_t event = 0;
-         event < kWarmupOrders;
+         event < kWarmupEvents;
          ++event) {
         if (!send_trigger_and_validate_order(
                 socket_fd,
@@ -308,11 +264,11 @@ int main(int argc, char** argv) {
     }
 
     std::printf("Warmup completed:           %zu orders validated\n",
-                kWarmupOrders);
+                kWarmupEvents);
     std::fflush(stdout);
 
     for (std::size_t event = 0;
-         event < kMeasuredOrders;
+         event < kMeasuredEvents;
          ++event) {
         if (!send_trigger_and_validate_order(
                 socket_fd,
@@ -330,15 +286,15 @@ int main(int argc, char** argv) {
         if ((event + 1) % 100'000 == 0) {
             std::printf("Validated measured orders: %zu / %zu\n",
                         event + 1,
-                        kMeasuredOrders);
+                        kMeasuredEvents);
             std::fflush(stdout);
         }
     }
 
     std::printf("\nGenerator result:\n");
     std::printf("  Seed market packets:      10\n");
-    std::printf("  Warmup orders validated:  %zu\n", kWarmupOrders);
-    std::printf("  Measured orders validated:%zu\n", kMeasuredOrders);
+    std::printf("  Warmup orders validated:  %zu\n", kWarmupEvents);
+    std::printf("  Measured orders validated:%zu\n", kMeasuredEvents);
     std::printf("  Validation failures:      0\n");
     std::printf("\nStatus:                    OK\n");
 

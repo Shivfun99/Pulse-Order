@@ -5,6 +5,7 @@ cmake-build-*/
 
 # Diagnostics produced during local experiments
 diagnostics/
+results/local/
 
 # Compiler-generated files
 *.o

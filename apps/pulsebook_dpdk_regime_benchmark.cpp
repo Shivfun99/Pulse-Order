@@ -14,15 +14,21 @@
 
 #include "pulsebook/dpdk/dpdk_latency_recorder.hpp"
 #include "pulsebook/dpdk/engine_wire_adapter.hpp"
-#include "pulsebook/dpdk/latency_virtual_link.hpp"
+#include "pulsebook/dpdk/benchmark_support.hpp"
 #include "pulsebook/engine/trading_engine.hpp"
 #include "pulsebook/wire/ethernet_frame.hpp"
 
 namespace {
 
-inline constexpr std::size_t kTimerOverheadSamples = 100'000;
-inline constexpr std::size_t kWarmupEventsPerRegime = 100'000;
-inline constexpr std::size_t kMeasuredEventsPerRegime = 1'000'000;
+using pulsebook::bench::kTimerOverheadSamples;
+using pulsebook::bench::kWarmupEvents;
+using pulsebook::bench::kMeasuredEvents;
+using pulsebook::bench::make_engine_config;
+using pulsebook::bench::make_market_envelope;
+using pulsebook::bench::make_order_envelope;
+using pulsebook::bench::make_message;
+using pulsebook::bench::print_summary;
+using pulsebook::dpdk::seed_balanced_book;
 
 enum class Regime : std::uint8_t {
     no_signal = 0,
@@ -38,99 +44,13 @@ struct RegimeCounters {
     std::uint64_t failures{};
 };
 
-pulsebook::EngineConfig make_engine_config() noexcept {
-    pulsebook::EngineConfig config{};
-
-    config.instrument_id = 77;
-    config.strategy.imbalance_threshold_bps = 6000;
-    config.strategy.order_quantity = 10;
-
-    config.risk.max_order_quantity = 100;
-    config.risk.max_absolute_position = 100'000'000;
-    config.risk.max_notional_ticks = 15'000'000'000'000ULL;
-    config.risk.max_outstanding_orders = 64;
-
-    return config;
-}
-
-pulsebook::wire::EthernetEnvelope make_market_envelope() noexcept {
-    pulsebook::wire::EthernetEnvelope envelope{};
-
-    envelope.destination = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x20},
-    };
-
-    envelope.source = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x10},
-    };
-
-    return envelope;
-}
-
-pulsebook::wire::EthernetEnvelope make_order_envelope() noexcept {
-    pulsebook::wire::EthernetEnvelope envelope{};
-
-    envelope.destination = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x10},
-    };
-
-    envelope.source = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x20},
-    };
-
-    return envelope;
-}
-
-pulsebook::wire::MarketDataMessage make_market_message(
-    const std::uint32_t sequence_number,
-    const pulsebook::wire::Side side,
-    const std::uint16_t level,
-    const std::int64_t price_ticks,
-    const std::uint32_t quantity) noexcept {
-    pulsebook::wire::MarketDataMessage message{};
-
-    message.sequence_number = sequence_number;
-    message.wire_flags = 0;
-    message.exchange_timestamp_ns =
-        static_cast<std::uint64_t>(sequence_number) * 1000ULL;
-    message.instrument_id = 77;
-    message.price_ticks = price_ticks;
-    message.quantity = quantity;
-    message.side = side;
-    message.action = pulsebook::wire::UpdateAction::modify;
-    message.level = level;
-    message.source_flags = 0;
-
-    return message;
-}
-
 pulsebook::wire::MarketDataMessage make_regime_message(
     const Regime regime,
     const std::uint32_t sequence_number,
     const std::size_t event_index) noexcept {
     switch (regime) {
         case Regime::no_signal:
-            return make_market_message(
+            return make_message(
                 sequence_number,
                 pulsebook::wire::Side::buy,
                 0,
@@ -138,7 +58,7 @@ pulsebook::wire::MarketDataMessage make_regime_message(
                 static_cast<std::uint32_t>(10U + (event_index & 1U)));
 
         case Regime::buy:
-            return make_market_message(
+            return make_message(
                 sequence_number,
                 pulsebook::wire::Side::buy,
                 0,
@@ -146,7 +66,7 @@ pulsebook::wire::MarketDataMessage make_regime_message(
                 static_cast<std::uint32_t>(1000U + (event_index & 1U)));
 
         case Regime::sell:
-            return make_market_message(
+            return make_message(
                 sequence_number,
                 pulsebook::wire::Side::sell,
                 0,
@@ -155,135 +75,6 @@ pulsebook::wire::MarketDataMessage make_regime_message(
     }
 
     return {};
-}
-
-bool seed_balanced_book(
-    pulsebook::dpdk::LatencyVirtualLink& link,
-    pulsebook::TradingEngine<64>& engine,
-    std::uint32_t& sequence_number) noexcept {
-    const auto envelope = make_market_envelope();
-
-    for (std::uint16_t level = 0; level < 5; ++level) {
-        const auto message = make_market_message(
-            sequence_number++,
-            pulsebook::wire::Side::sell,
-            level,
-            100100 + level,
-            10);
-
-        pulsebook::wire::EthernetFrame frame{};
-
-        if (!pulsebook::wire::encode_market_data_frame(
-                envelope,
-                message,
-                frame) ||
-            !link.inject_market_frame(frame)) {
-            return false;
-        }
-
-        rte_mbuf* packet{};
-
-        if (!link.receive_engine_packet(packet)) {
-            return false;
-        }
-
-        const auto* data =
-            rte_pktmbuf_mtod(packet, const std::byte*);
-
-        const auto bytes = std::span<const std::byte>(
-            data,
-            static_cast<std::size_t>(rte_pktmbuf_data_len(packet)));
-
-        pulsebook::wire::EthernetEnvelope decoded_envelope{};
-        pulsebook::wire::MarketDataMessage decoded_message{};
-
-        const auto decode_result =
-            pulsebook::wire::decode_market_data_frame(
-                bytes,
-                decoded_envelope,
-                decoded_message);
-
-        rte_pktmbuf_free(packet);
-
-        if (decode_result != pulsebook::wire::FrameDecodeError::none) {
-            return false;
-        }
-
-        pulsebook::MarketUpdate update{};
-
-        if (!pulsebook::dpdk::EngineWireAdapter::to_market_update(
-                decoded_message,
-                update)) {
-            return false;
-        }
-
-        if (engine.on_market_update(update).status !=
-            pulsebook::EngineStatus::no_order) {
-            return false;
-        }
-    }
-
-    for (std::uint16_t level = 0; level < 5; ++level) {
-        const auto message = make_market_message(
-            sequence_number++,
-            pulsebook::wire::Side::buy,
-            level,
-            100000 - level,
-            10);
-
-        pulsebook::wire::EthernetFrame frame{};
-
-        if (!pulsebook::wire::encode_market_data_frame(
-                envelope,
-                message,
-                frame) ||
-            !link.inject_market_frame(frame)) {
-            return false;
-        }
-
-        rte_mbuf* packet{};
-
-        if (!link.receive_engine_packet(packet)) {
-            return false;
-        }
-
-        const auto* data =
-            rte_pktmbuf_mtod(packet, const std::byte*);
-
-        const auto bytes = std::span<const std::byte>(
-            data,
-            static_cast<std::size_t>(rte_pktmbuf_data_len(packet)));
-
-        pulsebook::wire::EthernetEnvelope decoded_envelope{};
-        pulsebook::wire::MarketDataMessage decoded_message{};
-
-        const auto decode_result =
-            pulsebook::wire::decode_market_data_frame(
-                bytes,
-                decoded_envelope,
-                decoded_message);
-
-        rte_pktmbuf_free(packet);
-
-        if (decode_result != pulsebook::wire::FrameDecodeError::none) {
-            return false;
-        }
-
-        pulsebook::MarketUpdate update{};
-
-        if (!pulsebook::dpdk::EngineWireAdapter::to_market_update(
-                decoded_message,
-                update)) {
-            return false;
-        }
-
-        if (engine.on_market_update(update).status !=
-            pulsebook::EngineStatus::no_order) {
-            return false;
-        }
-    }
-
-    return true;
 }
 
 bool validate_order(
@@ -318,7 +109,7 @@ bool validate_order(
 }
 
 bool run_regime_iteration(
-    pulsebook::dpdk::LatencyVirtualLink& link,
+    pulsebook::dpdk::VirtualLink& link,
     pulsebook::TradingEngine<64>& engine,
     const Regime regime,
     const std::size_t event_index,
@@ -505,21 +296,8 @@ const char* regime_name(const Regime regime) noexcept {
     return "UNKNOWN";
 }
 
-void print_summary(
-    const Regime regime,
-    const pulsebook::dpdk::LatencySummary& summary) {
-    std::printf("%s:\n", regime_name(regime));
-    std::printf("  Samples:              %zu\n", summary.samples);
-    std::printf("  Mean latency:         %.3f ns\n", summary.mean_ns);
-    std::printf("  p50 latency:          %.3f ns\n", summary.p50_ns);
-    std::printf("  p95 latency:          %.3f ns\n", summary.p95_ns);
-    std::printf("  p99 latency:          %.3f ns\n", summary.p99_ns);
-    std::printf("  p99.9 latency:        %.3f ns\n", summary.p999_ns);
-    std::printf("  Maximum latency:      %.3f ns\n", summary.maximum_ns);
-}
-
 bool benchmark_regime(
-    pulsebook::dpdk::LatencyVirtualLink& link,
+    pulsebook::dpdk::VirtualLink& link,
     const Regime regime,
     const std::uint64_t tsc_hz,
     pulsebook::dpdk::LatencySummary& output_summary,
@@ -541,13 +319,13 @@ bool benchmark_regime(
     }
 
     for (std::size_t event = 0;
-         event < kWarmupEventsPerRegime;
+         event < kWarmupEvents;
          ++event) {
         std::uint64_t unused_cycles{};
 
         const bool validate =
             regime != Regime::no_signal &&
-            (event == 0 || event + 1 == kWarmupEventsPerRegime);
+            (event == 0 || event + 1 == kWarmupEvents);
 
         if (!run_regime_iteration(
                 link,
@@ -564,17 +342,17 @@ bool benchmark_regime(
     }
 
     pulsebook::dpdk::DpdkLatencyRecorder recorder(
-        kMeasuredEventsPerRegime,
+        kMeasuredEvents,
         tsc_hz);
 
     for (std::size_t event = 0;
-         event < kMeasuredEventsPerRegime;
+         event < kMeasuredEvents;
          ++event) {
         std::uint64_t cycles{};
 
         const bool validate =
             regime != Regime::no_signal &&
-            (event == 0 || event + 1 == kMeasuredEventsPerRegime);
+            (event == 0 || event + 1 == kMeasuredEvents);
 
         if (!run_regime_iteration(
                 link,
@@ -601,7 +379,7 @@ int main(int argc, char** argv) {
     if (rte_eal_init(argc, argv) < 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 8 failure: EAL initialization failed\n");
+            "PulseBook error: EAL initialization failed\n");
         return EXIT_FAILURE;
     }
 
@@ -610,7 +388,7 @@ int main(int argc, char** argv) {
     if (tsc_hz == 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 8 failure: invalid TSC frequency\n");
+            "PulseBook error: invalid TSC frequency\n");
         rte_eal_cleanup();
         return EXIT_FAILURE;
     }
@@ -641,15 +419,15 @@ int main(int argc, char** argv) {
     RegimeCounters buy_counters{};
     RegimeCounters sell_counters{};
 
-    pulsebook::dpdk::LatencyLinkStatistics virtual_stats{};
+    pulsebook::dpdk::VirtualLinkStatistics virtual_stats{};
 
     {
-        pulsebook::dpdk::LatencyVirtualLink link{};
+        pulsebook::dpdk::VirtualLink link{};
 
         if (!link.initialize()) {
             std::fprintf(
                 stderr,
-                "PulseBook Phase 8 failure: virtual DPDK link initialization failed: %s\n",
+                "PulseBook error: virtual DPDK link initialization failed: %s\n",
                 rte_strerror(rte_errno));
             success = false;
         }
@@ -663,7 +441,7 @@ int main(int argc, char** argv) {
                 no_signal_counters)) {
             std::fprintf(
                 stderr,
-                "PulseBook Phase 8 failure: NO_SIGNAL benchmark failed\n");
+                "PulseBook error: NO_SIGNAL benchmark failed\n");
             success = false;
         }
 
@@ -676,7 +454,7 @@ int main(int argc, char** argv) {
                 buy_counters)) {
             std::fprintf(
                 stderr,
-                "PulseBook Phase 8 failure: BUY benchmark failed\n");
+                "PulseBook error: BUY benchmark failed\n");
             success = false;
         }
 
@@ -689,7 +467,7 @@ int main(int argc, char** argv) {
                 sell_counters)) {
             std::fprintf(
                 stderr,
-                "PulseBook Phase 8 failure: SELL benchmark failed\n");
+                "PulseBook error: SELL benchmark failed\n");
             success = false;
         }
 
@@ -702,7 +480,7 @@ int main(int argc, char** argv) {
         const auto overhead_summary = timer_overhead.summarize();
 
         std::printf("============================================================\n");
-        std::printf("PulseBook Level 3 Phase 8 - Regime Latency Benchmark\n");
+        std::printf("PulseBook - Regime Latency Benchmark\n");
         std::printf("============================================================\n");
         std::printf("DPDK version:             %s\n", rte_version());
         std::printf("Main lcore:               %u\n", rte_lcore_id());
@@ -713,9 +491,9 @@ int main(int argc, char** argv) {
         std::printf("Frame size:               %zu bytes\n",
                     pulsebook::wire::kEthernetFrameBytesWithoutFcs);
         std::printf("Warmup per regime:        %zu\n",
-                    kWarmupEventsPerRegime);
+                    kWarmupEvents);
         std::printf("Measured per regime:      %zu\n",
-                    kMeasuredEventsPerRegime);
+                    kMeasuredEvents);
         std::printf("\n");
 
         std::printf("Timing boundaries:\n");
@@ -724,21 +502,14 @@ int main(int argc, char** argv) {
         std::printf("  SELL:      RX returned -> outbound SELL TX accepted\n");
         std::printf("\n");
 
-        std::printf("Timer read overhead:\n");
-        std::printf("  Samples:              %zu\n", overhead_summary.samples);
-        std::printf("  Mean latency:         %.3f ns\n", overhead_summary.mean_ns);
-        std::printf("  p50 latency:          %.3f ns\n", overhead_summary.p50_ns);
-        std::printf("  p95 latency:          %.3f ns\n", overhead_summary.p95_ns);
-        std::printf("  p99 latency:          %.3f ns\n", overhead_summary.p99_ns);
-        std::printf("  p99.9 latency:        %.3f ns\n", overhead_summary.p999_ns);
-        std::printf("  Maximum latency:      %.3f ns\n", overhead_summary.maximum_ns);
+        print_summary("Timer read overhead:", overhead_summary);
         std::printf("\n");
 
-        print_summary(Regime::no_signal, no_signal_summary);
+        print_summary(regime_name(Regime::no_signal), no_signal_summary);
         std::printf("\n");
-        print_summary(Regime::buy, buy_summary);
+        print_summary(regime_name(Regime::buy), buy_summary);
         std::printf("\n");
-        print_summary(Regime::sell, sell_summary);
+        print_summary(regime_name(Regime::sell), sell_summary);
         std::printf("\n");
 
         std::printf("Regime counters including warmup:\n");

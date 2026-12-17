@@ -355,7 +355,7 @@ int main(int argc, char** argv) {
     if (rte_eal_init(argc, argv) < 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 7 failure: EAL initialization failed\n");
+            "PulseBook error: EAL initialization failed\n");
         return EXIT_FAILURE;
     }
 
@@ -367,7 +367,7 @@ int main(int argc, char** argv) {
         if (!link.initialize()) {
             std::fprintf(
                 stderr,
-                "PulseBook Phase 7 failure: virtual link initialization failed: %s\n",
+                "PulseBook error: virtual link initialization failed: %s\n",
                 rte_strerror(rte_errno));
             success = false;
         } else {
@@ -475,13 +475,13 @@ int main(int argc, char** argv) {
             if (!counters_correct) {
                 std::fprintf(
                     stderr,
-                    "PulseBook Phase 7 failure: scenario counters are incorrect\n");
+                    "PulseBook error: scenario counters are incorrect\n");
                 success = false;
             }
 
             if (success) {
                 std::printf("============================================================\n");
-                std::printf("PulseBook Level 3 Phase 7 - DPDK Scenario Validation\n");
+                std::printf("PulseBook - DPDK Scenario Validation\n");
                 std::printf("============================================================\n");
                 std::printf("DPDK version:              %s\n", rte_version());
                 std::printf("Main lcore:                %u\n", rte_lcore_id());
