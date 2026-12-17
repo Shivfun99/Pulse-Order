@@ -14,15 +14,21 @@
 
 #include "pulsebook/dpdk/dpdk_latency_recorder.hpp"
 #include "pulsebook/dpdk/engine_wire_adapter.hpp"
-#include "pulsebook/dpdk/latency_virtual_link.hpp"
+#include "pulsebook/dpdk/benchmark_support.hpp"
 #include "pulsebook/engine/trading_engine.hpp"
 #include "pulsebook/wire/ethernet_frame.hpp"
 
 namespace {
 
-inline constexpr std::size_t kTimerOverheadSamples = 100'000;
-inline constexpr std::size_t kWarmupEvents = 100'000;
-inline constexpr std::size_t kMeasuredEvents = 1'000'000;
+using pulsebook::bench::kTimerOverheadSamples;
+using pulsebook::bench::kWarmupEvents;
+using pulsebook::bench::kMeasuredEvents;
+using pulsebook::bench::make_engine_config;
+using pulsebook::bench::make_market_envelope;
+using pulsebook::bench::make_order_envelope;
+using pulsebook::bench::make_message;
+using pulsebook::bench::print_summary;
+using pulsebook::dpdk::seed_balanced_book;
 
 struct BenchmarkCounters {
     std::uint64_t packets_received{};
@@ -30,208 +36,8 @@ struct BenchmarkCounters {
     std::uint64_t failures{};
 };
 
-pulsebook::wire::EthernetEnvelope make_market_envelope() noexcept {
-    pulsebook::wire::EthernetEnvelope envelope{};
-
-    envelope.destination = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x20},
-    };
-
-    envelope.source = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x10},
-    };
-
-    return envelope;
-}
-
-pulsebook::wire::EthernetEnvelope make_order_envelope() noexcept {
-    pulsebook::wire::EthernetEnvelope envelope{};
-
-    envelope.destination = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x10},
-    };
-
-    envelope.source = {
-        std::byte{0x02},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x00},
-        std::byte{0x20},
-    };
-
-    return envelope;
-}
-
-pulsebook::wire::MarketDataMessage make_message(
-    const std::uint32_t sequence,
-    const pulsebook::wire::Side side,
-    const std::uint16_t level,
-    const std::int64_t price_ticks,
-    const std::uint32_t quantity) noexcept {
-    pulsebook::wire::MarketDataMessage message{};
-
-    message.sequence_number = sequence;
-    message.wire_flags = 0;
-    message.exchange_timestamp_ns =
-        static_cast<std::uint64_t>(sequence) * 1000ULL;
-    message.instrument_id = 77;
-    message.price_ticks = price_ticks;
-    message.quantity = quantity;
-    message.side = side;
-    message.action = pulsebook::wire::UpdateAction::modify;
-    message.level = level;
-    message.source_flags = 0;
-
-    return message;
-}
-
-bool seed_balanced_book(
-    pulsebook::dpdk::LatencyVirtualLink& link,
-    pulsebook::TradingEngine<64>& engine,
-    std::uint32_t& sequence) noexcept {
-    const auto envelope = make_market_envelope();
-
-    for (std::uint16_t level = 0; level < 5; ++level) {
-        const auto wire_message = make_message(
-            sequence++,
-            pulsebook::wire::Side::sell,
-            level,
-            100100 + level,
-            10);
-
-        pulsebook::wire::EthernetFrame frame{};
-
-        if (!pulsebook::wire::encode_market_data_frame(
-                envelope,
-                wire_message,
-                frame) ||
-            !link.inject_market_frame(frame)) {
-            return false;
-        }
-
-        rte_mbuf* packet{};
-
-        if (!link.receive_engine_packet(packet)) {
-            return false;
-        }
-
-        const auto* data =
-            rte_pktmbuf_mtod(packet, const std::byte*);
-
-        const auto bytes = std::span<const std::byte>(
-            data,
-            static_cast<std::size_t>(rte_pktmbuf_data_len(packet)));
-
-        pulsebook::wire::EthernetEnvelope decoded_envelope{};
-        pulsebook::wire::MarketDataMessage decoded_message{};
-
-        const auto decode_result =
-            pulsebook::wire::decode_market_data_frame(
-                bytes,
-                decoded_envelope,
-                decoded_message);
-
-        rte_pktmbuf_free(packet);
-
-        if (decode_result != pulsebook::wire::FrameDecodeError::none) {
-            return false;
-        }
-
-        pulsebook::MarketUpdate update{};
-
-        if (!pulsebook::dpdk::EngineWireAdapter::to_market_update(
-                decoded_message,
-                update)) {
-            return false;
-        }
-
-        if (engine.on_market_update(update).status !=
-            pulsebook::EngineStatus::no_order) {
-            return false;
-        }
-    }
-
-    for (std::uint16_t level = 0; level < 5; ++level) {
-        const auto wire_message = make_message(
-            sequence++,
-            pulsebook::wire::Side::buy,
-            level,
-            100000 - level,
-            10);
-
-        pulsebook::wire::EthernetFrame frame{};
-
-        if (!pulsebook::wire::encode_market_data_frame(
-                envelope,
-                wire_message,
-                frame) ||
-            !link.inject_market_frame(frame)) {
-            return false;
-        }
-
-        rte_mbuf* packet{};
-
-        if (!link.receive_engine_packet(packet)) {
-            return false;
-        }
-
-        const auto* data =
-            rte_pktmbuf_mtod(packet, const std::byte*);
-
-        const auto bytes = std::span<const std::byte>(
-            data,
-            static_cast<std::size_t>(rte_pktmbuf_data_len(packet)));
-
-        pulsebook::wire::EthernetEnvelope decoded_envelope{};
-        pulsebook::wire::MarketDataMessage decoded_message{};
-
-        const auto decode_result =
-            pulsebook::wire::decode_market_data_frame(
-                bytes,
-                decoded_envelope,
-                decoded_message);
-
-        rte_pktmbuf_free(packet);
-
-        if (decode_result != pulsebook::wire::FrameDecodeError::none) {
-            return false;
-        }
-
-        pulsebook::MarketUpdate update{};
-
-        if (!pulsebook::dpdk::EngineWireAdapter::to_market_update(
-                decoded_message,
-                update)) {
-            return false;
-        }
-
-        if (engine.on_market_update(update).status !=
-            pulsebook::EngineStatus::no_order) {
-            return false;
-        }
-    }
-
-    return true;
-}
-
 bool run_order_iteration(
-    pulsebook::dpdk::LatencyVirtualLink& link,
+    pulsebook::dpdk::VirtualLink& link,
     pulsebook::TradingEngine<64>& engine,
     const pulsebook::wire::EthernetEnvelope& market_envelope,
     const pulsebook::wire::EthernetEnvelope& order_envelope,
@@ -405,26 +211,13 @@ bool run_order_iteration(
     return true;
 }
 
-void print_summary(
-    const char* label,
-    const pulsebook::dpdk::LatencySummary& summary) {
-    std::printf("%s\n", label);
-    std::printf("  Samples:              %zu\n", summary.samples);
-    std::printf("  Mean latency:         %.3f ns\n", summary.mean_ns);
-    std::printf("  p50 latency:          %.3f ns\n", summary.p50_ns);
-    std::printf("  p95 latency:          %.3f ns\n", summary.p95_ns);
-    std::printf("  p99 latency:          %.3f ns\n", summary.p99_ns);
-    std::printf("  p99.9 latency:        %.3f ns\n", summary.p999_ns);
-    std::printf("  Maximum latency:      %.3f ns\n", summary.maximum_ns);
-}
-
 }  // namespace
 
 int main(int argc, char** argv) {
     if (rte_eal_init(argc, argv) < 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 6 failure: EAL initialization failed\n");
+            "PulseBook error: EAL initialization failed\n");
         return EXIT_FAILURE;
     }
 
@@ -433,7 +226,7 @@ int main(int argc, char** argv) {
     if (tsc_hz == 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 6 failure: invalid TSC frequency\n");
+            "PulseBook error: invalid TSC frequency\n");
         rte_eal_cleanup();
         return EXIT_FAILURE;
     }
@@ -464,26 +257,16 @@ int main(int argc, char** argv) {
     BenchmarkCounters measured_counters{};
 
     {
-        pulsebook::dpdk::LatencyVirtualLink link{};
+        pulsebook::dpdk::VirtualLink link{};
 
         if (!link.initialize()) {
             std::fprintf(
                 stderr,
-                "PulseBook Phase 6 failure: virtual DPDK link initialization failed: %s\n",
+                "PulseBook error: virtual DPDK link initialization failed: %s\n",
                 rte_strerror(rte_errno));
             success = false;
         } else {
-            pulsebook::EngineConfig config{};
-            config.instrument_id = 77;
-            config.strategy.imbalance_threshold_bps = 6000;
-            config.strategy.order_quantity = 10;
-
-            config.risk.max_order_quantity = 100;
-            config.risk.max_absolute_position = 100'000'000;
-            config.risk.max_notional_ticks = 15'000'000'000'000ULL;
-            config.risk.max_outstanding_orders = 64;
-
-            pulsebook::TradingEngine<64> engine(config);
+            pulsebook::TradingEngine<64> engine(make_engine_config());
 
             std::uint32_t incoming_sequence = 1;
             std::uint32_t outbound_sequence = 1;
@@ -498,7 +281,7 @@ int main(int argc, char** argv) {
                     incoming_sequence)) {
                 std::fprintf(
                     stderr,
-                    "PulseBook Phase 6 failure: book seeding failed\n");
+                    "PulseBook error: book seeding failed\n");
                 success = false;
             }
 
@@ -557,7 +340,7 @@ int main(int argc, char** argv) {
                     latency_recorder.summarize();
 
                 std::printf("============================================================\n");
-                std::printf("PulseBook Level 3 Phase 6 - Virtual DPDK Latency Benchmark\n");
+                std::printf("PulseBook - Virtual DPDK Latency Benchmark\n");
                 std::printf("============================================================\n");
                 std::printf("DPDK version:             %s\n", rte_version());
                 std::printf("Main lcore:               %u\n", rte_lcore_id());

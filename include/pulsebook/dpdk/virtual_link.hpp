@@ -1,6 +1,5 @@
 #pragma once
 
-#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -48,30 +47,31 @@ public:
             return false;
         }
 
-        market_data_ring_ = rte_ring_create(
+        market_ring_ = rte_ring_create(
             kMarketDataRingName,
             kRingSize,
             static_cast<int>(rte_socket_id()),
             RING_F_SP_ENQ | RING_F_SC_DEQ);
 
-        if (market_data_ring_ == nullptr) {
+        if (market_ring_ == nullptr) {
             return false;
         }
 
-        outbound_order_ring_ = rte_ring_create(
+        order_ring_ = rte_ring_create(
             kOutboundOrderRingName,
             kRingSize,
             static_cast<int>(rte_socket_id()),
             RING_F_SP_ENQ | RING_F_SC_DEQ);
 
-        if (outbound_order_ring_ == nullptr) {
+        if (order_ring_ == nullptr) {
             return false;
         }
 
-        rte_ring* generator_rx[] = {outbound_order_ring_};
-        rte_ring* generator_tx[] = {market_data_ring_};
-        rte_ring* engine_rx[] = {market_data_ring_};
-        rte_ring* engine_tx[] = {outbound_order_ring_};
+        rte_ring* generator_rx[] = {order_ring_};
+        rte_ring* generator_tx[] = {market_ring_};
+
+        rte_ring* engine_rx[] = {market_ring_};
+        rte_ring* engine_tx[] = {order_ring_};
 
         const int generator_result = rte_eth_from_rings(
             kGeneratorPortName,
@@ -85,6 +85,9 @@ public:
             return false;
         }
 
+        generator_port_ = static_cast<std::uint16_t>(generator_result);
+        generator_created_ = true;
+
         const int engine_result = rte_eth_from_rings(
             kEnginePortName,
             engine_rx,
@@ -97,44 +100,96 @@ public:
             return false;
         }
 
-        generator_port_ = static_cast<std::uint16_t>(generator_result);
         engine_port_ = static_cast<std::uint16_t>(engine_result);
+        engine_created_ = true;
 
-        if (!configure_port(generator_port_) ||
-            !configure_port(engine_port_)) {
+        generator_started_ = configure_port(generator_port_);
+        if (!generator_started_) {
             return false;
         }
 
-        running_ = true;
+        engine_started_ = configure_port(engine_port_);
+        if (!engine_started_) {
+            return false;
+        }
         return true;
+    }
+
+    [[nodiscard]] rte_mempool* mempool() noexcept {
+        return pool_;
+    }
+
+    [[nodiscard]] bool inject_market_frame(
+        const wire::EthernetFrame& frame) noexcept {
+        rte_mbuf* packet = frame_to_mbuf(frame);
+
+        if (packet == nullptr) {
+            return false;
+        }
+
+        rte_mbuf* packets[] = {packet};
+
+        if (rte_eth_tx_burst(generator_port_, 0, packets, 1) != 1) {
+            rte_pktmbuf_free(packet);
+            return false;
+        }
+
+        return true;
+    }
+
+    [[nodiscard]] bool receive_engine_packet(
+        rte_mbuf*& packet) noexcept {
+        for (std::uint32_t attempt = 0;
+             attempt < kReceivePollAttempts;
+             ++attempt) {
+            rte_mbuf* packets[1]{};
+
+            if (rte_eth_rx_burst(engine_port_, 0, packets, 1) == 1) {
+                packet = packets[0];
+                return true;
+            }
+
+            rte_pause();
+        }
+
+        packet = nullptr;
+        return false;
+    }
+
+    [[nodiscard]] bool transmit_engine_packet(
+        rte_mbuf* packet) noexcept {
+        rte_mbuf* packets[] = {packet};
+
+        if (rte_eth_tx_burst(engine_port_, 0, packets, 1) != 1) {
+            rte_pktmbuf_free(packet);
+            return false;
+        }
+
+        return true;
+    }
+
+    [[nodiscard]] bool drain_generated_order(
+        wire::EthernetFrame& output) noexcept {
+        return receive_frame(generator_port_, output);
     }
 
     [[nodiscard]] bool send_generator_to_engine(
         const wire::EthernetFrame& frame) noexcept {
-        return transmit(generator_port_, frame);
+        return inject_market_frame(frame);
     }
 
-    [[nodiscard]] bool receive_at_engine(
-        wire::EthernetFrame& frame) noexcept {
-        return receive(engine_port_, frame);
+    [[nodiscard]] bool receive_at_engine(wire::EthernetFrame& frame) noexcept {
+        return receive_frame(engine_port_, frame);
     }
 
     [[nodiscard]] bool send_engine_to_generator(
         const wire::EthernetFrame& frame) noexcept {
-        return transmit(engine_port_, frame);
+        rte_mbuf* packet = frame_to_mbuf(frame);
+        return packet != nullptr && transmit_engine_packet(packet);
     }
 
-    [[nodiscard]] bool receive_at_generator(
-        wire::EthernetFrame& frame) noexcept {
-        return receive(generator_port_, frame);
-    }
-
-    [[nodiscard]] std::uint16_t generator_port() const noexcept {
-        return generator_port_;
-    }
-
-    [[nodiscard]] std::uint16_t engine_port() const noexcept {
-        return engine_port_;
+    [[nodiscard]] bool receive_at_generator(wire::EthernetFrame& frame) noexcept {
+        return drain_generated_order(frame);
     }
 
     [[nodiscard]] VirtualLinkStatistics statistics() const noexcept {
@@ -153,24 +208,17 @@ public:
     }
 
     void shutdown() noexcept {
-        if (running_) {
-            rte_eth_dev_stop(engine_port_);
-            rte_eth_dev_close(engine_port_);
+        close_port(engine_port_, engine_created_, engine_started_);
+        close_port(generator_port_, generator_created_, generator_started_);
 
-            rte_eth_dev_stop(generator_port_);
-            rte_eth_dev_close(generator_port_);
-
-            running_ = false;
+        if (order_ring_ != nullptr) {
+            rte_ring_free(order_ring_);
+            order_ring_ = nullptr;
         }
 
-        if (outbound_order_ring_ != nullptr) {
-            rte_ring_free(outbound_order_ring_);
-            outbound_order_ring_ = nullptr;
-        }
-
-        if (market_data_ring_ != nullptr) {
-            rte_ring_free(market_data_ring_);
-            market_data_ring_ = nullptr;
+        if (market_ring_ != nullptr) {
+            rte_ring_free(market_ring_);
+            market_ring_ = nullptr;
         }
 
         if (pool_ != nullptr) {
@@ -180,6 +228,40 @@ public:
     }
 
 private:
+    static void close_port(const std::uint16_t port_id,
+                           bool& created,
+                           bool& started) noexcept {
+        if (started) {
+            rte_eth_dev_stop(port_id);
+            started = false;
+        }
+        if (created) {
+            rte_eth_dev_close(port_id);
+            created = false;
+        }
+    }
+
+    [[nodiscard]] bool receive_frame(const std::uint16_t port_id,
+                                     wire::EthernetFrame& frame) noexcept {
+        for (std::uint32_t attempt = 0; attempt < kReceivePollAttempts; ++attempt) {
+            rte_mbuf* packets[1]{};
+            if (rte_eth_rx_burst(port_id, 0, packets, 1) != 1) {
+                rte_pause();
+                continue;
+            }
+
+            rte_mbuf* packet = packets[0];
+            const bool valid_size = rte_pktmbuf_data_len(packet) >= frame.size();
+            if (valid_size) {
+                const auto* data = rte_pktmbuf_mtod(packet, const std::byte*);
+                std::memcpy(frame.data(), data, frame.size());
+            }
+            rte_pktmbuf_free(packet);
+            return valid_size;
+        }
+        return false;
+    }
+
     [[nodiscard]] bool configure_port(
         const std::uint16_t port_id) noexcept {
         rte_eth_conf configuration{};
@@ -214,13 +296,12 @@ private:
         return rte_eth_dev_start(port_id) >= 0;
     }
 
-    [[nodiscard]] bool transmit(
-        const std::uint16_t port_id,
+    [[nodiscard]] rte_mbuf* frame_to_mbuf(
         const wire::EthernetFrame& frame) noexcept {
         rte_mbuf* packet = rte_pktmbuf_alloc(pool_);
 
         if (packet == nullptr) {
-            return false;
+            return nullptr;
         }
 
         void* destination = rte_pktmbuf_append(
@@ -229,70 +310,22 @@ private:
 
         if (destination == nullptr) {
             rte_pktmbuf_free(packet);
-            return false;
+            return nullptr;
         }
 
         std::memcpy(destination, frame.data(), frame.size());
-
-        rte_mbuf* packets[] = {packet};
-
-        if (rte_eth_tx_burst(port_id, 0, packets, 1) != 1) {
-            rte_pktmbuf_free(packet);
-            return false;
-        }
-
-        return true;
-    }
-
-    [[nodiscard]] bool receive(
-        const std::uint16_t port_id,
-        wire::EthernetFrame& frame) noexcept {
-        std::array<rte_mbuf*, kBurstSize> packets{};
-
-        for (std::uint32_t attempt = 0;
-             attempt < kReceivePollAttempts;
-             ++attempt) {
-            const std::uint16_t received = rte_eth_rx_burst(
-                port_id,
-                0,
-                packets.data(),
-                kBurstSize);
-
-            if (received == 0) {
-                rte_pause();
-                continue;
-            }
-
-            const rte_mbuf* first_packet = packets[0];
-
-            const bool valid_length =
-                rte_pktmbuf_data_len(first_packet) >= frame.size();
-
-            if (valid_length) {
-                const auto* data =
-                    rte_pktmbuf_mtod(first_packet, const std::byte*);
-
-                std::memcpy(frame.data(), data, frame.size());
-            }
-
-            for (std::uint16_t index = 0;
-                 index < received;
-                 ++index) {
-                rte_pktmbuf_free(packets[index]);
-            }
-
-            return valid_length;
-        }
-
-        return false;
+        return packet;
     }
 
     rte_mempool* pool_{};
-    rte_ring* market_data_ring_{};
-    rte_ring* outbound_order_ring_{};
+    rte_ring* market_ring_{};
+    rte_ring* order_ring_{};
     std::uint16_t generator_port_{};
     std::uint16_t engine_port_{};
-    bool running_{};
+    bool generator_created_{};
+    bool engine_created_{};
+    bool generator_started_{};
+    bool engine_started_{};
 };
 
 }  // namespace pulsebook::dpdk

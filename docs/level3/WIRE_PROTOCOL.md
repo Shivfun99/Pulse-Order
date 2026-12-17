@@ -1,4 +1,4 @@
-# PulseBook Level 3 Wire Protocol
+# PulseBook wire protocol
 
 ## Purpose
 

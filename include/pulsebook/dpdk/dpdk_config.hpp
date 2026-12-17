@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 namespace pulsebook::dpdk {
@@ -16,7 +15,6 @@ inline constexpr std::uint16_t kTxQueues = 1;
 inline constexpr std::uint16_t kRxDescriptors = 128;
 inline constexpr std::uint16_t kTxDescriptors = 128;
 
-inline constexpr std::uint16_t kBurstSize = 8;
 inline constexpr std::uint32_t kReceivePollAttempts = 100000;
 
 /*

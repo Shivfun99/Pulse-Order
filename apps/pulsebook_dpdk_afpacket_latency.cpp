@@ -18,9 +18,13 @@
 #include "pulsebook/dpdk/dpdk_latency_recorder.hpp"
 #include "pulsebook/dpdk/engine_wire_adapter.hpp"
 #include "pulsebook/engine/trading_engine.hpp"
+#include "pulsebook/bench/benchmark_support.hpp"
 #include "pulsebook/wire/ethernet_frame.hpp"
 
 namespace {
+
+using pulsebook::bench::kWarmupEvents;
+using pulsebook::bench::kMeasuredEvents;
 
 inline constexpr std::uint16_t kRxQueues = 1;
 inline constexpr std::uint16_t kTxQueues = 1;
@@ -33,8 +37,6 @@ inline constexpr std::uint16_t kDataRoomSize = 4096;
 inline constexpr const char* kMempoolName = "pb_almp";
 
 inline constexpr std::size_t kSeedPackets = 10;
-inline constexpr std::size_t kWarmupOrders = 100'000;
-inline constexpr std::size_t kMeasuredOrders = 1'000'000;
 inline constexpr std::uint64_t kTimeoutSeconds = 600;
 
 struct ProcessingCounters {
@@ -54,21 +56,6 @@ void print_port_error(const char* const operation,
         "%s failed: %s\n",
         operation,
         rte_strerror(result < 0 ? -result : result));
-}
-
-pulsebook::EngineConfig make_engine_config() noexcept {
-    pulsebook::EngineConfig config{};
-
-    config.instrument_id = 77;
-    config.strategy.imbalance_threshold_bps = 6000;
-    config.strategy.order_quantity = 10;
-
-    config.risk.max_order_quantity = 100;
-    config.risk.max_absolute_position = 100'000'000;
-    config.risk.max_notional_ticks = 15'000'000'000'000ULL;
-    config.risk.max_outstanding_orders = 64;
-
-    return config;
 }
 
 bool configure_port(const std::uint16_t port_id,
@@ -180,24 +167,13 @@ bool create_and_transmit_order(
     return true;
 }
 
-void print_latency_summary(
-    const pulsebook::dpdk::LatencySummary& summary) {
-    std::printf("  Samples:              %zu\n", summary.samples);
-    std::printf("  Mean latency:         %.3f ns\n", summary.mean_ns);
-    std::printf("  p50 latency:          %.3f ns\n", summary.p50_ns);
-    std::printf("  p95 latency:          %.3f ns\n", summary.p95_ns);
-    std::printf("  p99 latency:          %.3f ns\n", summary.p99_ns);
-    std::printf("  p99.9 latency:        %.3f ns\n", summary.p999_ns);
-    std::printf("  Maximum latency:      %.3f ns\n", summary.maximum_ns);
-}
-
 }  // namespace
 
 int main(int argc, char** argv) {
     if (rte_eal_init(argc, argv) < 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 9C failure: EAL initialization failed\n");
+            "PulseBook error: EAL initialization failed\n");
         return EXIT_FAILURE;
     }
 
@@ -206,7 +182,7 @@ int main(int argc, char** argv) {
     if (tsc_hz == 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 9C failure: invalid TSC frequency\n");
+            "PulseBook error: invalid TSC frequency\n");
         rte_eal_cleanup();
         return EXIT_FAILURE;
     }
@@ -216,7 +192,7 @@ int main(int argc, char** argv) {
     if (available_ports == 0) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 9C failure: no AF_PACKET DPDK port available\n");
+            "PulseBook error: no AF_PACKET DPDK port available\n");
         rte_eal_cleanup();
         return EXIT_FAILURE;
     }
@@ -234,7 +210,7 @@ int main(int argc, char** argv) {
     if (!found_port) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 9C failure: port enumeration failed\n");
+            "PulseBook error: port enumeration failed\n");
         rte_eal_cleanup();
         return EXIT_FAILURE;
     }
@@ -250,7 +226,7 @@ int main(int argc, char** argv) {
     if (mempool == nullptr) {
         std::fprintf(
             stderr,
-            "PulseBook Phase 9C failure: mempool creation failed: %s\n",
+            "PulseBook error: mempool creation failed: %s\n",
             rte_strerror(rte_errno));
         rte_eal_cleanup();
         return EXIT_FAILURE;
@@ -262,10 +238,10 @@ int main(int argc, char** argv) {
         return EXIT_FAILURE;
     }
 
-    pulsebook::TradingEngine<64> engine(make_engine_config());
+    pulsebook::TradingEngine<64> engine(pulsebook::bench::make_engine_config());
 
     pulsebook::dpdk::DpdkLatencyRecorder recorder(
-        kMeasuredOrders,
+        kMeasuredEvents,
         tsc_hz);
 
     ProcessingCounters counters{};
@@ -273,7 +249,7 @@ int main(int argc, char** argv) {
     bool success = true;
 
     std::printf("============================================================\n");
-    std::printf("PulseBook Level 3 Phase 9C - AF_PACKET Latency Engine\n");
+    std::printf("PulseBook - AF_PACKET Latency Engine\n");
     std::printf("============================================================\n");
     std::printf("DPDK version:              %s\n", rte_version());
     std::printf("Main lcore:                %u\n", rte_lcore_id());
@@ -283,8 +259,8 @@ int main(int argc, char** argv) {
     std::printf("Virtual transport:         Linux veth\n");
     std::printf("PMD:                       AF_PACKET\n");
     std::printf("Seed packets expected:     %zu\n", kSeedPackets);
-    std::printf("Warmup orders expected:    %zu\n", kWarmupOrders);
-    std::printf("Measured orders expected:  %zu\n", kMeasuredOrders);
+    std::printf("Warmup orders expected:    %zu\n", kWarmupEvents);
+    std::printf("Measured orders expected:  %zu\n", kMeasuredEvents);
     std::printf("Waiting for benchmark generator...\n");
     std::fflush(stdout);
 
@@ -293,7 +269,7 @@ int main(int argc, char** argv) {
         rte_get_timer_hz() * kTimeoutSeconds;
 
     while (success &&
-           counters.measured_orders < kMeasuredOrders &&
+           counters.measured_orders < kMeasuredEvents &&
            rte_get_timer_cycles() < deadline) {
         rte_mbuf* packets[kBurstSize]{};
 
@@ -405,7 +381,7 @@ int main(int argc, char** argv) {
                 counters.warmup_orders +
                 counters.measured_orders;
 
-            if (completed_order_count < kWarmupOrders) {
+            if (completed_order_count < kWarmupEvents) {
                 ++counters.warmup_orders;
             } else {
                 if (!recorder.record_cycles(elapsed_cycles)) {
@@ -417,15 +393,15 @@ int main(int argc, char** argv) {
                 ++counters.measured_orders;
             }
 
-            if (counters.measured_orders >= kMeasuredOrders) {
+            if (counters.measured_orders >= kMeasuredEvents) {
                 break;
             }
         }
     }
 
     if (counters.seed_no_signal_events != kSeedPackets ||
-        counters.warmup_orders != kWarmupOrders ||
-        counters.measured_orders != kMeasuredOrders ||
+        counters.warmup_orders != kWarmupEvents ||
+        counters.measured_orders != kMeasuredEvents ||
         counters.failures != 0) {
         success = false;
     }
@@ -437,14 +413,13 @@ int main(int argc, char** argv) {
         const auto summary = recorder.summarize();
 
         std::printf("\n============================================================\n");
-        std::printf("PulseBook Phase 9C Benchmark Result\n");
+        std::printf("PulseBook AF_PACKET benchmark result\n");
         std::printf("============================================================\n");
         std::printf("Measured boundary:\n");
         std::printf("  Start: AF_PACKET rte_eth_rx_burst() returned packet\n");
         std::printf("  End:   AF_PACKET rte_eth_tx_burst() accepted order\n");
         std::printf("\n");
-        std::printf("AF_PACKET application-side BUY packet path:\n");
-        print_latency_summary(summary);
+        pulsebook::bench::print_summary("AF_PACKET application-side BUY packet path:", summary);
         std::printf("\n");
         std::printf("Counters:\n");
         std::printf("  Valid market packets:    %llu\n",
@@ -484,7 +459,7 @@ int main(int argc, char** argv) {
     } else {
         std::fprintf(
             stderr,
-            "PulseBook Phase 9C failure: benchmark did not complete correctly\n");
+            "PulseBook error: benchmark did not complete correctly\n");
     }
 
     const int stop_result = rte_eth_dev_stop(port_id);

@@ -239,7 +239,7 @@ int main(int argc, char** argv) {
     bool success = true;
 
     std::printf("============================================================\n");
-    std::printf("PulseBook Level 3 Phase 9B - DPDK AF_PACKET Engine\n");
+    std::printf("PulseBook - DPDK AF_PACKET Engine\n");
     std::printf("============================================================\n");
     std::printf("DPDK version:              %s\n", rte_version());
     std::printf("Main lcore:                %u\n", rte_lcore_id());
