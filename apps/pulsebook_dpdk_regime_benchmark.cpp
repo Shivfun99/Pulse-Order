@@ -266,7 +266,10 @@ bool run_regime_iteration(
         return false;
     }
 
-    engine.acknowledge_one_order();
+    if (!pulsebook::bench::fill_benchmark_order(engine, order)) {
+        ++counters.failures;
+        return false;
+    }
 
     if (validate_output &&
         !validate_order(received_order_frame, regime)) {

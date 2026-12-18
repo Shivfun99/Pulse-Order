@@ -1,5 +1,7 @@
 # Project review
 
+Historical ITCH replay and a local exchange have since been added. The [replay guide](NASDAQ_REPLAY.md) describes order reconstruction and timing; the [exchange guide](LOCAL_EXCHANGE.md) covers acceptance, fills, cancels and pending exposure. The review below records the initial cleanup and its verification. Paced queues and live venue connectivity remain future work.
+
 Pulse Order has a compact, understandable core. Its strongest engineering choices are predictable storage, fixed packet fields, integer prices and a single-core processing loop. The DPDK apps exercise a complete decode-to-order path, and the existing scenario tests check outcomes rather than just successful packet transport.
 
 ## How the code fits together
@@ -10,6 +12,8 @@ Pulse Order has a compact, understandable core. Its strongest engineering choice
 | `FixedL2Book` | Keep five bid and five ask levels, apply updates and find best prices |
 | `ImbalanceStrategy` | Compare total visible bid/ask quantities and select an order side |
 | `RiskGuard` | Check order size, position, notional, outstanding count and a kill switch |
+| `OrderManager` | Track client orders and reconcile reports with filled/pending exposure |
+| `LocalExchange` | Schedule simulated acceptance, rejection, fills and cancel responses |
 | `TradingEngine` | Apply an update, evaluate strategy/risk and queue an order in fixed storage |
 | `EngineWireAdapter` | Translate between wire messages and engine types |
 | `VirtualLink` | Own Ring PMD ports, rings and packet pool for scenarios and benchmarks |
@@ -35,13 +39,13 @@ The core is header-only. The old `src/dpdk/` files were empty placeholders rathe
 This is a synthetic packet-processing benchmark, with several deliberate simplifications:
 
 - **Book semantics:** add and modify both replace a fixed level. There is no exchange-specific level shifting, sequence-gap recovery or multi-symbol state.
-- **Risk accounting:** emitting an order immediately changes the stored position. Acknowledgement reduces outstanding count without modeling fills, cancels, rejects or simultaneous pending exposure.
+- **Risk accounting:** submission reserves buy/sell exposure; only fills change position. The local exchange handles rejection, partial fills and cancel races. Its quote-liquidity model does not establish historical queue priority or profitability; cash, P&L and continuous mark-to-market remain outside scope.
 - **Input/configuration assumptions:** runtime strategy/risk settings are not validated as production configuration. There is no broad fuzz coverage for extreme values or stateful feed recovery.
 - **Outbound failure handling:** failed TX ends a benchmark; there is no venue recovery or order reconciliation.
 - **Workload:** the Ring PMD generator is in-process; AF_PACKET sends one trigger at a time. Neither establishes sustained throughput, queueing under bursts or physical wire latency.
 - **Timing:** reported intervals contain timer overhead and application processing after RX returns. CPU scheduling and software versions affect results.
 
-These gaps belong in a replay/order-lifecycle extension. Changing those semantics during repository cleanup would also change the benchmark workload.
+Historical logs record the earlier benchmark implementation. Current order lifecycle tracking changes the workload; fresh measurements are required for current performance claims.
 
 ## Verification
 

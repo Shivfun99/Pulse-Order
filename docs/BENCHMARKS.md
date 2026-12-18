@@ -2,6 +2,8 @@
 
 Run these commands from the repository root in a normal Linux terminal.
 
+For the historical Nasdaq file, use the separate [ITCH replay tool](NASDAQ_REPLAY.md). The suite below continues to measure synthetic DPDK workloads.
+
 ## Full suite
 
 ```bash

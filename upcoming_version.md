@@ -1,14 +1,17 @@
 # Roadmap
 
-The next useful step is to test how the engine behaves when packets arrive faster than it can process them. The current benchmarks feed controlled synthetic events and measure the application region after RX returns.
+Offline ITCH 5.0 replay is available through `pulsebook_itch_replay`: one symbol's order history is reconstructed into atomic top-five engine snapshots. See the [replay guide](docs/NASDAQ_REPLAY.md).
+
+A [local exchange simulator](docs/LOCAL_EXCHANGE.md) now covers acknowledgements, rejects, partial fills, cancel races and separate filled/pending risk exposure. Use `--simulate` with replay or run `pulsebook_exchange_scenarios`.
+
+The next useful step is to test how the engine behaves when packets arrive faster than it can process them. The DPDK benchmarks still feed controlled synthetic events; offline replay currently runs as fast as possible without a paced queue.
 
 Planned work:
 
-- Replay recorded market data, including bursts, sequence gaps and recovery.
+- Add timestamp-paced replay, burst queues, sequence-gap detection and recovery.
 - Measure sustained throughput, queue depth, drops and tail latency under load.
 - Add a fixed instrument table with a separate book per symbol.
-- Track acknowledgements, rejects, fills, cancels and replacements.
-- Separate filled position from pending buy/sell exposure in risk checks.
+- Add order replacement and venue protocol adapters.
 - Compare AF_PACKET with AF_XDP using the same workload and timing boundaries.
 - Test a supported wired NIC with VFIO and external or hardware timestamps.
 

@@ -15,10 +15,32 @@ struct BookLevel {
     PriceTicks price_ticks{};
     Quantity quantity{};
     bool active{};
+
+    bool operator==(const BookLevel&) const = default;
+};
+
+struct BookSnapshot {
+    InstrumentId instrument_id{};
+    SequenceNumber sequence_number{};
+    std::uint64_t exchange_timestamp_ns{};
+    std::array<BookLevel, kVisibleDepth> bids{};
+    std::array<BookLevel, kVisibleDepth> asks{};
 };
 
 class FixedL2Book {
 public:
+    // Validate both sides before replacing either one. A strategy must never
+    // observe the intermediate levels created by a snapshot refresh.
+    [[nodiscard]] bool replace(const BookSnapshot& snapshot) noexcept {
+        if (!valid_levels(snapshot.bids, Side::buy) ||
+            !valid_levels(snapshot.asks, Side::sell)) {
+            return false;
+        }
+        bids_ = snapshot.bids;
+        asks_ = snapshot.asks;
+        return true;
+    }
+
     [[nodiscard]] bool apply(const MarketUpdate& update) noexcept {
         if (!is_valid_side(update.side) ||
             !is_valid_action(update.action) ||
@@ -112,6 +134,30 @@ public:
     }
 
 private:
+    [[nodiscard]] static bool valid_levels(
+        const std::array<BookLevel, kVisibleDepth>& levels,
+        const Side side) noexcept {
+        bool saw_empty = false;
+        PriceTicks previous{};
+        for (const auto& level : levels) {
+            if (!level.active) {
+                if (level.price_ticks != 0 || level.quantity != 0) {
+                    return false;
+                }
+                saw_empty = true;
+                continue;
+            }
+            if (saw_empty || level.price_ticks <= 0 || level.quantity == 0 ||
+                (previous != 0 &&
+                 (side == Side::buy ? level.price_ticks >= previous
+                                    : level.price_ticks <= previous))) {
+                return false;
+            }
+            previous = level.price_ticks;
+        }
+        return true;
+    }
+
     std::array<BookLevel, kVisibleDepth> bids_{};
     std::array<BookLevel, kVisibleDepth> asks_{};
 };

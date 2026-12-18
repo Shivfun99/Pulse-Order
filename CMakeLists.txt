@@ -66,6 +66,10 @@ foreach(test_name IN ITEMS
     engine_wire_adapter
     engine_scenarios
     latency_recorder
+    engine_snapshot
+    itch_replay
+    order_manager
+    local_exchange
 )
     pulsebook_add_test(pulsebook_test_${test_name} tests/test_${test_name}.cpp)
 endforeach()
@@ -76,6 +80,12 @@ function(pulsebook_add_app target_name source_file)
     pulsebook_enable_warnings(${target_name})
     target_compile_options(${target_name} PRIVATE -O3)
 endfunction()
+
+pulsebook_add_app(pulsebook_itch_replay apps/pulsebook_itch_replay.cpp)
+pulsebook_add_app(pulsebook_exchange_scenarios apps/pulsebook_exchange_scenarios.cpp)
+if(BUILD_TESTING)
+    add_test(NAME pulsebook_test_exchange_scenarios COMMAND pulsebook_exchange_scenarios)
+endif()
 
 # Raw-packet peers use Linux sockets and can build without DPDK.
 pulsebook_add_app(pulsebook_afpacket_generator apps/pulsebook_afpacket_generator.cpp)
