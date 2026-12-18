@@ -375,7 +375,11 @@ int main(int argc, char** argv) {
             const std::uint64_t elapsed_cycles =
                 end_cycles - start_cycles;
 
-            engine.acknowledge_one_order();
+            if (!pulsebook::bench::fill_benchmark_order(engine, order)) {
+                ++counters.failures;
+                success = false;
+                break;
+            }
 
             const std::uint64_t completed_order_count =
                 counters.warmup_orders +

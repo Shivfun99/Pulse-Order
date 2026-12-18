@@ -14,6 +14,17 @@ inline constexpr std::size_t kTimerOverheadSamples = 100'000;
 inline constexpr std::size_t kWarmupEvents = 100'000;
 inline constexpr std::size_t kMeasuredEvents = 1'000'000;
 
+// Synthetic packet microbenchmarks complete orders after their timed region.
+// An acknowledgement alone never fills an order or releases its exposure.
+template <std::size_t Capacity>
+[[nodiscard]] bool fill_benchmark_order(TradingEngine<Capacity>& engine,
+                                       const OrderRequest& order) noexcept {
+    return engine.on_execution_report({order.client_order_id, 1, ReportType::accepted}) ==
+               ReportStatus::applied &&
+           engine.on_execution_report({order.client_order_id, 2, ReportType::fill,
+                                       order.quantity, order.price_ticks}) == ReportStatus::applied;
+}
+
 // Shared synthetic workload; keep it identical across transports.
 inline pulsebook::EngineConfig make_engine_config() noexcept {
     pulsebook::EngineConfig config{};

@@ -1,0 +1,54 @@
+EAL: Detected CPU lcores: 12
+EAL: Detected NUMA nodes: 1
+EAL: Detected shared linkage of DPDK
+EAL: Selected IOVA mode 'VA'
+============================================================
+PulseBook - Virtual DPDK Latency Benchmark
+============================================================
+DPDK version:             DPDK 25.11.3
+Main lcore:               0
+TSC frequency:            3194000000 Hz
+Physical NIC used:        No
+Virtual PMD:              Ring PMD
+Frame size:               62 bytes
+Warmup order events:      100000
+Measured order events:    1000000
+
+Measured timing boundary:
+  Start: after engine rte_eth_rx_burst() returned packet
+  End:   after engine rte_eth_tx_burst() accepted order
+
+Timer read overhead:
+  Samples:              100000
+  Mean latency:         33.529 ns
+  p50 latency:          30.056 ns
+  p95 latency:          40.075 ns
+  p99 latency:          70.131 ns
+  p99.9 latency:        80.150 ns
+  Maximum latency:      5059.487 ns
+
+Application-side DPDK packet path:
+  Samples:              1000000
+  Mean latency:         171.999 ns
+  p50 latency:          160.301 ns
+  p95 latency:          300.564 ns
+  p99 latency:          400.751 ns
+  p99.9 latency:        891.672 ns
+  Maximum latency:      36548.528 ns
+
+Measured counters:
+  Packets received:      1000000
+  Orders emitted:        1000000
+  Failures:              0
+
+Virtual port counters including setup and warmup:
+  Generator TX packets: 1100010
+  Generator RX packets: 1100000
+  Engine RX packets:    1100010
+  Engine TX packets:    1100000
+
+Classification:
+  Virtual DPDK application-side packet-in to packet-out latency.
+  This is not physical NIC wire latency or exchange RTT.
+
+Status:                   OK

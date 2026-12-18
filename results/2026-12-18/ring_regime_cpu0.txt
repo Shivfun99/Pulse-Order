@@ -1,0 +1,76 @@
+EAL: Detected CPU lcores: 12
+EAL: Detected NUMA nodes: 1
+EAL: Detected shared linkage of DPDK
+EAL: Selected IOVA mode 'VA'
+============================================================
+PulseBook - Regime Latency Benchmark
+============================================================
+DPDK version:             DPDK 25.11.3
+Main lcore:               0
+TSC frequency:            3194000000 Hz
+Physical NIC used:        No
+Virtual PMD:              Ring PMD
+Frame size:               62 bytes
+Warmup per regime:        100000
+Measured per regime:      1000000
+
+Timing boundaries:
+  NO_SIGNAL: RX returned -> engine no-order decision
+  BUY:       RX returned -> outbound BUY TX accepted
+  SELL:      RX returned -> outbound SELL TX accepted
+
+Timer read overhead:
+  Samples:              100000
+  Mean latency:         33.361 ns
+  p50 latency:          30.056 ns
+  p95 latency:          40.075 ns
+  p99 latency:          60.113 ns
+  p99.9 latency:        80.150 ns
+  Maximum latency:      4067.627 ns
+
+NO_SIGNAL decision path
+  Samples:              1000000
+  Mean latency:         32.446 ns
+  p50 latency:          30.056 ns
+  p95 latency:          40.075 ns
+  p99 latency:          110.207 ns
+  p99.9 latency:        200.376 ns
+  Maximum latency:      6121.478 ns
+
+BUY packet-out path
+  Samples:              1000000
+  Mean latency:         152.784 ns
+  p50 latency:          160.301 ns
+  p95 latency:          290.545 ns
+  p99 latency:          380.714 ns
+  p99.9 latency:        591.108 ns
+  Maximum latency:      19306.199 ns
+
+SELL packet-out path
+  Samples:              1000000
+  Mean latency:         128.478 ns
+  p50 latency:          150.282 ns
+  p95 latency:          200.376 ns
+  p99 latency:          300.564 ns
+  p99.9 latency:        450.845 ns
+  Maximum latency:      7073.262 ns
+
+Regime counters including warmup:
+  NO_SIGNAL decisions:   1100000
+  BUY orders:            1100000
+  SELL orders:           1100000
+  Total failures:        0
+
+Virtual port counters including seeding and warmup:
+  Generator TX packets: 3300030
+  Generator RX packets: 2200000
+  Engine RX packets:    3300030
+  Engine TX packets:    2200000
+
+Classification:
+  Virtual DPDK application-side latency only.
+  BUY and SELL include outbound TX enqueue.
+  NO_SIGNAL ends at the no-order decision because no packet is transmitted.
+  None of these values are physical NIC wire latency or exchange RTT.
+
+Status:                   OK

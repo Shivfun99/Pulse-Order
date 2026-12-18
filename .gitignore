@@ -7,6 +7,10 @@ cmake-build-*/
 diagnostics/
 results/local/
 
+# Local market-data recordings; keep large datasets out of source control.
+/Data/*.bin
+/Data/*.gz
+
 # Compiler-generated files
 *.o
 *.a

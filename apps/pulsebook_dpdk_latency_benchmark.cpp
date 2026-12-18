@@ -184,7 +184,10 @@ bool run_order_iteration(
         return false;
     }
 
-    engine.acknowledge_one_order();
+    if (!pulsebook::bench::fill_benchmark_order(engine, order)) {
+        ++counters.failures;
+        return false;
+    }
 
     if (validate_outbound) {
         pulsebook::wire::EthernetEnvelope decoded_envelope{};

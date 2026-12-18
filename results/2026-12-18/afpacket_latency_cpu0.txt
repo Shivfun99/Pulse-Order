@@ -1,0 +1,50 @@
+EAL: Detected CPU lcores: 12
+EAL: Detected NUMA nodes: 1
+EAL: Detected shared linkage of DPDK
+EAL: Selected IOVA mode 'VA'
+============================================================
+PulseBook - AF_PACKET Latency Engine
+============================================================
+DPDK version:              DPDK 25.11.3
+Main lcore:                0
+TSC frequency:             3194000000 Hz
+Linux interface:           pb_eng
+Virtual transport:         Linux veth
+PMD:                       AF_PACKET
+Seed packets expected:     10
+Warmup orders expected:    100000
+Measured orders expected:  1000000
+Waiting for benchmark generator...
+
+============================================================
+PulseBook AF_PACKET benchmark result
+============================================================
+Measured boundary:
+  Start: AF_PACKET rte_eth_rx_burst() returned packet
+  End:   AF_PACKET rte_eth_tx_burst() accepted order
+
+AF_PACKET application-side BUY packet path:
+  Samples:              1000000
+  Mean latency:         3242.178 ns
+  p50 latency:          3115.842 ns
+  p95 latency:          4418.284 ns
+  p99 latency:          5620.539 ns
+  p99.9 latency:        26279.274 ns
+  Maximum latency:      393848.466 ns
+
+Counters:
+  Valid market packets:    1100010
+  Seed no-signal events:   10
+  Warmup orders:           100000
+  Measured orders:         1000000
+  Invalid filtered frames: 49
+  Failures:                0
+  PMD RX packets:          1100059
+  PMD TX packets:          1100000
+
+Classification:
+  Kernel-backed DPDK AF_PACKET application-side latency.
+  This is not VFIO hardware-bypass, physical wire latency,
+  or exchange round-trip latency.
+
+Status:                    OK
