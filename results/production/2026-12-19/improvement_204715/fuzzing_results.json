@@ -1,0 +1,41 @@
+{
+  "campaigns": [
+    {
+      "target": "fuzz_itch_decoder",
+      "folder": "initial_campaign",
+      "status": "PASS",
+      "executions": 2491207,
+      "seconds": 301,
+      "coverage_counters": 959,
+      "features": 1419
+    },
+    {
+      "target": "fuzz_journal_accounting",
+      "folder": "initial_campaign",
+      "status": "PASS",
+      "executions": 1091738,
+      "seconds": 301,
+      "coverage_counters": 158,
+      "features": 630
+    },
+    {
+      "target": "fuzz_itch_decoder",
+      "folder": "final_fuzz",
+      "status": "PASS",
+      "executions": 2956753,
+      "seconds": 301,
+      "coverage_counters": 809,
+      "features": 984
+    },
+    {
+      "target": "fuzz_journal_accounting",
+      "folder": "final_fuzz",
+      "status": "PASS",
+      "executions": 1396062,
+      "seconds": 301,
+      "coverage_counters": 184,
+      "features": 655
+    }
+  ],
+  "limits": "30-minute critical-target campaigns and native full OMS/protocol/config/replication coverage NOT TESTED; counters are instrumentation counters, not line-coverage percentages"
+}

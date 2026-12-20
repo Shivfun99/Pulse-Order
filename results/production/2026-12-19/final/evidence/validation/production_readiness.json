@@ -1,0 +1,973 @@
+{
+  "timestamp_utc": "2026-12-19T14:39:56.345309+00:00",
+  "initial_score": 24,
+  "final_local_score": 73,
+  "denominator": 100,
+  "interpretation": "Repository-specific evidence checklist, not an audited probability, exchange certification or live deployment approval. Only entire verified subcriteria earn points; blocked requirements remain in denominator.",
+  "local_assessment": "PARTIAL: recoverable local simulation with critical production gaps",
+  "live_assessment": "EXTERNAL INFRASTRUCTURE BLOCKED: no credentials/certification/compliance/independent review; no live routing",
+  "production_ready": false,
+  "categories": {
+    "market_data": {
+      "weight": 12,
+      "initial": 3,
+      "verified": 7
+    },
+    "oms": {
+      "weight": 12,
+      "initial": 3,
+      "verified": 9
+    },
+    "risk": {
+      "weight": 15,
+      "initial": 3,
+      "verified": 12
+    },
+    "persistence": {
+      "weight": 12,
+      "initial": 0,
+      "verified": 10
+    },
+    "availability": {
+      "weight": 10,
+      "initial": 0,
+      "verified": 7
+    },
+    "performance": {
+      "weight": 10,
+      "initial": 6,
+      "verified": 8
+    },
+    "testing": {
+      "weight": 12,
+      "initial": 6,
+      "verified": 8
+    },
+    "security": {
+      "weight": 7,
+      "initial": 1,
+      "verified": 5
+    },
+    "operations": {
+      "weight": 5,
+      "initial": 0,
+      "verified": 3
+    },
+    "reproducibility": {
+      "weight": 5,
+      "initial": 2,
+      "verified": 4
+    }
+  },
+  "criteria": [
+    {
+      "category": "market_data",
+      "weight": 3,
+      "requirement": "Full historical ITCH decode and independent book reconstruction",
+      "initial_points": 3,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "include/pulsebook/replay/itch_decoder.hpp",
+        "include/pulsebook/replay/reference_book.hpp"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Full Python durable all-market historical mode remains untested.",
+      "severity": "high",
+      "acceptance_criteria": "Full historical ITCH decode and independent book reconstruction"
+    },
+    {
+      "category": "market_data",
+      "weight": 3,
+      "requirement": "Bounded A/B deduplication, gap buffering and feed-state gates",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/feed.py"
+      ],
+      "tests": [
+        "test_seeded_fault_arbitration",
+        "test_full_reorder_window_accepts_the_gap_repair"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Bounded A/B deduplication, gap buffering and feed-state gates"
+    },
+    {
+      "category": "market_data",
+      "weight": 2,
+      "requirement": "Staleness and session/recovery halt controls",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/feed.py",
+        "scripts/production/session.py"
+      ],
+      "tests": [
+        "test_bounded_reorder_stale_reset_and_end",
+        "test_complete_itch_to_simulated_fill"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Staleness and session/recovery halt controls"
+    },
+    {
+      "category": "market_data",
+      "weight": 2,
+      "requirement": "Nonempty native book plus financial bundle recovery with reference validation",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "include/pulsebook/replay/book_checkpoint.hpp",
+        "scripts/production/recovery.py"
+      ],
+      "tests": [
+        "test_durable_local_venue_and_complete_bundle_recovery"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Nonempty native book plus financial bundle recovery with reference validation"
+    },
+    {
+      "category": "market_data",
+      "weight": 2,
+      "requirement": "Complete feed recovery service with authenticated external conformance",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/protocols.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Local retransmission request API only; real multicast/retransmission/snapshot service and exchange certification absent.",
+      "severity": "high",
+      "acceptance_criteria": "Complete feed recovery service with authenticated external conformance"
+    },
+    {
+      "category": "oms",
+      "weight": 3,
+      "requirement": "Price-time matching differential validation",
+      "initial_points": 3,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "tests/test_price_time_exchange.cpp"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Price-time matching differential validation"
+    },
+    {
+      "category": "oms",
+      "weight": 3,
+      "requirement": "Early fills, late ACK, duplicates and cancel/replace races",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_fill_before_ack_cancel_race_duplicate",
+        "test_full_fill_does_not_release_pending_replacement_liability"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Early fills, late ACK, duplicates and cancel/replace races"
+    },
+    {
+      "category": "oms",
+      "weight": 3,
+      "requirement": "Independent cash/position model, fixed-point cost and realized PnL",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_independent_cash_position_reference_randomized",
+        "test_price_cost_pnl_crossing_and_rounding"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Independent cash/position model, fixed-point cost and realized PnL"
+    },
+    {
+      "category": "oms",
+      "weight": 3,
+      "requirement": "Complete exchange order lifecycle over supported wire protocol",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/local_exchange.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "OUCH cancel/replace/modify variants, corrections/busts, auctions and full external reconciliation not complete; wire subset only.",
+      "severity": "high",
+      "acceptance_criteria": "Complete exchange order lifecycle over supported wire protocol"
+    },
+    {
+      "category": "risk",
+      "weight": 3,
+      "requirement": "Native order quantity/value/position/outstanding checks",
+      "initial_points": 3,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "include/pulsebook/risk/risk_guard.hpp"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Native order quantity/value/position/outstanding checks"
+    },
+    {
+      "category": "risk",
+      "weight": 3,
+      "requirement": "Atomic concurrent portfolio reservations",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_concurrent_global_position_reservation",
+        "test_collars_overflow_strategy_and_self_trade"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Atomic concurrent portfolio reservations"
+    },
+    {
+      "category": "risk",
+      "weight": 3,
+      "requirement": "Kill barrier, cancellation tracking and explicit rearm",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/gateway.py",
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_kill_barrier_precedes_journal_lock_wait",
+        "test_gateway_native_fills_cancels_kill_and_symbol_isolation"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Kill barrier, cancellation tracking and explicit rearm"
+    },
+    {
+      "category": "risk",
+      "weight": 3,
+      "requirement": "Checked accounting, daily loss, rate/collar and stale gates",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_daily_loss_and_rate_limits_fail_closed",
+        "test_stale_market_state_kill_and_explicit_rearm"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Checked accounting, daily loss, rate/collar and stale gates"
+    },
+    {
+      "category": "risk",
+      "weight": 3,
+      "requirement": "Complete instrument/strategy/session/global risk hierarchy independently reviewed",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Strategy gross limit is implemented; complete strategy/session position/net hierarchy, fees/FX and independent financial review remain incomplete.",
+      "severity": "high",
+      "acceptance_criteria": "Complete instrument/strategy/session/global risk hierarchy independently reviewed"
+    },
+    {
+      "category": "persistence",
+      "weight": 4,
+      "requirement": "Versioned checksummed transactional journal with explicit commit policy",
+      "initial_points": 0,
+      "awarded_points": 4,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_journal_corruption_and_resource_fail_closed",
+        "test_actual_sqlite_capacity_error_rolls_back_and_halts"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Versioned checksummed transactional journal with explicit commit policy"
+    },
+    {
+      "category": "persistence",
+      "weight": 3,
+      "requirement": "Atomic validated client/venue/book snapshots and deterministic replay",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/recovery.py"
+      ],
+      "tests": [
+        "test_snapshot_restore_deterministic_replay_and_corruption",
+        "test_durable_local_venue_and_complete_bundle_recovery"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Atomic validated client/venue/book snapshots and deterministic replay"
+    },
+    {
+      "category": "persistence",
+      "weight": 3,
+      "requirement": "Real process crash recovery and lost-ACK replay without resend",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/worker.py",
+        "scripts/production/gateway.py"
+      ],
+      "tests": [
+        "test_crashes_at_lifecycle_boundaries",
+        "test_lost_ack_fill_replayed_from_durable_venue_without_resend"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Real process crash recovery and lost-ACK replay without resend"
+    },
+    {
+      "category": "persistence",
+      "weight": 2,
+      "requirement": "Power-loss and independent-storage disaster recovery",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "SIGKILL is not power removal; storage firmware/fsync behavior, disk loss and separate-host recovery unverified.",
+      "severity": "high",
+      "acceptance_criteria": "Power-loss and independent-storage disaster recovery"
+    },
+    {
+      "category": "availability",
+      "weight": 3,
+      "requirement": "Process fencing and ambiguous takeover remains gated",
+      "initial_points": 0,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/ha.py",
+        "scripts/production/gateway.py"
+      ],
+      "tests": [
+        "test_real_process_fencing_crash_and_controlled_takeover",
+        "test_close_keeps_fence_until_inflight_route_finishes"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Process fencing and ambiguous takeover remains gated"
+    },
+    {
+      "category": "availability",
+      "weight": 2,
+      "requirement": "Bounded event replica detects corruption and source identity changes",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/ha.py"
+      ],
+      "tests": [
+        "test_replication_corruption_and_directory_replacement_halt"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Bounded event replica detects corruption and source identity changes"
+    },
+    {
+      "category": "availability",
+      "weight": 2,
+      "requirement": "Caught-up shared-storage takeover denies delayed live primary",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/ha.py"
+      ],
+      "tests": [
+        "test_replication_delayed_heartbeat_and_fenced_takeover"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Caught-up shared-storage takeover denies delayed live primary"
+    },
+    {
+      "category": "availability",
+      "weight": 3,
+      "requirement": "Multi-host partition-safe replication/quorum and repeated disaster exercises",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/ha.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Local OS flock/shared disk only; no multi-host consensus or independent failure domain.",
+      "severity": "high",
+      "acceptance_criteria": "Multi-host partition-safe replication/quorum and repeated disaster exercises"
+    },
+    {
+      "category": "performance",
+      "weight": 3,
+      "requirement": "Credible isolated timing boundaries and preserved native baseline",
+      "initial_points": 3,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "include/pulsebook/bench/statistics.hpp"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Credible isolated timing boundaries and preserved native baseline"
+    },
+    {
+      "category": "performance",
+      "weight": 3,
+      "requirement": "Native open-loop load, tail quantiles and explicit overload delivery accounting",
+      "initial_points": 3,
+      "awarded_points": 3,
+      "status": "VERIFIED",
+      "source_files": [
+        "apps/pulsebook_load_benchmark.cpp"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Native open-loop load, tail quantiles and explicit overload delivery accounting"
+    },
+    {
+      "category": "performance",
+      "weight": 2,
+      "requirement": "Durable admission and actual integrated local tick-to-fill measured separately",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/validation.py",
+        "scripts/production/integrated.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Durable admission and actual integrated local tick-to-fill measured separately"
+    },
+    {
+      "category": "performance",
+      "weight": 2,
+      "requirement": "Production safeguards meet sustained latency SLO and allocation objectives",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Durable Python/pipes/SQLite path is millisecond scale; no full-production million/s or zero-allocation claim. Full tails include scheduling stalls.",
+      "severity": "high",
+      "acceptance_criteria": "Production safeguards meet sustained latency SLO and allocation objectives"
+    },
+    {
+      "category": "testing",
+      "weight": 2,
+      "requirement": "Native unit and integration regressions",
+      "initial_points": 2,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "tests"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Native unit and integration regressions"
+    },
+    {
+      "category": "testing",
+      "weight": 2,
+      "requirement": "ASan/UBSan/LeakSan and SPSC TSan checks",
+      "initial_points": 2,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "CMakePresets.json"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "ASan/UBSan/LeakSan and SPSC TSan checks"
+    },
+    {
+      "category": "testing",
+      "weight": 2,
+      "requirement": "Seeded parser mutation and coverage-guided native decoder/checkpoint fuzzing",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "tests/fuzz_itch_decoder.cpp",
+        "scripts/production/validation.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Seeded parser mutation and coverage-guided native decoder/checkpoint fuzzing"
+    },
+    {
+      "category": "testing",
+      "weight": 2,
+      "requirement": "Isolated crash/quota/corruption and concurrency fault checks",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "tests/test_production.py"
+      ],
+      "tests": [
+        "test_actual_sqlite_capacity_error_rolls_back_and_halts",
+        "test_crashes_at_lifecycle_boundaries"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Isolated crash/quota/corruption and concurrency fault checks"
+    },
+    {
+      "category": "testing",
+      "weight": 2,
+      "requirement": "Independent order book, matching and accounting reference models",
+      "initial_points": 2,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "tests/test_price_time_exchange.cpp",
+        "tests/test_production.py"
+      ],
+      "tests": [
+        "test_independent_cash_position_reference_randomized"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "high",
+      "acceptance_criteria": "Independent order book, matching and accounting reference models"
+    },
+    {
+      "category": "testing",
+      "weight": 1,
+      "requirement": "At least 15 minutes of integrated durable ITCH-to-fill soak",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/integrated.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "high",
+      "acceptance_criteria": "At least 15 minutes of integrated durable ITCH-to-fill soak"
+    },
+    {
+      "category": "testing",
+      "weight": 1,
+      "requirement": "24-hour safety/leak/failover soak across production workloads",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/production/validation.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "1h/6h/24h/72h not executed; integrated transcript rotation beyond 7,500 ticks not implemented.",
+      "severity": "high",
+      "acceptance_criteria": "24-hour safety/leak/failover soak across production workloads"
+    },
+    {
+      "category": "security",
+      "weight": 2,
+      "requirement": "Release stack/fortify/linker hardening verified in build artifacts",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "CMakeLists.txt"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Release stack/fortify/linker hardening verified in build artifacts"
+    },
+    {
+      "category": "security",
+      "weight": 2,
+      "requirement": "Owner-authenticated private Unix controls and live-mode denial",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/operations.py"
+      ],
+      "tests": [
+        "test_owner_authenticated_unix_health_and_controls",
+        "test_configuration_rejects_live_and_unknown_limits"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Owner-authenticated private Unix controls and live-mode denial"
+    },
+    {
+      "category": "security",
+      "weight": 1,
+      "requirement": "Bounded protocol/native inputs and secure private persistence",
+      "initial_points": 1,
+      "awarded_points": 1,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/protocols.py",
+        "scripts/production/runtime.py"
+      ],
+      "tests": [
+        "test_soup_fragmentation_concatenation_and_bounds",
+        "test_fencing_and_configuration_integrity"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Bounded protocol/native inputs and secure private persistence"
+    },
+    {
+      "category": "security",
+      "weight": 2,
+      "requirement": "Dependency vulnerability scan, deployment and independent security review",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/SECURITY.md"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Inventory is not a vulnerability scan. No external security/compliance approval, no installed service validation.",
+      "severity": "high",
+      "acceptance_criteria": "Dependency vulnerability scan, deployment and independent security review"
+    },
+    {
+      "category": "operations",
+      "weight": 2,
+      "requirement": "Owner health, readiness and metrics exercised",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/operations.py"
+      ],
+      "tests": [
+        "test_owner_authenticated_unix_health_and_controls"
+      ],
+      "evidence": [
+        "test_results.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Owner health, readiness and metrics exercised"
+    },
+    {
+      "category": "operations",
+      "weight": 1,
+      "requirement": "Observability overhead measured",
+      "initial_points": 0,
+      "awarded_points": 1,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production/validation_extra.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Observability overhead measured"
+    },
+    {
+      "category": "operations",
+      "weight": 1,
+      "requirement": "Installed least-privilege deployment and monitoring exercised",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "config/production"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "systemd/Grafana/Prometheus examples not installed or operationally certified.",
+      "severity": "high",
+      "acceptance_criteria": "Installed least-privilege deployment and monitoring exercised"
+    },
+    {
+      "category": "operations",
+      "weight": 1,
+      "requirement": "Operator disaster and emergency procedures independently drilled",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/OPERATIONS_RUNBOOK.md"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "Automated local checks do not replace human on-call disaster exercises.",
+      "severity": "high",
+      "acceptance_criteria": "Operator disaster and emergency procedures independently drilled"
+    },
+    {
+      "category": "reproducibility",
+      "weight": 2,
+      "requirement": "Preserved single-command historical benchmarks and dataset identity",
+      "initial_points": 2,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/benchmark_all.sh"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Preserved single-command historical benchmarks and dataset identity"
+    },
+    {
+      "category": "reproducibility",
+      "weight": 2,
+      "requirement": "Unified build/test/fault/fuzz/load CLI with source manifests",
+      "initial_points": 0,
+      "awarded_points": 2,
+      "status": "VERIFIED",
+      "source_files": [
+        "scripts/production_validate.py"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "",
+      "severity": "normal",
+      "acceptance_criteria": "Unified build/test/fault/fuzz/load CLI with source manifests"
+    },
+    {
+      "category": "reproducibility",
+      "weight": 1,
+      "requirement": "Entire safeguarded full-market production configuration reproducible and certified",
+      "initial_points": 0,
+      "awarded_points": 0,
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/PRODUCTION_READINESS_REPORT.md"
+      ],
+      "tests": [
+        ""
+      ],
+      "evidence": [
+        "validation_summary.json"
+      ],
+      "remaining_gap": "268M native replay and durable local simulation are distinct; not every native event has durable OMS processing.",
+      "severity": "high",
+      "acceptance_criteria": "Entire safeguarded full-market production configuration reproducible and certified"
+    }
+  ],
+  "context": {
+    "validation": "/home/shiv/Pulse-Order/results/local/production_final_guarded_20261219",
+    "components": "/home/shiv/Pulse-Order/results/local/production_final_guarded_20261219/components",
+    "additional": "/home/shiv/Pulse-Order/results/local/production_final_guarded_20261219/additional_measurements"
+  }
+}

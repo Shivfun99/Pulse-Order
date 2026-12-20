@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "duration_seconds": 60.000191621998965,
+  "seed": 192019,
+  "executed_inputs": {
+    "mold": 905462,
+    "soup": 905462,
+    "ouch": 905462,
+    "snapshot": 13718,
+    "configuration": 13718
+  },
+  "coverage": "Deterministic mutation smoke testing, not coverage-guided; native libFuzzer recorded separately",
+  "unexpected_exceptions": 0
+}

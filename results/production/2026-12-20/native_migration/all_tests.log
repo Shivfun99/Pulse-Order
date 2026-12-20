@@ -1,0 +1,79 @@
+Test project /home/shiv/Pulse-Order/build-production
+      Start  1: pulsebook_test_wire_market_data
+ 1/37 Test  #1: pulsebook_test_wire_market_data ........   Passed    0.00 sec
+      Start  2: pulsebook_test_wire_order
+ 2/37 Test  #2: pulsebook_test_wire_order ..............   Passed    0.00 sec
+      Start  3: pulsebook_test_wire_invalid_packet
+ 3/37 Test  #3: pulsebook_test_wire_invalid_packet .....   Passed    0.00 sec
+      Start  4: pulsebook_test_ethernet_market_frame
+ 4/37 Test  #4: pulsebook_test_ethernet_market_frame ...   Passed    0.00 sec
+      Start  5: pulsebook_test_ethernet_order_frame
+ 5/37 Test  #5: pulsebook_test_ethernet_order_frame ....   Passed    0.00 sec
+      Start  6: pulsebook_test_engine_wire_adapter
+ 6/37 Test  #6: pulsebook_test_engine_wire_adapter .....   Passed    0.00 sec
+      Start  7: pulsebook_test_engine_scenarios
+ 7/37 Test  #7: pulsebook_test_engine_scenarios ........   Passed    0.00 sec
+      Start  8: pulsebook_test_latency_recorder
+ 8/37 Test  #8: pulsebook_test_latency_recorder ........   Passed    0.00 sec
+      Start  9: pulsebook_test_engine_snapshot
+ 9/37 Test  #9: pulsebook_test_engine_snapshot .........   Passed    0.00 sec
+      Start 10: pulsebook_test_itch_replay
+10/37 Test #10: pulsebook_test_itch_replay .............   Passed    0.02 sec
+      Start 11: pulsebook_test_order_manager
+11/37 Test #11: pulsebook_test_order_manager ...........   Passed    0.00 sec
+      Start 12: pulsebook_test_local_exchange
+12/37 Test #12: pulsebook_test_local_exchange ..........   Passed    0.00 sec
+      Start 13: pulsebook_test_nic_probe_frame
+13/37 Test #13: pulsebook_test_nic_probe_frame .........   Passed    0.00 sec
+      Start 14: pulsebook_test_afxdp_filter
+14/37 Test #14: pulsebook_test_afxdp_filter ............   Passed    0.00 sec
+      Start 15: pulsebook_test_historical_pipeline
+15/37 Test #15: pulsebook_test_historical_pipeline .....   Passed    0.39 sec
+      Start 16: pulsebook_test_book_checkpoint
+16/37 Test #16: pulsebook_test_book_checkpoint .........   Passed    0.01 sec
+      Start 17: pulsebook_test_binary_journal
+17/37 Test #17: pulsebook_test_binary_journal ..........   Passed    0.24 sec
+      Start 18: pulsebook_test_financial_account
+18/37 Test #18: pulsebook_test_financial_account .......   Passed    0.00 sec
+      Start 19: pulsebook_test_native_execution
+19/37 Test #19: pulsebook_test_native_execution ........   Passed    1.31 sec
+      Start 20: pulsebook_test_native_feed
+20/37 Test #20: pulsebook_test_native_feed .............   Passed    0.18 sec
+      Start 21: pulsebook_test_native_standby
+21/37 Test #21: pulsebook_test_native_standby ..........   Passed    0.18 sec
+      Start 22: pulsebook_test_journal_snapshot
+22/37 Test #22: pulsebook_test_journal_snapshot ........   Passed    0.01 sec
+      Start 23: pulsebook_test_price_time_exchange
+23/37 Test #23: pulsebook_test_price_time_exchange .....   Passed    0.19 sec
+      Start 24: pulsebook_test_spsc_queue
+24/37 Test #24: pulsebook_test_spsc_queue ..............   Passed    0.00 sec
+      Start 25: pulsebook_test_benchmark_statistics
+25/37 Test #25: pulsebook_test_benchmark_statistics ....   Passed    0.00 sec
+      Start 26: pulsebook_test_itch_packet_engine
+26/37 Test #26: pulsebook_test_itch_packet_engine ......   Passed    0.01 sec
+      Start 27: pulsebook_test_itch_decoder
+27/37 Test #27: pulsebook_test_itch_decoder ............   Passed    0.01 sec
+      Start 28: pulsebook_test_hardware_probe_guard
+28/37 Test #28: pulsebook_test_hardware_probe_guard ....   Passed    0.13 sec
+      Start 29: pulsebook_test_afxdp_probe_guard
+29/37 Test #29: pulsebook_test_afxdp_probe_guard .......   Passed    0.47 sec
+      Start 30: pulsebook_test_afxdp_veth_guard
+30/37 Test #30: pulsebook_test_afxdp_veth_guard ........   Passed    0.13 sec
+      Start 31: pulsebook_test_accounting_reference
+31/37 Test #31: pulsebook_test_accounting_reference ....   Passed    0.52 sec
+      Start 32: pulsebook_test_native_differential
+32/37 Test #32: pulsebook_test_native_differential .....   Passed    0.68 sec
+      Start 33: pulsebook_test_native_recovery
+33/37 Test #33: pulsebook_test_native_recovery .........   Passed    5.37 sec
+      Start 34: pulsebook_test_itch_sample_export
+34/37 Test #34: pulsebook_test_itch_sample_export ......   Passed    0.08 sec
+      Start 35: pulsebook_test_benchmark_integration
+35/37 Test #35: pulsebook_test_benchmark_integration ...   Passed    0.72 sec
+      Start 36: pulsebook_test_production_controls
+36/37 Test #36: pulsebook_test_production_controls .....   Passed    5.14 sec
+      Start 37: pulsebook_test_exchange_scenarios
+37/37 Test #37: pulsebook_test_exchange_scenarios ......   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 37
+
+Total Test time (real) =  15.85 sec

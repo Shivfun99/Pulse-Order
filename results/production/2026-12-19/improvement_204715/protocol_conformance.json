@@ -1,0 +1,176 @@
+{
+  "version": "OUCH 4.2 October 2025",
+  "source": "https://www.nasdaqtrader.com/content/technicalsupport/specifications/TradingProducts/OUCH4.2.pdf",
+  "rows": [
+    {
+      "direction": "in",
+      "type": "O",
+      "lengths": [
+        48,
+        49
+      ],
+      "framing": true,
+      "local_route": true,
+      "semantics": "displayed B/S limit subset and full cancel only"
+    },
+    {
+      "direction": "in",
+      "type": "U",
+      "lengths": [
+        47
+      ],
+      "framing": true,
+      "local_route": false,
+      "semantics": "NOT IMPLEMENTED end to end"
+    },
+    {
+      "direction": "in",
+      "type": "X",
+      "lengths": [
+        19
+      ],
+      "framing": true,
+      "local_route": true,
+      "semantics": "displayed B/S limit subset and full cancel only"
+    },
+    {
+      "direction": "in",
+      "type": "M",
+      "lengths": [
+        20
+      ],
+      "framing": true,
+      "local_route": false,
+      "semantics": "NOT IMPLEMENTED end to end"
+    },
+    {
+      "direction": "out",
+      "type": "S",
+      "lengths": [
+        10
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "A",
+      "lengths": [
+        66
+      ],
+      "framing": true,
+      "local_processing": true,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "U",
+      "lengths": [
+        80
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "C",
+      "lengths": [
+        28
+      ],
+      "framing": true,
+      "local_processing": true,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "D",
+      "lengths": [
+        38
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "E",
+      "lengths": [
+        40
+      ],
+      "framing": true,
+      "local_processing": true,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "B",
+      "lengths": [
+        32
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "J",
+      "lengths": [
+        24
+      ],
+      "framing": true,
+      "local_processing": true,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "P",
+      "lengths": [
+        23
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "I",
+      "lengths": [
+        23
+      ],
+      "framing": true,
+      "local_processing": true,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "T",
+      "lengths": [
+        36
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    },
+    {
+      "direction": "out",
+      "type": "M",
+      "lengths": [
+        28
+      ],
+      "framing": true,
+      "local_processing": false,
+      "semantics": "subset validation only; not full field conformance"
+    }
+  ],
+  "certified": false,
+  "deviations": [
+    "Wire U/M lifecycle absent",
+    "Replacement chain cumulative-share semantics not equivalent to internal replacement",
+    "Short/auction/attribute handling incomplete",
+    "Corrections/broken trades incomplete",
+    "49-byte enter customer-type attribute not fully enforced"
+  ],
+  "tests": "44 production tests; specification-derived local fixtures, not exchange certification vectors"
+}

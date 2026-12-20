@@ -1,0 +1,694 @@
+{
+  "updated": "2026-12-20T09:49:02.015578+05:30",
+  "migration_scope": "Integrated native local financial simulator; not a certified/live deployment or replacement of the Python operator service",
+  "status": "PARTIAL",
+  "gates": [
+    {
+      "gate": 1,
+      "title": "Native journal in actual execution",
+      "status": "PASS",
+      "evidence": "strict/native_execution.json"
+    },
+    {
+      "gate": 2,
+      "title": "Native accounting in actual execution",
+      "status": "PASS",
+      "evidence": "strict/native_execution.json; native differential CTest"
+    },
+    {
+      "gate": 3,
+      "title": "Native coordinated snapshot/recovery",
+      "status": "PASS",
+      "evidence": "all_tests.log: native_execution, native_feed, native_recovery"
+    },
+    {
+      "gate": 4,
+      "title": "Native OMS and portfolio risk together",
+      "status": "PASS",
+      "evidence": "native_execution CTest; strict native pipeline"
+    },
+    {
+      "gate": 5,
+      "title": "Complete native tick-to-fill measured",
+      "status": "PASS",
+      "evidence": "memory/latency.csv"
+    },
+    {
+      "gate": 6,
+      "title": "Strict durable tick-to-fill measured",
+      "status": "PASS",
+      "evidence": "strict/latency.csv"
+    },
+    {
+      "gate": 7,
+      "title": "Group durable tick-to-fill measured",
+      "status": "PASS",
+      "evidence": "group/latency.csv"
+    },
+    {
+      "gate": 8,
+      "title": "Queue-inclusive controlled sustained load",
+      "status": "PASS",
+      "evidence": "load/load_results.json; per-trial queue_windows.csv (measurement gate, not an SLO pass)"
+    },
+    {
+      "gate": 9,
+      "title": "Existing correctness guarantees verified",
+      "status": "PASS",
+      "evidence": "37 CTest checks, including 44 reference production tests; native differential and lifecycle cases"
+    },
+    {
+      "gate": 10,
+      "title": "Integrated native crash recovery",
+      "status": "PASS",
+      "evidence": "native_recovery CTest: 24 SIGKILL boundaries + takeover/corruption/quota; native_standby"
+    },
+    {
+      "gate": 11,
+      "title": "Full historical independent reference",
+      "status": "PASS",
+      "evidence": "/home/shiv/Pulse-Order/results/local/native_migration_20261220/full_reference/counts.json; book/reference path, not all-market durable OMS"
+    },
+    {
+      "gate": 12,
+      "title": "15-minute and one-hour native soaks",
+      "status": "NOT TESTED",
+      "evidence": "soak_900s/native_execution.json; soak_3600s/native_execution.json"
+    }
+  ],
+  "stage_status": "RUNNING",
+  "readiness": 79,
+  "soaks": {
+    "900": null,
+    "3600": null
+  },
+  "historical": {
+    "complete_to_eof": true,
+    "records_scanned": 268744780,
+    "bytes_consumed": 8251407909,
+    "valid_records": 268744780,
+    "book_events": 263241937,
+    "unsupported": 0,
+    "malformed": 0,
+    "skipped_records": 0,
+    "orders": 10712816,
+    "risk_rejections": 0,
+    "session_suppressed": 8200843,
+    "instruments": 8906,
+    "active_orders": 0,
+    "reference_checks": 264,
+    "timestamp_regressions": 0,
+    "first_timestamp_ns": 11072057543747,
+    "last_timestamp_ns": 72300000040070,
+    "wall_seconds": 1127.38399449,
+    "cpu_seconds": 1081.075527,
+    "cpu_utilization_percent": 95.892396227,
+    "peak_rss_kib": 511680,
+    "observed_cpu_migrations": 80,
+    "records_per_second": 238379.09826,
+    "book_events_per_second": 233498.025771,
+    "instrumented": false,
+    "pooled": false,
+    "event_digest": 3365594997603508311,
+    "order_resource_allocations": 140270526,
+    "order_resource_deallocations": 140270524,
+    "order_resource_allocated_bytes": 7880760216,
+    "order_resource_peak_bytes": 124908712,
+    "error": "",
+    "types": {
+      "A": 117145568,
+      "C": 99917,
+      "D": 114360997,
+      "E": 5722824,
+      "F": 1485888,
+      "H": 8966,
+      "I": 4024315,
+      "J": 34,
+      "K": 3,
+      "L": 215161,
+      "P": 1218602,
+      "Q": 17836,
+      "R": 8906,
+      "S": 6,
+      "U": 21639067,
+      "V": 1,
+      "X": 2787676,
+      "Y": 9013
+    },
+    "session_markers_ns": {
+      "C": 72300000040070,
+      "E": 72000000019686,
+      "M": 57600000071785,
+      "O": 11072057543747,
+      "Q": 34200000075566,
+      "S": 14400000198145
+    }
+  },
+  "native_modes": {
+    "memory": {
+      "status": "PASS",
+      "mode": "memory",
+      "scope": "native local simulated venue; MoldUDP64 A/B arbitration, ITCH, book, strategy, portfolio risk, OMS, 48-byte encoding, matching, accounting and one binary WAL; no Python per order",
+      "durable_publication": false,
+      "async_contract": "intent is durable before route; execution publication can precede sync; restart gates and reconciles local deterministic venue; not power-loss validation",
+      "requested": 1000,
+      "offered": 1000,
+      "rejected": 0,
+      "completed": 1000,
+      "rate": 0,
+      "batch": 1,
+      "elapsed_seconds": 0.008302802,
+      "loss_limit_ticks": 1000000,
+      "max_journal_records": 1000000,
+      "achieved_ticks_per_second": 120441.26789968,
+      "orders": [],
+      "completed_hedged_orders": 2000,
+      "queue_capacity": 8192,
+      "queue_high_water": 999,
+      "remaining_queue": 0,
+      "backlog_at_offer_end": 998,
+      "drain_ns_after_offer_end": 8017826,
+      "queue_window_samples": 0,
+      "trace": {
+        "enabled": false,
+        "journal_overflow": 0,
+        "tick_overflow": 0
+      },
+      "published_fills": 2000,
+      "published_acks": 2000,
+      "rss_kib": 94204,
+      "processes": 1,
+      "reference_checks": 2,
+      "background_snapshots": 0,
+      "kill_reconcile_rearm_injections": 0,
+      "replica": {
+        "enabled": false,
+        "observed_records": 0,
+        "caught_up": false,
+        "failed": false,
+        "authority": "original shared-storage WAL under flock; mirror is not a durability quorum"
+      },
+      "journal": {
+        "accepted": 0,
+        "written": 0,
+        "durable": 0,
+        "high_water": 0,
+        "rejected": 0,
+        "syncs": 0,
+        "write_ns": 0,
+        "sync_ns": 0,
+        "queue_wait_ns": 0,
+        "max_queue_wait_ns": 0,
+        "pre_close_durable": 0
+      },
+      "timing_total_ns": {
+        "risk": 1510992,
+        "matching": 305442,
+        "accounting": 1035591,
+        "durability_wait": 141918
+      },
+      "epoch": 1,
+      "armed": false,
+      "sequence": 10022,
+      "executions": 2000,
+      "book_active_orders": 1010,
+      "book_instruments": 1,
+      "next_feed_sequence": 1014,
+      "highest_id": 2002,
+      "accounts": [
+        {
+          "instrument": 1,
+          "strategy": 0,
+          "position": 0,
+          "cash": -20000,
+          "cost": 0,
+          "realized": -20000
+        }
+      ]
+    },
+    "strict": {
+      "status": "PASS",
+      "mode": "strict",
+      "scope": "native local simulated venue; MoldUDP64 A/B arbitration, ITCH, book, strategy, portfolio risk, OMS, 48-byte encoding, matching, accounting and one binary WAL; no Python per order",
+      "durable_publication": true,
+      "async_contract": "intent is durable before route; execution publication can precede sync; restart gates and reconciles local deterministic venue; not power-loss validation",
+      "requested": 1000,
+      "offered": 1000,
+      "rejected": 0,
+      "completed": 1000,
+      "rate": 0,
+      "batch": 1,
+      "elapsed_seconds": 8.665550371,
+      "loss_limit_ticks": 1000000,
+      "max_journal_records": 1000000,
+      "achieved_ticks_per_second": 115.39947922368,
+      "orders": [],
+      "completed_hedged_orders": 2000,
+      "queue_capacity": 8192,
+      "queue_high_water": 999,
+      "remaining_queue": 0,
+      "backlog_at_offer_end": 999,
+      "drain_ns_after_offer_end": 8589529894,
+      "queue_window_samples": 8,
+      "trace": {
+        "enabled": false,
+        "journal_overflow": 0,
+        "tick_overflow": 0
+      },
+      "published_fills": 2000,
+      "published_acks": 2000,
+      "rss_kib": 94332,
+      "processes": 1,
+      "reference_checks": 2,
+      "background_snapshots": 0,
+      "kill_reconcile_rearm_injections": 0,
+      "replica": {
+        "enabled": true,
+        "observed_records": 10022,
+        "caught_up": true,
+        "failed": false,
+        "authority": "original shared-storage WAL under flock; mirror is not a durability quorum"
+      },
+      "journal": {
+        "accepted": 10022,
+        "written": 10022,
+        "durable": 10022,
+        "high_water": 15,
+        "rejected": 0,
+        "syncs": 4765,
+        "write_ns": 145264349,
+        "sync_ns": 8271982946,
+        "queue_wait_ns": 2706877448,
+        "max_queue_wait_ns": 8504139,
+        "pre_close_durable": 10022
+      },
+      "timing_total_ns": {
+        "risk": 5205349,
+        "matching": 2781038,
+        "accounting": 4514593,
+        "durability_wait": 8458151802
+      },
+      "epoch": 1,
+      "armed": false,
+      "sequence": 10022,
+      "executions": 2000,
+      "book_active_orders": 1010,
+      "book_instruments": 1,
+      "next_feed_sequence": 1014,
+      "highest_id": 2002,
+      "accounts": [
+        {
+          "instrument": 1,
+          "strategy": 0,
+          "position": 0,
+          "cash": -20000,
+          "cost": 0,
+          "realized": -20000
+        }
+      ]
+    },
+    "group": {
+      "status": "PASS",
+      "mode": "group",
+      "scope": "native local simulated venue; MoldUDP64 A/B arbitration, ITCH, book, strategy, portfolio risk, OMS, 48-byte encoding, matching, accounting and one binary WAL; no Python per order",
+      "durable_publication": true,
+      "async_contract": "intent is durable before route; execution publication can precede sync; restart gates and reconciles local deterministic venue; not power-loss validation",
+      "requested": 1000,
+      "offered": 1000,
+      "rejected": 0,
+      "completed": 1000,
+      "rate": 0,
+      "batch": 64,
+      "elapsed_seconds": 1.361829724,
+      "loss_limit_ticks": 1000000,
+      "max_journal_records": 1000000,
+      "achieved_ticks_per_second": 734.30619289376,
+      "orders": [],
+      "completed_hedged_orders": 2000,
+      "queue_capacity": 8192,
+      "queue_high_water": 996,
+      "remaining_queue": 0,
+      "backlog_at_offer_end": 996,
+      "drain_ns_after_offer_end": 1282669621,
+      "queue_window_samples": 1,
+      "trace": {
+        "enabled": false,
+        "journal_overflow": 0,
+        "tick_overflow": 0
+      },
+      "published_fills": 2000,
+      "published_acks": 2000,
+      "rss_kib": 94332,
+      "processes": 1,
+      "reference_checks": 2,
+      "background_snapshots": 0,
+      "kill_reconcile_rearm_injections": 0,
+      "replica": {
+        "enabled": true,
+        "observed_records": 10022,
+        "caught_up": true,
+        "failed": false,
+        "authority": "original shared-storage WAL under flock; mirror is not a durability quorum"
+      },
+      "journal": {
+        "accepted": 10022,
+        "written": 10022,
+        "durable": 10022,
+        "high_water": 192,
+        "rejected": 0,
+        "syncs": 192,
+        "write_ns": 16489393,
+        "sync_ns": 1244529367,
+        "queue_wait_ns": 102586678424,
+        "max_queue_wait_ns": 402165929,
+        "pre_close_durable": 10022
+      },
+      "timing_total_ns": {
+        "risk": 3172071,
+        "matching": 561786,
+        "accounting": 2178849,
+        "durability_wait": 1260761585
+      },
+      "epoch": 1,
+      "armed": false,
+      "sequence": 10022,
+      "executions": 2000,
+      "book_active_orders": 1010,
+      "book_instruments": 1,
+      "next_feed_sequence": 1014,
+      "highest_id": 2002,
+      "accounts": [
+        {
+          "instrument": 1,
+          "strategy": 0,
+          "position": 0,
+          "cash": -20000,
+          "cost": 0,
+          "realized": -20000
+        }
+      ]
+    },
+    "async": {
+      "status": "PASS",
+      "mode": "async",
+      "scope": "native local simulated venue; MoldUDP64 A/B arbitration, ITCH, book, strategy, portfolio risk, OMS, 48-byte encoding, matching, accounting and one binary WAL; no Python per order",
+      "durable_publication": false,
+      "async_contract": "intent is durable before route; execution publication can precede sync; restart gates and reconciles local deterministic venue; not power-loss validation",
+      "requested": 1000,
+      "offered": 1000,
+      "rejected": 0,
+      "completed": 1000,
+      "rate": 0,
+      "batch": 64,
+      "elapsed_seconds": 0.483053117,
+      "loss_limit_ticks": 1000000,
+      "max_journal_records": 1000000,
+      "achieved_ticks_per_second": 2070.1657122316,
+      "orders": [],
+      "completed_hedged_orders": 2000,
+      "queue_capacity": 8192,
+      "queue_high_water": 994,
+      "remaining_queue": 0,
+      "backlog_at_offer_end": 994,
+      "drain_ns_after_offer_end": 381373324,
+      "queue_window_samples": 0,
+      "trace": {
+        "enabled": false,
+        "journal_overflow": 0,
+        "tick_overflow": 0
+      },
+      "published_fills": 2000,
+      "published_acks": 2000,
+      "rss_kib": 94332,
+      "processes": 1,
+      "reference_checks": 2,
+      "background_snapshots": 0,
+      "kill_reconcile_rearm_injections": 0,
+      "replica": {
+        "enabled": true,
+        "observed_records": 10022,
+        "caught_up": true,
+        "failed": false,
+        "authority": "original shared-storage WAL under flock; mirror is not a durability quorum"
+      },
+      "journal": {
+        "accepted": 10022,
+        "written": 10022,
+        "durable": 10022,
+        "high_water": 384,
+        "rejected": 0,
+        "syncs": 42,
+        "write_ns": 7199521,
+        "sync_ns": 181312263,
+        "queue_wait_ns": 8227363999,
+        "max_queue_wait_ns": 8606893,
+        "pre_close_durable": 10022
+      },
+      "timing_total_ns": {
+        "risk": 2758726,
+        "matching": 592179,
+        "accounting": 2231781,
+        "durability_wait": 399817542
+      },
+      "epoch": 1,
+      "armed": false,
+      "sequence": 10022,
+      "executions": 2000,
+      "book_active_orders": 1010,
+      "book_instruments": 1,
+      "next_feed_sequence": 1014,
+      "highest_id": 2002,
+      "accounts": [
+        {
+          "instrument": 1,
+          "strategy": 0,
+          "position": 0,
+          "cash": -20000,
+          "cost": 0,
+          "realized": -20000
+        }
+      ]
+    }
+  },
+  "trace": {
+    "status": "PASS",
+    "ticks": 2000,
+    "trace_truncated": false,
+    "interpretation": "Observed overlap of native owner tick intervals with writer write/fdatasync wall intervals. Sync wall time includes descheduling and kernel/device waits; this does not isolate NAND/controller latency or explain an untraced historical run.",
+    "tick_to_fill_ns": {
+      "p50": 6119342,
+      "p95": 18015000,
+      "p99": 20755265,
+      "p999": null
+    },
+    "sync_fraction": {
+      "p50": 0.9738944078690902,
+      "p95": 0.9910532912313377,
+      "p99": 0.9938930102622379,
+      "p999": null
+    },
+    "slowest_ticks": [
+      {
+        "index": 645,
+        "tick_to_fill_ns": 215721850,
+        "scheduled_to_fill_ns": 10805883121,
+        "pre_service_ns": 10590161271,
+        "write_overlap_ns": 89028,
+        "sync_overlap_ns": 215492350,
+        "other_wall_ns": 140472,
+        "sync_fraction": 0.998936130021136
+      },
+      {
+        "index": 852,
+        "tick_to_fill_ns": 54480438,
+        "scheduled_to_fill_ns": 13969875562,
+        "pre_service_ns": 13915395124,
+        "write_overlap_ns": 299873,
+        "sync_overlap_ns": 53972894,
+        "other_wall_ns": 207671,
+        "sync_fraction": 0.9906839221813892
+      },
+      {
+        "index": 408,
+        "tick_to_fill_ns": 43831982,
+        "scheduled_to_fill_ns": 6815857398,
+        "pre_service_ns": 6772025416,
+        "write_overlap_ns": 113183,
+        "sync_overlap_ns": 43421871,
+        "other_wall_ns": 296928,
+        "sync_fraction": 0.9906435670647976
+      },
+      {
+        "index": 394,
+        "tick_to_fill_ns": 37287392,
+        "scheduled_to_fill_ns": 6352748816,
+        "pre_service_ns": 6315461424,
+        "write_overlap_ns": 775107,
+        "sync_overlap_ns": 36279358,
+        "other_wall_ns": 232927,
+        "sync_fraction": 0.9729658217984245
+      },
+      {
+        "index": 1709,
+        "tick_to_fill_ns": 30714248,
+        "scheduled_to_fill_ns": 27281190656,
+        "pre_service_ns": 27250476408,
+        "write_overlap_ns": 43772,
+        "sync_overlap_ns": 30572572,
+        "other_wall_ns": 97904,
+        "sync_fraction": 0.9953872873592737
+      },
+      {
+        "index": 393,
+        "tick_to_fill_ns": 29037138,
+        "scheduled_to_fill_ns": 6293381941,
+        "pre_service_ns": 6264344803,
+        "write_overlap_ns": 155882,
+        "sync_overlap_ns": 28640273,
+        "other_wall_ns": 240983,
+        "sync_fraction": 0.9863325028795882
+      },
+      {
+        "index": 292,
+        "tick_to_fill_ns": 28176402,
+        "scheduled_to_fill_ns": 3869857731,
+        "pre_service_ns": 3841681329,
+        "write_overlap_ns": 410702,
+        "sync_overlap_ns": 27310104,
+        "other_wall_ns": 455596,
+        "sync_fraction": 0.9692544846570545
+      },
+      {
+        "index": 396,
+        "tick_to_fill_ns": 26936033,
+        "scheduled_to_fill_ns": 6457613208,
+        "pre_service_ns": 6430677175,
+        "write_overlap_ns": 329408,
+        "sync_overlap_ns": 26373436,
+        "other_wall_ns": 233189,
+        "sync_fraction": 0.9791135910770528
+      },
+      {
+        "index": 1487,
+        "tick_to_fill_ns": 26868435,
+        "scheduled_to_fill_ns": 23510026970,
+        "pre_service_ns": 23483158535,
+        "write_overlap_ns": 533091,
+        "sync_overlap_ns": 26058604,
+        "other_wall_ns": 276740,
+        "sync_fraction": 0.9698593907683868
+      },
+      {
+        "index": 646,
+        "tick_to_fill_ns": 26567030,
+        "scheduled_to_fill_ns": 10836485409,
+        "pre_service_ns": 10809918379,
+        "write_overlap_ns": 102753,
+        "sync_overlap_ns": 26347647,
+        "other_wall_ns": 116630,
+        "sync_fraction": 0.9917422835747918
+      },
+      {
+        "index": 1485,
+        "tick_to_fill_ns": 25443550,
+        "scheduled_to_fill_ns": 23448326754,
+        "pre_service_ns": 23422883204,
+        "write_overlap_ns": 168396,
+        "sync_overlap_ns": 24874161,
+        "other_wall_ns": 400993,
+        "sync_fraction": 0.9776214797070377
+      },
+      {
+        "index": 1488,
+        "tick_to_fill_ns": 25437659,
+        "scheduled_to_fill_ns": 23551093438,
+        "pre_service_ns": 23525655779,
+        "write_overlap_ns": 159069,
+        "sync_overlap_ns": 25125734,
+        "other_wall_ns": 152856,
+        "sync_fraction": 0.9877376687846944
+      },
+      {
+        "index": 745,
+        "tick_to_fill_ns": 25419726,
+        "scheduled_to_fill_ns": 12318729577,
+        "pre_service_ns": 12293309851,
+        "write_overlap_ns": 19548,
+        "sync_overlap_ns": 25325248,
+        "other_wall_ns": 74930,
+        "sync_fraction": 0.9962832801580945
+      },
+      {
+        "index": 395,
+        "tick_to_fill_ns": 25291435,
+        "scheduled_to_fill_ns": 6402079954,
+        "pre_service_ns": 6376788519,
+        "write_overlap_ns": 71714,
+        "sync_overlap_ns": 25048018,
+        "other_wall_ns": 171703,
+        "sync_fraction": 0.9903755164544835
+      },
+      {
+        "index": 523,
+        "tick_to_fill_ns": 24188934,
+        "scheduled_to_fill_ns": 9052835216,
+        "pre_service_ns": 9028646282,
+        "write_overlap_ns": 165811,
+        "sync_overlap_ns": 23743588,
+        "other_wall_ns": 279535,
+        "sync_fraction": 0.9815888538122433
+      },
+      {
+        "index": 401,
+        "tick_to_fill_ns": 24105677,
+        "scheduled_to_fill_ns": 6620168417,
+        "pre_service_ns": 6596062740,
+        "write_overlap_ns": 168775,
+        "sync_overlap_ns": 23596351,
+        "other_wall_ns": 340551,
+        "sync_fraction": 0.9788711182017414
+      },
+      {
+        "index": 291,
+        "tick_to_fill_ns": 21743292,
+        "scheduled_to_fill_ns": 3825687526,
+        "pre_service_ns": 3803944234,
+        "write_overlap_ns": 155471,
+        "sync_overlap_ns": 21347268,
+        "other_wall_ns": 240553,
+        "sync_fraction": 0.9817863826691928
+      },
+      {
+        "index": 400,
+        "tick_to_fill_ns": 21375060,
+        "scheduled_to_fill_ns": 6586372623,
+        "pre_service_ns": 6564997563,
+        "write_overlap_ns": 36278,
+        "sync_overlap_ns": 21102609,
+        "other_wall_ns": 236173,
+        "sync_fraction": 0.9872537901647995
+      },
+      {
+        "index": 1815,
+        "tick_to_fill_ns": 21085698,
+        "scheduled_to_fill_ns": 28561557073,
+        "pre_service_ns": 28540471375,
+        "write_overlap_ns": 29606,
+        "sync_overlap_ns": 20936407,
+        "other_wall_ns": 119685,
+        "sync_fraction": 0.9929197980545865
+      },
+      {
+        "index": 1479,
+        "tick_to_fill_ns": 20787818,
+        "scheduled_to_fill_ns": 23245093357,
+        "pre_service_ns": 23224305539,
+        "write_overlap_ns": 126488,
+        "sync_overlap_ns": 20476092,
+        "other_wall_ns": 185238,
+        "sync_fraction": 0.9850043905521975
+      }
+    ]
+  },
+  "load_status": "FAIL"
+}

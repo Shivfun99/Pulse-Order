@@ -1,0 +1,34 @@
+{
+  "verified": [
+    "Baseline archive and rubric verification",
+    "Repeated instrumented/uninstrumented comparison",
+    "Bounded chunked RPC and total deadline",
+    "Atomic durable market packet update",
+    "Native financial kernel differential checks",
+    "Candidate binary journal strict/group/async tests",
+    "Candidate prefix snapshots with concurrent appends",
+    "Full 268744780-record independent-reference replay",
+    "Expanded ASan/UBSan/LeakSan/TSan",
+    "5-minute coverage-guided campaigns",
+    "Read-only NIC capability discovery"
+  ],
+  "partial": [
+    "Stage-by-stage instrumentation: some native/kernel stages remain opaque",
+    "Tail latency: retained regression/failure, not resolved SLO",
+    "Native production migration: candidate kernels only",
+    "Full protocol conformance",
+    "Load/capacity sweep for complete durable pipeline",
+    "Observability and HA tuning"
+  ],
+  "incomplete": [
+    "Complete single-process native durable OMS/risk/execution replacement",
+    "Native integrated all-market durability-profile replay",
+    "All 10%-200% durable loads",
+    "Segment rotation and safe compaction",
+    "Independent native execution deduplication/session reconciliation",
+    "1h/6h/24h soaks",
+    "Multi-host HA",
+    "Full OUCH semantics",
+    "Dependency vulnerability scan and external review"
+  ]
+}

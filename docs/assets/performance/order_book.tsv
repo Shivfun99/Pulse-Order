@@ -1,0 +1,3 @@
+# index	workload	p50_ns	p99_ns	p999_ns	p9999_ns
+0	AAPL	160	1703	6362	17933
+1	Full market	360	1473	2876	10049

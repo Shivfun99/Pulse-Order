@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source": "results/local/afxdp_20261219_110404_78285",
+  "checks": [
+    "saved application equals native JSON",
+    "frame/order/retry/latency verifier functions passed",
+    "driver/IP preserved",
+    "filter removed",
+    "ordinary traffic during/after passed"
+  ],
+  "scope": "Generic XDP / AF_XDP copy-mode software intervals; no native zero-copy or physical-wire measurement",
+  "processed": 1000,
+  "orders": 88,
+  "timed_order_samples": 84,
+  "retransmissions": 4,
+  "duplicates": 4,
+  "gaps": 0
+}

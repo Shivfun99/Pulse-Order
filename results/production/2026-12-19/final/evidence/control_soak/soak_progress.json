@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 899.9408359130011,
+  "orders": 14400,
+  "peak_rss_kib": 38296,
+  "journal_bytes": 10354288,
+  "latency_ns": 1771818,
+  "queue_backlog": 0
+}

@@ -1,0 +1,108 @@
+         14206644 function calls (8007040 primitive calls) in 15.390 seconds
+
+   Ordered by: cumulative time
+   List reduced from 432 to 100 due to restriction <100>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1478    0.007    0.000   16.050    0.011 /usr/lib/python3.14/threading.py:651(wait)
+     1477    0.029    0.000   15.976    0.011 /usr/lib/python3.14/threading.py:337(wait)
+30054/11034    0.071    0.000   14.874    0.001 /home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:49(measured)
+     2000    0.021    0.000   12.261    0.006 /home/shiv/Pulse-Order/scripts/production/gateway.py:57(submit)
+     8004    0.010    0.000   11.550    0.001 /home/shiv/Pulse-Order/scripts/production/integrated.py:38(measured)
+     8005    0.027    0.000   11.506    0.001 /home/shiv/Pulse-Order/scripts/production/runtime.py:292(command)
+     8005    0.192    0.000   11.453    0.001 /home/shiv/Pulse-Order/scripts/production/runtime.py:308(_command)
+     2002    0.003    0.000    9.111    0.005 /home/shiv/Pulse-Order/scripts/production/session.py:22(receive)
+     2002    0.018    0.000    9.106    0.005 /home/shiv/Pulse-Order/scripts/production/session.py:25(_receive)
+    26016    0.101    0.000    8.995    0.000 {built-in method builtins.next}
+    10008    0.012    0.000    8.261    0.001 /usr/lib/python3.14/contextlib.py:145(__exit__)
+    46057    0.105    0.000    7.827    0.000 /home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:35(execute)
+    46057    7.622    0.000    7.622    0.000 {function run.<locals>.MeasuredConnection.execute at 0x7ae8384cdb10}
+    20014    0.026    0.000    7.589    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:108(transaction)
+     2001    0.002    0.000    6.207    0.003 /home/shiv/Pulse-Order/scripts/production/gateway.py:43(_receive)
+     2001    0.016    0.000    6.198    0.003 /home/shiv/Pulse-Order/scripts/production/gateway.py:50(_receive_impl)
+     4000    0.031    0.000    5.942    0.001 /home/shiv/Pulse-Order/scripts/production/local_exchange.py:201(apply_ouch_report)
+     2001    0.006    0.000    3.010    0.002 /home/shiv/Pulse-Order/scripts/production/gateway.py:22(_exchange)
+     2001    0.023    0.000    3.002    0.002 /home/shiv/Pulse-Order/scripts/production/local_exchange.py:121(receive)
+    10007    0.049    0.000    2.207    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:140(append)
+     2002    0.008    0.000    1.930    0.001 /home/shiv/Pulse-Order/scripts/production/local_exchange.py:100(_persist)
+5984505/8005    0.764    0.000    1.909    0.000 /usr/lib/python3.14/copy.py:110(deepcopy)
+211479/8005    0.934    0.000    1.889    0.000 /usr/lib/python3.14/copy.py:198(_deepcopy_dict)
+    32044    0.043    0.000    1.078    0.000 {built-in method builtins.sum}
+    40028    0.084    0.000    0.984    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:141(<genexpr>)
+     2000    0.046    0.000    0.901    0.000 /home/shiv/Pulse-Order/scripts/production/local_exchange.py:157(_order)
+    36022    0.033    0.000    0.852    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:39(canonical)
+    36084    0.067    0.000    0.806    0.000 /usr/lib/python3.14/json/__init__.py:185(dumps)
+    36084    0.048    0.000    0.727    0.000 /usr/lib/python3.14/json/encoder.py:185(encode)
+    36034    0.660    0.000    0.660    0.000 /usr/lib/python3.14/json/encoder.py:207(iterencode)
+5919/5911    0.615    0.000    0.640    0.000 {method 'acquire' of '_thread.lock' objects}
+    12000    0.577    0.000    0.577    0.000 /home/shiv/Pulse-Order/scripts/production/local_exchange.py:175(<genexpr>)
+    60151    0.333    0.000    0.357    0.000 {built-in method posix.stat}
+    40148    0.038    0.000    0.355    0.000 /usr/lib/python3.14/glob.py:452(select_wildcard)
+     4002    0.205    0.000    0.334    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:89(feed)
+     3026    0.042    0.000    0.332    0.000 /home/shiv/Pulse-Order/scripts/production/local_exchange.py:28(request)
+    10043    0.135    0.000    0.282    0.000 /usr/lib/python3.14/glob.py:551(scandir)
+    30123    0.017    0.000    0.229    0.000 /usr/lib/python3.14/pathlib/__init__.py:686(is_file)
+    30123    0.017    0.000    0.212    0.000 <frozen genericpath>:36(isfile)
+     2002    0.027    0.000    0.185    0.000 /home/shiv/Pulse-Order/scripts/production/feed.py:18(receive)
+    10010    0.055    0.000    0.178    0.000 /usr/lib/python3.14/pathlib/__init__.py:844(glob)
+    10008    0.006    0.000    0.176    0.000 /usr/lib/python3.14/contextlib.py:136(__enter__)
+    30027    0.009    0.000    0.175    0.000 /usr/lib/python3.14/pathlib/__init__.py:650(stat)
+    10043    0.142    0.000    0.142    0.000 {built-in method posix.scandir}
+    25103    0.012    0.000    0.136    0.000 /usr/lib/python3.14/pathlib/__init__.py:397(name)
+     1013    0.005    0.000    0.133    0.000 /home/shiv/Pulse-Order/scripts/production/session.py:13(_apply)
+     3026    0.010    0.000    0.130    0.000 /usr/lib/python3.14/selectors.py:435(select)
+    25444    0.053    0.000    0.124    0.000 /usr/lib/python3.14/pathlib/__init__.py:358(_tail)
+     8016    0.088    0.000    0.121    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:505(invariants)
+     3026    0.117    0.000    0.117    0.000 {method 'poll' of 'select.epoll' objects}
+   211479    0.075    0.000    0.117    0.000 /usr/lib/python3.14/copy.py:212(_keep_alive)
+    76111    0.055    0.000    0.100    0.000 /home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:31(record)
+    30454    0.012    0.000    0.096    0.000 /usr/lib/python3.14/pathlib/__init__.py:275(_from_parsed_string)
+    55503    0.056    0.000    0.089    0.000 /usr/lib/python3.14/pathlib/__init__.py:134(__init__)
+    13035    0.014    0.000    0.086    0.000 /usr/lib/python3.14/json/__init__.py:304(loads)
+    30479    0.028    0.000    0.085    0.000 /usr/lib/python3.14/pathlib/__init__.py:156(with_segments)
+   812819    0.081    0.000    0.081    0.000 {method 'get' of 'dict' objects}
+1177952/1177442    0.081    0.000    0.081    0.000 {built-in method builtins.len}
+    12000    0.049    0.000    0.074    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:175(ouch_decode)
+     8009    0.031    0.000    0.072    0.000 {built-in method builtins.sorted}
+     2000    0.037    0.000    0.064    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:257(_risk)
+10013/10010    0.021    0.000    0.059    0.000 /usr/lib/python3.14/glob.py:394(selector)
+    25132    0.032    0.000    0.057    0.000 /usr/lib/python3.14/pathlib/__init__.py:280(_parse_path)
+     2000    0.010    0.000    0.055    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:210(ouch_enter)
+   642442    0.055    0.000    0.055    0.000 {built-in method builtins.id}
+   380927    0.051    0.000    0.051    0.000 {method 'append' of 'list' objects}
+    13035    0.014    0.000    0.050    0.000 /usr/lib/python3.14/json/decoder.py:340(decode)
+    30023    0.043    0.000    0.043    0.000 {built-in method zlib.crc32}
+   335093    0.043    0.000    0.043    0.000 {built-in method from_bytes}
+   137453    0.031    0.000    0.041    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:490(<genexpr>)
+   250048    0.037    0.000    0.037    0.000 {built-in method builtins.isinstance}
+     3026    0.006    0.000    0.036    0.000 /usr/lib/python3.14/selectors.py:340(register)
+    95207    0.036    0.000    0.036    0.000 {method 'split' of 'str' objects}
+   127040    0.035    0.000    0.035    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:33(checked)
+    55503    0.020    0.000    0.034    0.000 /usr/lib/python3.14/pathlib/__init__.py:633(__new__)
+     2002    0.007    0.000    0.034    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:61(mold_encode)
+     4004    0.019    0.000    0.033    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:35(mold_decode)
+        1    0.000    0.000    0.031    0.031 /home/shiv/Pulse-Order/scripts/production/integrated.py:27(run)
+    80104    0.031    0.000    0.031    0.000 {method 'match' of 're.Pattern' objects}
+    10037    0.018    0.000    0.029    0.000 <frozen posixpath>:72(join)
+    10010    0.017    0.000    0.029    0.000 /usr/lib/python3.14/pathlib/__init__.py:299(_parse_pattern)
+   326082    0.026    0.000    0.026    0.000 {method 'append' of 'bytearray' objects}
+     6008    0.017    0.000    0.026    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:20(ascii_field)
+   184721    0.026    0.000    0.026    0.000 {built-in method time.monotonic_ns}
+    13035    0.025    0.000    0.025    0.000 /usr/lib/python3.14/json/decoder.py:351(raw_decode)
+   244575    0.025    0.000    0.025    0.000 {method 'items' of 'dict' objects}
+     5010    0.018    0.000    0.025    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:524(ready)
+    10008    0.009    0.000    0.024    0.000 /usr/lib/python3.14/contextlib.py:303(helper)
+     3026    0.019    0.000    0.024    0.000 /usr/lib/python3.14/selectors.py:336(__init__)
+    60260    0.018    0.000    0.024    0.000 /usr/lib/python3.14/pathlib/__init__.py:189(__fspath__)
+     3026    0.005    0.000    0.023    0.000 /usr/lib/python3.14/selectors.py:465(close)
+    80111    0.021    0.000    0.021    0.000 {method 'setdefault' of 'dict' objects}
+    10010    0.011    0.000    0.021    0.000 /usr/lib/python3.14/glob.py:442(wildcard_selector)
+    35142    0.021    0.000    0.021    0.000 {built-in method posix._path_splitroot_ex}
+        4    0.004    0.001    0.020    0.005 /home/shiv/Pulse-Order/scripts/production/runtime.py:119(verify)
+     3026    0.008    0.000    0.020    0.000 /usr/lib/python3.14/selectors.py:238(register)
+     4885    0.019    0.000    0.019    0.000 {built-in method builtins.min}
+    16003    0.011    0.000    0.018    0.000 /home/shiv/Pulse-Order/scripts/production/runtime.py:492(<genexpr>)
+    48073    0.017    0.000    0.017    0.000 {method 'encode' of 'str' objects}
+     4001    0.010    0.000    0.016    0.000 /home/shiv/Pulse-Order/scripts/production/protocols.py:129(receive)
+
+

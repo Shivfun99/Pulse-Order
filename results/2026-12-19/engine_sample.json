@@ -1,0 +1,14 @@
+{
+  "records_scanned": 7748336,
+  "book_events": 8034,
+  "stock_locate": 13,
+  "bootstrap_records": 6700504,
+  "first_book_sequence": 7092,
+  "file": "/home/shiv/Pulse-Order/Data/nasdaq_full.bin",
+  "symbol": "AAPL",
+  "records": 1000,
+  "itch_bytes": 33463,
+  "frame_bytes": 192,
+  "receiver": "ITCH/book/strategy/risk/order encoding",
+  "sample_book_events": 943
+}

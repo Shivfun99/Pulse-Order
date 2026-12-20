@@ -1,0 +1,35 @@
+{
+  "interface": "enp2s0",
+  "driver": "r8169",
+  "rx_queues": 1,
+  "tx_queues": 1,
+  "active_zero_copy": "NOT TESTED: verify XDP_OPTIONS on a bound socket",
+  "generic_copy": "Kernel fallback available in principle; this inventory does not bind or verify delivery",
+  "changes_made": false,
+  "netdev": {
+    "status": "ADVERTISED",
+    "xdp_features": 0,
+    "native_xdp_basic": false,
+    "native_xdp_redirect": false,
+    "af_xdp_zero_copy": false,
+    "xdp_rx_hardware_timestamp": false,
+    "scope": "Read-only kernel netdev DEV_GET. No attachment or AF_XDP bind attempted."
+  },
+  "ethtool": {
+    "driver": {
+      "exit_code": 0,
+      "stdout": "driver: r8169\nversion: 7.0.0-48-generic\nfirmware-version: rtl8168h-2_0.0.2 02/26/15\nexpansion-rom-version: \nbus-info: 0000:02:00.0\nsupports-statistics: yes\nsupports-test: no\nsupports-eeprom-access: no\nsupports-register-dump: yes\nsupports-priv-flags: no\n",
+      "stderr": ""
+    },
+    "timestamps": {
+      "exit_code": 0,
+      "stdout": "Time stamping parameters for enp2s0:\nCapabilities:\n\tsoftware-transmit\n\tsoftware-receive\n\tsoftware-system-clock\nPTP Hardware Clock: none\nHardware Transmit Timestamp Modes: none\nHardware Receive Filter Modes: none\n",
+      "stderr": ""
+    },
+    "channels": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "netlink error: Operation not supported\n"
+    }
+  }
+}

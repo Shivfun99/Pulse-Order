@@ -1,0 +1,60 @@
+
+PulseBook Nasdaq ITCH replay
+Order handling:                 immediate synthetic fills
+Symbol:                         AAPL
+Stock locate:                   13
+Price units:                    0.0001 USD per tick
+Coverage:                       full file to EOF
+Records scanned:                5
+Bytes consumed:                 158
+Selected book events:           2
+Changed top-five snapshots:     2
+Active historical book orders:  2
+Warmup book events requested:   0
+No-order decisions:             2
+BUY orders:                     0
+SELL orders:                    0
+Risk / order capacity rejects:  0
+Invalid snapshots / outbox full:0
+Reconstruction timing coverage: 2 / 2
+Engine timing coverage:         2 / 2
+Final best bid (ticks):         2987600
+Final best ask (ticks):         2987654
+Replay wall time (seconds):     0.000111428
+
+Filled position (shares):       0
+Pending BUY / SELL shares:      0 / 0
+Pending notional (tick-shares): 0
+Outstanding orders at shutdown: 0
+
+Timer read overhead:
+  Samples:              10000
+  Mean latency:         44.097 ns
+  p50 latency:          40.000 ns
+  p95 latency:          50.000 ns
+  p99 latency:          51.000 ns
+  p99.9 latency:        61.000 ns
+  Maximum latency:      15850.000 ns
+ITCH reconstruction to top-five snapshot:
+  Samples:              2
+  Mean latency:         3116.000 ns
+  p50 latency:          862.000 ns
+  p95 latency:          5370.000 ns
+  p99 latency:          5370.000 ns
+  p99.9 latency:        5370.000 ns
+  Maximum latency:      5370.000 ns
+Engine snapshot to decision (mixed outcomes):
+  Samples:              2
+  Mean latency:         1127.000 ns
+  p50 latency:          180.000 ns
+  p95 latency:          2074.000 ns
+  p99 latency:          2074.000 ns
+  p99.9 latency:        2074.000 ns
+  Maximum latency:      2074.000 ns
+
+Offline replay runs as fast as possible; file I/O, reconstruction,
+exchange simulation and execution reports are outside engine timing.
+Simulator delays are virtual settings, not measured network latency.
+Timing includes timer overhead; capped distributions retain the first samples.
+This run does not measure DPDK RX/TX, queueing or physical wire latency.
+Status: OK

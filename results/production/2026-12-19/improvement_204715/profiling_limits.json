@@ -1,0 +1,14 @@
+{
+  "native_cpu_flamegraph": "BLOCKED: perf_event_paranoid=4; no security settings changed",
+  "wall_flamegraph": "Python wall samples; GIL/scheduler biased, includes waits; no native C call stacks",
+  "breakdown": "Inclusive wrappers overlap. SQL COMMIT includes synchronization and scheduling; no percentile subtraction.",
+  "unavailable_stages": [
+    "Kernel delivery",
+    "NIC DMA",
+    "physical wire",
+    "external exchange",
+    "GIL contention attribution",
+    "separate C++ decode/book timings inside RPC",
+    "individual SQLite fsync distribution"
+  ]
+}

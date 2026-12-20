@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "__main__.RuntimeTests.test_actual_sqlite_capacity_error_rolls_back_and_halts",
+      "status": "PASS",
+      "elapsed_ns": 1922936
+    },
+    {
+      "test": "__main__.RuntimeTests.test_collars_overflow_strategy_and_self_trade",
+      "status": "PASS",
+      "elapsed_ns": 1716089
+    },
+    {
+      "test": "__main__.RuntimeTests.test_concurrent_global_position_reservation",
+      "status": "PASS",
+      "elapsed_ns": 8995940
+    },
+    {
+      "test": "__main__.RuntimeTests.test_daily_loss_and_rate_limits_fail_closed",
+      "status": "PASS",
+      "elapsed_ns": 3540520
+    },
+    {
+      "test": "__main__.RuntimeTests.test_fencing_and_configuration_integrity",
+      "status": "PASS",
+      "elapsed_ns": 2363362
+    },
+    {
+      "test": "__main__.RuntimeTests.test_fill_before_ack_cancel_race_duplicate",
+      "status": "PASS",
+      "elapsed_ns": 2560392
+    },
+    {
+      "test": "__main__.RuntimeTests.test_full_fill_does_not_release_pending_replacement_liability",
+      "status": "PASS",
+      "elapsed_ns": 3889243
+    },
+    {
+      "test": "__main__.RuntimeTests.test_independent_cash_position_reference_randomized",
+      "status": "PASS",
+      "elapsed_ns": 224643235
+    },
+    {
+      "test": "__main__.RuntimeTests.test_journal_corruption_and_resource_fail_closed",
+      "status": "PASS",
+      "elapsed_ns": 2030388
+    },
+    {
+      "test": "__main__.RuntimeTests.test_kill_barrier_precedes_journal_lock_wait",
+      "status": "PASS",
+      "elapsed_ns": 2408166
+    },
+    {
+      "test": "__main__.RuntimeTests.test_pending_replacement_self_trade_price",
+      "status": "PASS",
+      "elapsed_ns": 2087215
+    },
+    {
+      "test": "__main__.RuntimeTests.test_persisted_wire_cursor_and_partial_cancel",
+      "status": "PASS",
+      "elapsed_ns": 2976902
+    },
+    {
+      "test": "__main__.RuntimeTests.test_price_cost_pnl_crossing_and_rounding",
+      "status": "PASS",
+      "elapsed_ns": 2206848
+    },
+    {
+      "test": "__main__.RuntimeTests.test_replacement_reserves_worst_case_and_fill_race",
+      "status": "PASS",
+      "elapsed_ns": 2428835
+    },
+    {
+      "test": "__main__.RuntimeTests.test_restart_reconcile_no_blind_resend",
+      "status": "PASS",
+      "elapsed_ns": 2676449
+    },
+    {
+      "test": "__main__.RuntimeTests.test_snapshot_fsync_does_not_hold_admission_lock",
+      "status": "PASS",
+      "elapsed_ns": 3555958
+    },
+    {
+      "test": "__main__.RuntimeTests.test_snapshot_restore_deterministic_replay_and_corruption",
+      "status": "PASS",
+      "elapsed_ns": 6236355
+    },
+    {
+      "test": "__main__.RuntimeTests.test_stale_market_state_kill_and_explicit_rearm",
+      "status": "PASS",
+      "elapsed_ns": 2543360
+    }
+  ],
+  "limitations": "Hierarchy and independent review remain partial."
+}

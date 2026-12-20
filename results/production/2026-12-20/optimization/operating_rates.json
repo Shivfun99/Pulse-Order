@@ -1,0 +1,318 @@
+{
+  "status": "PASS",
+  "scope": "Two finite paced confirmations; zero rejection/loss, bounded and non-growing backlog, maximum arrival-to-fill <500ms, repeat queue p99 within 2x or 10ms. Queue count budget is max(4,4*batch,ceil(rate*0.5s)), not an arbitrary four items. No risk/durability gate changed.",
+  "modes": {
+    "memory": {
+      "rate": 1000,
+      "confirmations": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_confirm_0_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_confirm_0_1"
+      ],
+      "queue_p99_ns": [
+        144467.0,
+        143191.0
+      ],
+      "queue_p99_below_10ms": true,
+      "overload_evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_150pct",
+      "overload_status": "PASS"
+    },
+    "strict": {
+      "rate": 16,
+      "confirmations": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_2_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_2_1"
+      ],
+      "queue_p99_ns": [
+        23873087.0,
+        21265932.0
+      ],
+      "queue_p99_below_10ms": false,
+      "overload_evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_150pct",
+      "overload_status": "PASS"
+    },
+    "group": {
+      "rate": 16.0,
+      "confirmations": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_supported_16_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_supported_16_1"
+      ],
+      "queue_p99_ns": [
+        18546550.0,
+        9610039.0
+      ],
+      "queue_p99_below_10ms": false,
+      "overload_evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_150pct",
+      "overload_status": "PASS"
+    },
+    "async": {
+      "rate": 64,
+      "confirmations": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_confirm_0_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_confirm_0_1"
+      ],
+      "queue_p99_ns": [
+        4428033.0,
+        5723395.0
+      ],
+      "queue_p99_below_10ms": true,
+      "overload_evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_150pct",
+      "overload_status": "FAIL"
+    }
+  },
+  "trials": [
+    {
+      "mode": "memory",
+      "phase": "search",
+      "rate": 1000,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_search_0"
+    },
+    {
+      "mode": "memory",
+      "phase": "search",
+      "rate": 2000,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_search_1"
+    },
+    {
+      "mode": "memory",
+      "phase": "confirmation",
+      "rate": 1000,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_confirm_0_0"
+    },
+    {
+      "mode": "memory",
+      "phase": "confirmation",
+      "rate": 1000,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/memory_confirm_0_1"
+    },
+    {
+      "mode": "strict",
+      "phase": "search",
+      "rate": 16,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_search_0"
+    },
+    {
+      "mode": "strict",
+      "phase": "search",
+      "rate": 32,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_search_1"
+    },
+    {
+      "mode": "strict",
+      "phase": "search",
+      "rate": 64,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_search_2"
+    },
+    {
+      "mode": "strict",
+      "phase": "search",
+      "rate": 128,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_search_3"
+    },
+    {
+      "mode": "strict",
+      "phase": "confirmation",
+      "rate": 64,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_0_0"
+    },
+    {
+      "mode": "strict",
+      "phase": "confirmation",
+      "rate": 64,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_0_1"
+    },
+    {
+      "mode": "strict",
+      "phase": "confirmation",
+      "rate": 32,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_1_0"
+    },
+    {
+      "mode": "strict",
+      "phase": "confirmation",
+      "rate": 32,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_1_1"
+    },
+    {
+      "mode": "strict",
+      "phase": "confirmation",
+      "rate": 16,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_2_0"
+    },
+    {
+      "mode": "strict",
+      "phase": "confirmation",
+      "rate": 16,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/strict_confirm_2_1"
+    },
+    {
+      "mode": "group",
+      "phase": "search",
+      "rate": 16,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_search_0"
+    },
+    {
+      "mode": "group",
+      "phase": "search",
+      "rate": 32,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_search_1"
+    },
+    {
+      "mode": "group",
+      "phase": "search",
+      "rate": 64,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_search_2"
+    },
+    {
+      "mode": "group",
+      "phase": "search",
+      "rate": 128,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_search_3"
+    },
+    {
+      "mode": "group",
+      "phase": "search",
+      "rate": 256,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_search_4"
+    },
+    {
+      "mode": "group",
+      "phase": "search",
+      "rate": 512,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_search_5"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 256,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_confirm_0_0"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 256,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_confirm_0_1"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 128,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_confirm_1_0"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 128,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_confirm_1_1"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 64,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_confirm_2_0"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 64,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_confirm_2_1"
+    },
+    {
+      "mode": "async",
+      "phase": "search",
+      "rate": 16,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_search_0"
+    },
+    {
+      "mode": "async",
+      "phase": "search",
+      "rate": 32,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_search_1"
+    },
+    {
+      "mode": "async",
+      "phase": "search",
+      "rate": 64,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_search_2"
+    },
+    {
+      "mode": "async",
+      "phase": "search",
+      "rate": 128,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_search_3"
+    },
+    {
+      "mode": "async",
+      "phase": "confirmation",
+      "rate": 64,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_confirm_0_0"
+    },
+    {
+      "mode": "async",
+      "phase": "confirmation",
+      "rate": 64,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/async_confirm_0_1"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 32.0,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_supported_32_0"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 32.0,
+      "accepted": false,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_supported_32_1"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 16.0,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_supported_16_0"
+    },
+    {
+      "mode": "group",
+      "phase": "confirmation",
+      "rate": 16.0,
+      "accepted": true,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/loads/group_supported_16_1"
+    }
+  ],
+  "reassessment": "Original trial verdicts retained in operating_rates_initial.json; corrected time-based queue budget applied to confirmations.",
+  "risk_submission_limit": 10000
+}

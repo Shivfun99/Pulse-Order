@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "Candidate journal prefix snapshot, not financial/book coordinated recovery",
+  "records_before": 10000,
+  "records_after": 20000,
+  "snapshot_sequence": 10000,
+  "restored_records": 10000,
+  "snapshot_bytes": 960032,
+  "capture_including_mutex_wait_ns": 1944,
+  "snapshot_completion_ns": 65946362,
+  "restore_ns": 51376076,
+  "backpressure_retries": 0,
+  "consistent_prefix": true
+}

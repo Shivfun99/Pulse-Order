@@ -1,0 +1,38 @@
+{
+  "python": {
+    "status": "PASS",
+    "duration_seconds": 1.0002325210007257,
+    "seed": 192019,
+    "executed_inputs": {
+      "mold": 13858,
+      "soup": 13858,
+      "ouch": 13858,
+      "snapshot": 209,
+      "configuration": 209
+    },
+    "coverage": "Deterministic mutation smoke testing, not coverage-guided; native libFuzzer recorded separately",
+    "unexpected_exceptions": 0
+  },
+  "native": {
+    "status": "PASS",
+    "executions": 2027,
+    "seconds": 3,
+    "coverage_edges": 748,
+    "log": "/home/shiv/Pulse-Order/results/local/production_final_guarded_20261219/native_fuzzer.log"
+  },
+  "final_smoke": {
+    "status": "PASS",
+    "duration_seconds": 1.0002325210007257,
+    "seed": 192019,
+    "executed_inputs": {
+      "mold": 13858,
+      "soup": 13858,
+      "ouch": 13858,
+      "snapshot": 209,
+      "configuration": 209
+    },
+    "coverage": "Deterministic mutation smoke testing, not coverage-guided; native libFuzzer recorded separately",
+    "unexpected_exceptions": 0
+  },
+  "uncovered": "No coverage-guided Python/SQLite journal fuzz campaign; mutation smoke only for Python protocols/config/snapshot."
+}

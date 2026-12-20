@@ -1,0 +1,67 @@
+Test project /home/shiv/Pulse-Order/build-production
+      Start  1: pulsebook_test_wire_market_data
+ 1/31 Test  #1: pulsebook_test_wire_market_data ........   Passed    0.00 sec
+      Start  2: pulsebook_test_wire_order
+ 2/31 Test  #2: pulsebook_test_wire_order ..............   Passed    0.00 sec
+      Start  3: pulsebook_test_wire_invalid_packet
+ 3/31 Test  #3: pulsebook_test_wire_invalid_packet .....   Passed    0.00 sec
+      Start  4: pulsebook_test_ethernet_market_frame
+ 4/31 Test  #4: pulsebook_test_ethernet_market_frame ...   Passed    0.00 sec
+      Start  5: pulsebook_test_ethernet_order_frame
+ 5/31 Test  #5: pulsebook_test_ethernet_order_frame ....   Passed    0.00 sec
+      Start  6: pulsebook_test_engine_wire_adapter
+ 6/31 Test  #6: pulsebook_test_engine_wire_adapter .....   Passed    0.00 sec
+      Start  7: pulsebook_test_engine_scenarios
+ 7/31 Test  #7: pulsebook_test_engine_scenarios ........   Passed    0.00 sec
+      Start  8: pulsebook_test_latency_recorder
+ 8/31 Test  #8: pulsebook_test_latency_recorder ........   Passed    0.00 sec
+      Start  9: pulsebook_test_engine_snapshot
+ 9/31 Test  #9: pulsebook_test_engine_snapshot .........   Passed    0.00 sec
+      Start 10: pulsebook_test_itch_replay
+10/31 Test #10: pulsebook_test_itch_replay .............   Passed    0.01 sec
+      Start 11: pulsebook_test_order_manager
+11/31 Test #11: pulsebook_test_order_manager ...........   Passed    0.00 sec
+      Start 12: pulsebook_test_local_exchange
+12/31 Test #12: pulsebook_test_local_exchange ..........   Passed    0.00 sec
+      Start 13: pulsebook_test_nic_probe_frame
+13/31 Test #13: pulsebook_test_nic_probe_frame .........   Passed    0.00 sec
+      Start 14: pulsebook_test_afxdp_filter
+14/31 Test #14: pulsebook_test_afxdp_filter ............   Passed    0.00 sec
+      Start 15: pulsebook_test_historical_pipeline
+15/31 Test #15: pulsebook_test_historical_pipeline .....   Passed    0.18 sec
+      Start 16: pulsebook_test_book_checkpoint
+16/31 Test #16: pulsebook_test_book_checkpoint .........   Passed    0.00 sec
+      Start 17: pulsebook_test_binary_journal
+17/31 Test #17: pulsebook_test_binary_journal ..........   Passed    0.21 sec
+      Start 18: pulsebook_test_financial_account
+18/31 Test #18: pulsebook_test_financial_account .......   Passed    0.00 sec
+      Start 19: pulsebook_test_journal_snapshot
+19/31 Test #19: pulsebook_test_journal_snapshot ........   Passed    0.01 sec
+      Start 20: pulsebook_test_price_time_exchange
+20/31 Test #20: pulsebook_test_price_time_exchange .....   Passed    0.10 sec
+      Start 21: pulsebook_test_spsc_queue
+21/31 Test #21: pulsebook_test_spsc_queue ..............   Passed    0.00 sec
+      Start 22: pulsebook_test_benchmark_statistics
+22/31 Test #22: pulsebook_test_benchmark_statistics ....   Passed    0.00 sec
+      Start 23: pulsebook_test_itch_packet_engine
+23/31 Test #23: pulsebook_test_itch_packet_engine ......   Passed    0.00 sec
+      Start 24: pulsebook_test_itch_decoder
+24/31 Test #24: pulsebook_test_itch_decoder ............   Passed    0.00 sec
+      Start 25: pulsebook_test_hardware_probe_guard
+25/31 Test #25: pulsebook_test_hardware_probe_guard ....   Passed    0.07 sec
+      Start 26: pulsebook_test_afxdp_probe_guard
+26/31 Test #26: pulsebook_test_afxdp_probe_guard .......   Passed    0.29 sec
+      Start 27: pulsebook_test_afxdp_veth_guard
+27/31 Test #27: pulsebook_test_afxdp_veth_guard ........   Passed    0.07 sec
+      Start 28: pulsebook_test_accounting_reference
+28/31 Test #28: pulsebook_test_accounting_reference ....   Passed    0.40 sec
+      Start 29: pulsebook_test_itch_sample_export
+29/31 Test #29: pulsebook_test_itch_sample_export ......   Passed    0.07 sec
+      Start 30: pulsebook_test_benchmark_integration
+30/31 Test #30: pulsebook_test_benchmark_integration ...   Passed    0.65 sec
+      Start 31: pulsebook_test_exchange_scenarios
+31/31 Test #31: pulsebook_test_exchange_scenarios ......   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 31
+
+Total Test time (real) =   2.12 sec

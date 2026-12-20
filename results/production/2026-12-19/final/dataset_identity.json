@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "path": "Data/nasdaq_full.bin",
+  "bytes": 8251407909,
+  "sha256": "5d81c2e14a0f748b29c674b6a342796932702034b4dd341e39e9a9ec5bac610f",
+  "verification": "Fresh taskset -c 5 sha256sum completed on 2026-12-19 and matched the recorded baseline; official trusted full-file SHA is unavailable."
+}

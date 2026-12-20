@@ -1,0 +1,67 @@
+{
+  "measurements": [
+    {
+      "scenario": "primary_SIGKILL_shared_storage_gated_takeover",
+      "repeat": 0,
+      "status": "PASS",
+      "failure_timeout_ns": 30000000,
+      "detection_ns": 7294737,
+      "promotion_ns": 10314958,
+      "total_ns": 22321994,
+      "unresolved_orders": 1,
+      "delayed_live_primary_promotion_denied": true,
+      "automatic_resubmissions": 0,
+      "role": "ACTIVE_GATED",
+      "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+      "scope": "A prior timeout already suspected failure; detection is process termination wait, not network failure detection. Shared-disk local fencing only."
+    },
+    {
+      "scenario": "primary_SIGKILL_shared_storage_gated_takeover",
+      "repeat": 1,
+      "status": "PASS",
+      "failure_timeout_ns": 30000000,
+      "detection_ns": 3188397,
+      "promotion_ns": 11002079,
+      "total_ns": 21199477,
+      "unresolved_orders": 1,
+      "delayed_live_primary_promotion_denied": true,
+      "automatic_resubmissions": 0,
+      "role": "ACTIVE_GATED",
+      "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+      "scope": "A prior timeout already suspected failure; detection is process termination wait, not network failure detection. Shared-disk local fencing only."
+    },
+    {
+      "scenario": "primary_SIGKILL_shared_storage_gated_takeover",
+      "repeat": 2,
+      "status": "PASS",
+      "failure_timeout_ns": 30000000,
+      "detection_ns": 3178178,
+      "promotion_ns": 7284849,
+      "total_ns": 15952375,
+      "unresolved_orders": 1,
+      "delayed_live_primary_promotion_denied": true,
+      "automatic_resubmissions": 0,
+      "role": "ACTIVE_GATED",
+      "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+      "scope": "A prior timeout already suspected failure; detection is process termination wait, not network failure detection. Shared-disk local fencing only."
+    }
+  ],
+  "tests": [
+    {
+      "test": "__main__.ProcessRecoveryTests.test_real_process_fencing_crash_and_controlled_takeover",
+      "status": "PASS",
+      "elapsed_ns": 57479461
+    },
+    {
+      "test": "__main__.StandbyTests.test_replication_corruption_and_directory_replacement_halt",
+      "status": "PASS",
+      "elapsed_ns": 2937856
+    },
+    {
+      "test": "__main__.StandbyTests.test_replication_delayed_heartbeat_and_fenced_takeover",
+      "status": "PASS",
+      "elapsed_ns": 4617200
+    }
+  ],
+  "multi_host": "NOT TESTED"
+}

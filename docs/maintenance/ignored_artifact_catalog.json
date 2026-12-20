@@ -1,0 +1,92 @@
+[
+  {
+    "path": "Data",
+    "files": 1,
+    "bytes": 8251407909,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "results/local",
+    "files": 15241,
+    "bytes": 3043043376,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build",
+    "files": 98,
+    "bytes": 4152746,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-bench",
+    "files": 85,
+    "bytes": 3405188,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-core",
+    "files": 51,
+    "bytes": 1234271,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-debug-audit",
+    "files": 737,
+    "bytes": 71679715,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-network-audit",
+    "files": 664,
+    "bytes": 2356256,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-production",
+    "files": 779,
+    "bytes": 9125847,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-production-sanitize",
+    "files": 778,
+    "bytes": 196649093,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-production-tsan",
+    "files": 598,
+    "bytes": 19605968,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-profile",
+    "files": 17,
+    "bytes": 480779,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-release-audit",
+    "files": 738,
+    "bytes": 7581923,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-sanitize",
+    "files": 81,
+    "bytes": 94361558,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-tsan",
+    "files": 22,
+    "bytes": 4254465,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  },
+  {
+    "path": "build-verify",
+    "files": 50,
+    "bytes": 1112238,
+    "disposition": "Retained; dataset, raw identities/evidence or reproducible generated builds; no content-based deletion"
+  }
+]

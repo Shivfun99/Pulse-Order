@@ -1,0 +1,38 @@
+{
+  "before_after_latency": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "native_versus_durable": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "latency_contribution": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "durability_throughput": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "memory_over_time": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "recovery_failover": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "tail_latency_versus_load": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "queue_occupancy_versus_load": {
+    "status": "PASS",
+    "diagnostics": ""
+  },
+  "soak_latency_drift": {
+    "status": "NOT MEASURED",
+    "reason": "Current soak retains aggregate latency and periodic resource/backlog samples; no per-window latency distribution. Do not infer latency drift from RSS/counts."
+  }
+}

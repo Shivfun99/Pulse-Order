@@ -1,0 +1,79 @@
+{
+  "scope": "Three alternating paired 1000-tick memory runs, same CPU4/producer5, no follower/snapshot or other performance job",
+  "binary_identical": true,
+  "runs": [
+    {
+      "version": "soak_binary",
+      "repeat": 0,
+      "status": "PASS",
+      "completed": 1000,
+      "p50_ns": 6262.0,
+      "p99_ns": 11912.0,
+      "achieved_ticks_s": 71876.319828923,
+      "evidence": "results/local/release_audit_regression/soak_binary_0"
+    },
+    {
+      "version": "fresh_release",
+      "repeat": 0,
+      "status": "PASS",
+      "completed": 1000,
+      "p50_ns": 6121.0,
+      "p99_ns": 11081.0,
+      "achieved_ticks_s": 76488.510393144,
+      "evidence": "results/local/release_audit_regression/fresh_release_0"
+    },
+    {
+      "version": "soak_binary",
+      "repeat": 1,
+      "status": "PASS",
+      "completed": 1000,
+      "p50_ns": 6121.0,
+      "p99_ns": 11130.0,
+      "achieved_ticks_s": 76390.867624557,
+      "evidence": "results/local/release_audit_regression/soak_binary_1"
+    },
+    {
+      "version": "fresh_release",
+      "repeat": 1,
+      "status": "PASS",
+      "completed": 1000,
+      "p50_ns": 6112.0,
+      "p99_ns": 11281.0,
+      "achieved_ticks_s": 76254.652105688,
+      "evidence": "results/local/release_audit_regression/fresh_release_1"
+    },
+    {
+      "version": "soak_binary",
+      "repeat": 2,
+      "status": "PASS",
+      "completed": 1000,
+      "p50_ns": 6112.0,
+      "p99_ns": 10920.0,
+      "achieved_ticks_s": 75916.580735424,
+      "evidence": "results/local/release_audit_regression/soak_binary_2"
+    },
+    {
+      "version": "fresh_release",
+      "repeat": 2,
+      "status": "PASS",
+      "completed": 1000,
+      "p50_ns": 6201.0,
+      "p99_ns": 11101.0,
+      "achieved_ticks_s": 75258.707451267,
+      "evidence": "results/local/release_audit_regression/fresh_release_2"
+    }
+  ],
+  "median_across_runs": {
+    "soak_binary": {
+      "p50_ns": 6121.0,
+      "p99_ns": 11130.0,
+      "achieved_ticks_s": 75916.580735424
+    },
+    "fresh_release": {
+      "p50_ns": 6121.0,
+      "p99_ns": 11101.0,
+      "achieved_ticks_s": 76254.652105688
+    }
+  },
+  "interpretation": "Bitwise-identical native runtime; short-run wall timing still varies with scheduling/cache. No hot-path cleanup changes."
+}

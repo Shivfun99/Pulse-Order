@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <limits>
 
 #include "pulsebook/order/order_request.hpp"
 
@@ -11,6 +12,7 @@ struct RiskLimits {
     std::int64_t max_absolute_position{10000};
     std::uint64_t max_notional_ticks{5'000'000'000ULL};
     std::uint32_t max_outstanding_orders{1024};
+    std::uint64_t max_order_notional_ticks{std::numeric_limits<std::uint64_t>::max()};
 };
 
 // Aggregate reservations. OrderManager owns order identity and validates reports.
@@ -37,6 +39,7 @@ public:
             return false;
         }
         const auto price = static_cast<std::uint64_t>(order.price_ticks);
+        if (order.quantity > limits_.max_order_notional_ticks / price) { return false; }
         // At submission, value filled position at this order's limit price and
         // add gross pending notional at each pending order's own limit price.
         if (absolute_position > limits_.max_notional_ticks / price) {

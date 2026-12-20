@@ -1,0 +1,7 @@
+{
+  "tests/fuzz_journal_accounting.cpp": true,
+  "include/pulsebook/production/binary_journal.hpp": true,
+  "include/pulsebook/production/journal_snapshot.hpp": true,
+  "include/pulsebook/production/financial_account.hpp": true,
+  "tests/fuzz_itch_decoder.cpp": true
+}

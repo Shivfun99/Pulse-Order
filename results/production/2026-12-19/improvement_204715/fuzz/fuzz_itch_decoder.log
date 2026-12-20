@@ -1,0 +1,30 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3906113510
+INFO: Loaded 1 modules   (2606 inline 8-bit counters): 2606 [0x5f41f0fa21c0, 0x5f41f0fa2bee), 
+INFO: Loaded 1 PC tables (2606 PCs): 2606 [0x5f41f0fa2bf0,0x5f41f0faced0), 
+INFO:       99 files found in results/local/improvement_20261219_204715/itch_corpus
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 99 min: 1b max: 297b total: 8798b rss: 33Mb
+#100	INITED cov: 953 ft: 1396 corp: 90/7941b exec/s: 0 rss: 53Mb
+#14693	NEW    cov: 954 ft: 1397 corp: 91/7976b lim: 441 exec/s: 14693 rss: 305Mb L: 35/297 MS: 3 ChangeByte-ShuffleBytes-CrossOver-
+#32768	pulse  cov: 954 ft: 1397 corp: 91/7976b lim: 612 exec/s: 16384 rss: 342Mb
+#65536	pulse  cov: 954 ft: 1397 corp: 91/7976b lim: 945 exec/s: 16384 rss: 343Mb
+#131072	pulse  cov: 954 ft: 1397 corp: 91/7976b lim: 1596 exec/s: 14563 rss: 343Mb
+#175148	NEW    cov: 955 ft: 1398 corp: 92/8012b lim: 2036 exec/s: 14595 rss: 343Mb L: 36/297 MS: 1 CMP- DE: "\177\304\343\271\254p\000\000"-
+#262144	pulse  cov: 955 ft: 1398 corp: 92/8012b lim: 2892 exec/s: 13797 rss: 344Mb
+#465511	NEW    cov: 957 ft: 1407 corp: 93/8094b lim: 4096 exec/s: 12930 rss: 344Mb L: 82/297 MS: 3 CMP-InsertByte-EraseBytes- DE: "\006\000\000\000\000\000\000\000"-
+#524288	pulse  cov: 957 ft: 1407 corp: 93/8094b lim: 4096 exec/s: 12192 rss: 346Mb
+#934241	NEW    cov: 958 ft: 1409 corp: 94/8241b lim: 4096 exec/s: 9342 rss: 346Mb L: 147/297 MS: 5 ChangeASCIIInt-InsertRepeatedBytes-ChangeBinInt-ShuffleBytes-PersAutoDict- DE: "\177\304\343\271\254p\000\000"-
+#1048576	pulse  cov: 958 ft: 1409 corp: 94/8241b lim: 4096 exec/s: 9198 rss: 346Mb
+#1053907	NEW    cov: 958 ft: 1412 corp: 95/8369b lim: 4096 exec/s: 9164 rss: 346Mb L: 128/297 MS: 1 CopyPart-
+#1259093	NEW    cov: 958 ft: 1413 corp: 96/8497b lim: 4096 exec/s: 8929 rss: 346Mb L: 128/297 MS: 1 CopyPart-
+#1269855	NEW    cov: 958 ft: 1417 corp: 97/8625b lim: 4096 exec/s: 8942 rss: 346Mb L: 128/297 MS: 2 ChangeASCIIInt-ChangeBit-
+#1402111	NEW    cov: 958 ft: 1418 corp: 98/8772b lim: 4096 exec/s: 8818 rss: 346Mb L: 147/297 MS: 1 CrossOver-
+#2097152	pulse  cov: 958 ft: 1418 corp: 98/8772b lim: 4096 exec/s: 8456 rss: 346Mb
+#2365552	NEW    cov: 959 ft: 1419 corp: 99/8846b lim: 4096 exec/s: 8329 rss: 346Mb L: 74/297 MS: 1 CopyPart-
+#2491207	DONE   cov: 959 ft: 1419 corp: 99/8846b lim: 4096 exec/s: 8276 rss: 346Mb
+###### Recommended dictionary. ######
+"\177\304\343\271\254p\000\000" # Uses: 119333
+"\006\000\000\000\000\000\000\000" # Uses: 92169
+###### End of recommended dictionary. ######
+Done 2491207 runs in 301 second(s)

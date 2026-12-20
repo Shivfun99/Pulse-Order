@@ -1,0 +1,48 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "serialNumber": "urn:uuid:f098b7c0-2f20-4318-8bef-04cb27e00a48",
+  "components": [
+    {
+      "type": "library",
+      "name": "clang",
+      "version": "1:21.1.6-71"
+    },
+    {
+      "type": "library",
+      "name": "cmake",
+      "version": "4.2.3-2ubuntu2"
+    },
+    {
+      "type": "library",
+      "name": "g++",
+      "version": "4:15.2.0-5ubuntu1"
+    },
+    {
+      "type": "library",
+      "name": "libc6:amd64",
+      "version": "2.43-2ubuntu2.8"
+    },
+    {
+      "type": "library",
+      "name": "libgcc-s1:amd64",
+      "version": "16-20260322-1ubuntu1.1"
+    },
+    {
+      "type": "library",
+      "name": "libsqlite3-0:amd64",
+      "version": "3.46.1-9ubuntu0.5"
+    },
+    {
+      "type": "library",
+      "name": "libstdc++6:amd64",
+      "version": "16-20260322-1ubuntu1.1"
+    },
+    {
+      "type": "library",
+      "name": "python3",
+      "version": "3.14.3-0ubuntu2"
+    }
+  ]
+}

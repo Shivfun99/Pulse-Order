@@ -1,0 +1,6 @@
+{
+  "bytes": 8251407909,
+  "records": 268744780,
+  "sha256": "5d81c2e14a0f748b29c674b6a342796932702034b4dd341e39e9a9ec5bac610f",
+  "verification": "sha256sum re-run this pass; full EOF record count and digest match prior reference"
+}

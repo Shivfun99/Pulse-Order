@@ -1,0 +1,194 @@
+{
+  "policy": "Written before deletion; only verified regenerable bytecode. No dataset, builds, raw evidence or user work.",
+  "files": [
+    {
+      "path": "scripts/__pycache__/benchmark_all.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/benchmark_all.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/benchmark_all.py",
+      "sha256": "968d50686815e84101cd3cf0d593a4c3d1566ba13cd36302eec5e3b3de572dd0"
+    },
+    {
+      "path": "scripts/__pycache__/hardware_bypass_probe.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/hardware_bypass_probe.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/hardware_bypass_probe.py",
+      "sha256": "c74b1aaadbeb25c499a2eaeba025eae57968030d414302730062f0d5aae0793c"
+    },
+    {
+      "path": "scripts/__pycache__/network_capabilities.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/network_capabilities.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/network_capabilities.py",
+      "sha256": "d2bafd2e9b64c90fbeb718726c7a123c71ce83ccb6bb2f04bcad1e7b335b9b31"
+    },
+    {
+      "path": "scripts/__pycache__/production_report.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production_report.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production_report.py",
+      "sha256": "687c27b8954d030ab020f669ce1f2cc50b3ca7c3854ae3ccdd70189082c93ffc"
+    },
+    {
+      "path": "scripts/__pycache__/production_validate.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production_validate.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production_validate.py",
+      "sha256": "c653deab389b49aa46729242c6f4ed73ef847acfab3ad9e18b1140d59d4cd5f2"
+    },
+    {
+      "path": "scripts/production/__pycache__/__init__.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/__init__.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/__init__.py",
+      "sha256": "46317b1c4f121bd8b550a2347aabb9003d622bf5ef8dbc37a7e228ce928e58f9"
+    },
+    {
+      "path": "scripts/production/__pycache__/book_candidates.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/book_candidates.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/book_candidates.py",
+      "sha256": "e8d8eab83f25be00cef60d126d6e84ae0fd1238f041387a2195b1957339150b8"
+    },
+    {
+      "path": "scripts/production/__pycache__/evidence.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/evidence.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/evidence.py",
+      "sha256": "5ede9f1c0af854e38c8fa96676277576e87953b626e219ad4f89ece273358d57"
+    },
+    {
+      "path": "scripts/production/__pycache__/feed.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/feed.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/feed.py",
+      "sha256": "17df1e81f0401d453c67dfbf68f4bcc8bc095f38ff7af781e79abb2219b7d675"
+    },
+    {
+      "path": "scripts/production/__pycache__/gateway.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/gateway.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/gateway.py",
+      "sha256": "dafde38f7e3f3d64447ea18f74d9309de3ec9916a308c131c7d82b1b23484aa3"
+    },
+    {
+      "path": "scripts/production/__pycache__/ha.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/ha.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/ha.py",
+      "sha256": "80e2ed72d5af7e863b8ba210046c6d775c4fd697d14aa844c876a92d912f1d0a"
+    },
+    {
+      "path": "scripts/production/__pycache__/improvement_charts.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/improvement_charts.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/improvement_charts.py",
+      "sha256": "9b71c319f6a3ed6f6f34bc00a62b6ba85b15244ecf2eb733f1f4fb50ca50ffd9"
+    },
+    {
+      "path": "scripts/production/__pycache__/improvement_report.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/improvement_report.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/improvement_report.py",
+      "sha256": "7432c98bc53d2cddf207e678b59fb35475b9215bc1ae5b4ebfe3565607982556"
+    },
+    {
+      "path": "scripts/production/__pycache__/integrated.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/integrated.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/integrated.py",
+      "sha256": "5c1c4306a2db8f99928cc84c13fa3baa6218c2610799ff76c4b22c4f3983e611"
+    },
+    {
+      "path": "scripts/production/__pycache__/local_exchange.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/local_exchange.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/local_exchange.py",
+      "sha256": "9bf550c47967d28bd5ba18822b50f5d582a1bece44dfa011fccc082b55268500"
+    },
+    {
+      "path": "scripts/production/__pycache__/operations.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/operations.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/operations.py",
+      "sha256": "e04a389d5fc1140d620bb510cf7c1e6108bab69bbb72abeb4de2dacede554988"
+    },
+    {
+      "path": "scripts/production/__pycache__/profile_pipeline.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/profile_pipeline.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/profile_pipeline.py",
+      "sha256": "19fa2d8fdde3b1094bad5a4faae4caec65211ccefc6c22d9d3a03e8e41526861"
+    },
+    {
+      "path": "scripts/production/__pycache__/protocols.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/protocols.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/protocols.py",
+      "sha256": "4e7a4ab768303e3209628f8a16fa95de45ef066690fddd1a67f78a7e7b240f58"
+    },
+    {
+      "path": "scripts/production/__pycache__/recovery.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/recovery.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/recovery.py",
+      "sha256": "5d0d0e90bc947d5bd81e99db4c79888d9bfedc196cdaeeb29c5134df62db2d44"
+    },
+    {
+      "path": "scripts/production/__pycache__/runtime.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/runtime.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/runtime.py",
+      "sha256": "1aaac50ca3368e51fd6bae84f0fe11b3488875618cc636da493b247e4fabc837"
+    },
+    {
+      "path": "scripts/production/__pycache__/session.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/session.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/session.py",
+      "sha256": "afbd9c46e7ba5d5291f85246a1c32696c82a67e1d153ae692db90e046028c718"
+    },
+    {
+      "path": "scripts/production/__pycache__/stack_samples.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/stack_samples.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/stack_samples.py",
+      "sha256": "cb836f3eee0db25f4df5ea092baa98f567cc8c563dc59a8ab0eb98b35f1840e9"
+    },
+    {
+      "path": "scripts/production/__pycache__/stages.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/stages.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/stages.py",
+      "sha256": "bb4b423f1d4e1ad13c2a7de4fd158ddd293683b91fae80811eda5ff67923648e"
+    },
+    {
+      "path": "scripts/production/__pycache__/validation.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/validation.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/validation.py",
+      "sha256": "7b1aafc6ceab607719e431c77f2c87f4bbefadbf2cf33095e25fa2b978efa4c3"
+    },
+    {
+      "path": "scripts/production/__pycache__/validation_extra.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/validation_extra.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/validation_extra.py",
+      "sha256": "70e85672744be98412e5ea86e0e59dbe459d4f4ec26fca3edce31cd5615dc4d2"
+    },
+    {
+      "path": "scripts/production/__pycache__/worker.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: scripts/production/worker.py; no CMake target; not a fixture or source import name",
+      "replacement": "scripts/production/worker.py",
+      "sha256": "4c5b8f50748bc566f9d49fc9b971242795ba374f474f9063c75bcf6e9fbab899"
+    },
+    {
+      "path": "tests/__pycache__/test_production.cpython-314.pyc",
+      "reason": "Regenerable CPython bytecode",
+      "dependency_verification": "Source exists: tests/test_production.py; no CMake target; not a fixture or source import name",
+      "replacement": "tests/test_production.py",
+      "sha256": "8a5f60f73a7644460395d35c75a5d3149d202d9182a6a5e3486802735fdb7d28"
+    }
+  ]
+}

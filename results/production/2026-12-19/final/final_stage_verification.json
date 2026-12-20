@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-19T15:01:29.486096+00:00",
+  "production_tests": 40,
+  "production_status": "PASS",
+  "source_scope": "Trading source files match completed final soaks; tests extended afterward without runtime changes.",
+  "native_tests": 27,
+  "sanitized_native_tests": 27,
+  "sanitized_bridge_tests": 7,
+  "tsan": "PASS: native SPSC",
+  "git_branch": "main",
+  "committed": false,
+  "pushed": false
+}

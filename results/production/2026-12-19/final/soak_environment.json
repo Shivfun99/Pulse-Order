@@ -1,0 +1,14 @@
+{
+  "integrated_cpu_affinity": [
+    4
+  ],
+  "control_cpu_affinity": [
+    5
+  ],
+  "native_child_inherits_integrated_affinity": true,
+  "concurrent_runs": true,
+  "integrated_submission_limit_per_second": 10000,
+  "control_submission_limit_per_second": 100,
+  "integrated_rss_scope": "Python RUSAGE_SELF high-water; native child not measured",
+  "note": "Configured simulation limits; no default-policy performance equivalence. Shared disk and normal laptop scheduling. Dataset SHA check overlapped early soak."
+}

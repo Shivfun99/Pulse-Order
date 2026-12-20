@@ -1,0 +1,21 @@
+component,scope,records,wall_seconds,units_per_second,repetition,window
+native_full_day_independent_reference,All market data with independent reference; not durable trading,268744780,1096.09440785,245183.971449,,
+durable_before,"Synthetic ticks, each with explicit hedge; FULL client/venue",1000,13.175899665000543,75.89614564660991,0,
+durable_before,"Synthetic ticks, each with explicit hedge; FULL client/venue",1000,12.514025643999048,79.91033648548883,1,
+durable_before,"Synthetic ticks, each with explicit hedge; FULL client/venue",1000,20.480888747999416,48.82600615159733,2,
+durable_after,"Synthetic ticks, each with explicit hedge; FULL client/venue",1000,12.515310800999941,79.90213075012907,0,
+durable_after,"Synthetic ticks, each with explicit hedge; FULL client/venue",1000,15.110242323999046,66.18027550833759,1,
+durable_after,"Synthetic ticks, each with explicit hedge; FULL client/venue",1000,10.731835264001347,93.18070725091914,2,
+journal_strict,"Journal records only, flush-paced observation",10000,13.83677206,722.712,,1
+journal_strict,"Journal records only, flush-paced observation",10000,18.584318422,538.088,,64
+journal_group,"Journal records only, flush-paced observation",10000,12.836841195,779.008,,1
+journal_group,"Journal records only, flush-paced observation",10000,0.471556289,21206.4,,64
+journal_asynchronous,"Journal records only, flush-paced observation",10000,102.029989134,98.0104,,1
+journal_asynchronous,"Journal records only, flush-paced observation",10000,1.593365999,6276.02,,64
+book_candidate_heap_0,"25M-record prefix, not full-day acceptance",25000000,15.914901289,1570854.85772,,
+book_candidate_pool_0,"25M-record prefix, not full-day acceptance",25000000,17.030800275,1467928.67019,,
+book_candidate_pool_1,"25M-record prefix, not full-day acceptance",25000000,16.979093297,1472399.00051,,
+book_candidate_heap_1,"25M-record prefix, not full-day acceptance",25000000,15.264223676,1637816.67058,,
+book_candidate_heap_2,"25M-record prefix, not full-day acceptance",25000000,15.157648125,1649332.38942,,
+book_candidate_pool_2,"25M-record prefix, not full-day acceptance",25000000,19.081116673,1310195.85638,,
+book_candidate_pool_reference,"25M-record prefix, not full-day acceptance",25000000,71.943435537,347495.220563,,

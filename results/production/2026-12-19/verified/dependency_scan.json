@@ -1,0 +1,5 @@
+{
+  "status": "NOT TESTED",
+  "reason": "Installed package inventory only; no vulnerability database scan or independent review. Distribution backports mean upstream version alone is not vulnerability evidence.",
+  "package_query_exit_code": 0
+}

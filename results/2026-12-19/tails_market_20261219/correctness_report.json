@@ -1,0 +1,11 @@
+{
+  "tests_exit_code": 0,
+  "reference_runs": [],
+  "imported_reference": null,
+  "complete_core_runs": 0,
+  "deterministic_event_digest": null,
+  "deterministic_counts": null,
+  "failures": [],
+  "ordered_complete_session_markers": null,
+  "matches_imported_reference_counts": null
+}

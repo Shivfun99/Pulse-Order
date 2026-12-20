@@ -1,0 +1,13 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 605738685
+INFO: Loaded 1 modules   (2606 inline 8-bit counters): 2606 [0x5a7af48781c0, 0x5a7af4878bee), 
+INFO: Loaded 1 PC tables (2606 PCs): 2606 [0x5a7af4878bf0,0x5a7af4882ed0), 
+INFO:     1014 files found in /home/shiv/Pulse-Order/results/local/production_final_guarded_20261219/itch_corpus
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 1014 min: 12b max: 128b total: 39401b rss: 34Mb
+#1015	INITED cov: 739 ft: 770 corp: 15/547b exec/s: 0 rss: 49Mb
+	NEW_FUNC[1/1]: 0x5a7af4810930 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::~basic_string() /usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/basic_string.h:896
+#1028	NEW    cov: 748 ft: 786 corp: 16/652b lim: 135 exec/s: 342 rss: 50Mb L: 105/128 MS: 3 ShuffleBytes-EraseBytes-InsertRepeatedBytes-
+#2027	RELOAD cov: 748 ft: 787 corp: 17/672b lim: 135 exec/s: 675 rss: 64Mb
+#2027	DONE   cov: 748 ft: 787 corp: 17/672b lim: 135 exec/s: 675 rss: 64Mb
+Done 2027 runs in 3 second(s)

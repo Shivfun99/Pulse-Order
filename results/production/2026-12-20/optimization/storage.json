@@ -1,0 +1,49 @@
+{
+  "scope": "Workspace filesystem write/fdatasync syscall wall time; includes scheduling; not physical flash latency or power-loss certification",
+  "trials": [
+    {
+      "bytes_per_write": 96,
+      "preallocated": false,
+      "samples": 1000,
+      "sync_min_ns": 822985,
+      "sync_p50_ns": 2158663,
+      "sync_p95_ns": 3504910,
+      "sync_p99_ns": 4215955,
+      "sync_max_ns": 6655956,
+      "write_p50_ns": 15359
+    },
+    {
+      "bytes_per_write": 96,
+      "preallocated": true,
+      "samples": 1000,
+      "sync_min_ns": 375826,
+      "sync_p50_ns": 966835,
+      "sync_p95_ns": 2614198,
+      "sync_p99_ns": 5392214,
+      "sync_max_ns": 7563931,
+      "write_p50_ns": 7915
+    },
+    {
+      "bytes_per_write": 4096,
+      "preallocated": false,
+      "samples": 1000,
+      "sync_min_ns": 864654,
+      "sync_p50_ns": 2251307,
+      "sync_p95_ns": 2733862,
+      "sync_p99_ns": 3237939,
+      "sync_max_ns": 3934326,
+      "write_p50_ns": 16561
+    },
+    {
+      "bytes_per_write": 4096,
+      "preallocated": true,
+      "samples": 1000,
+      "sync_min_ns": 835719,
+      "sync_p50_ns": 924655,
+      "sync_p95_ns": 1124031,
+      "sync_p99_ns": 4243286,
+      "sync_max_ns": 5124210,
+      "write_p50_ns": 12163
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "AAPL": {
+    "status": "PASS",
+    "rate_trials": 45,
+    "repetitions": 5,
+    "rates": [
+      10000,
+      50000,
+      100000,
+      250000,
+      500000,
+      1000000,
+      2000000,
+      5000000,
+      10000000
+    ],
+    "min_retained": 100000,
+    "all_rate_trials_lossless": true,
+    "all_accounting_reconciled": true,
+    "all_rate_trials_have_p99_p999_p9999": true,
+    "highest_qualifying_cached_rate": 1000000,
+    "source_suite": "tails_aapl_20261219",
+    "delivery_checks": {
+      "trials": 47,
+      "counters_present": true,
+      "all_events_accounted": true,
+      "all_requested_events_offered": true,
+      "lossless_backpressure": true
+    },
+    "raw_samples": "results/local/tails_aapl_20261219/<trial>/*.u64"
+  },
+  "full_market": {
+    "status": "PASS",
+    "rate_trials": 45,
+    "repetitions": 5,
+    "rates": [
+      10000,
+      50000,
+      100000,
+      250000,
+      500000,
+      1000000,
+      2000000,
+      5000000,
+      10000000
+    ],
+    "min_retained": 100000,
+    "all_rate_trials_lossless": true,
+    "all_accounting_reconciled": true,
+    "all_rate_trials_have_p99_p999_p9999": true,
+    "highest_qualifying_cached_rate": 1000000,
+    "source_suite": "tails_market_20261219",
+    "delivery_checks": {
+      "trials": 47,
+      "counters_present": true,
+      "all_events_accounted": true,
+      "all_requested_events_offered": true,
+      "lossless_backpressure": true
+    },
+    "raw_samples": "results/local/tails_market_20261219/<trial>/*.u64"
+  }
+}

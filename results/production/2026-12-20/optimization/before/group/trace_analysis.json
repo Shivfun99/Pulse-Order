@@ -1,0 +1,220 @@
+{
+  "status": "PASS",
+  "ticks": 1000,
+  "trace_truncated": false,
+  "interpretation": "Observed overlap of native owner tick intervals with writer write/fdatasync wall intervals. Sync wall time includes descheduling and kernel/device waits; this does not isolate NAND/controller latency or explain an untraced historical run.",
+  "tick_to_fill_ns": {
+    "p50": 28751572,
+    "p95": 88662039,
+    "p99": 88904424,
+    "p999": null
+  },
+  "sync_fraction": {
+    "p50": 0.8093496363951803,
+    "p95": 0.9548841271955111,
+    "p99": 0.9730127364161054,
+    "p999": null
+  },
+  "slowest_ticks": [
+    {
+      "index": 641,
+      "tick_to_fill_ns": 88975608,
+      "scheduled_to_fill_ns": 534106089,
+      "pre_service_ns": 445130481,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 828315,
+      "sync_fraction": 0.9721718338805845
+    },
+    {
+      "index": 642,
+      "tick_to_fill_ns": 88960960,
+      "scheduled_to_fill_ns": 534105979,
+      "pre_service_ns": 445145019,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 813667,
+      "sync_fraction": 0.9723319082887595
+    },
+    {
+      "index": 643,
+      "tick_to_fill_ns": 88953296,
+      "scheduled_to_fill_ns": 534105879,
+      "pre_service_ns": 445152583,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 806003,
+      "sync_fraction": 0.9724156820451038
+    },
+    {
+      "index": 644,
+      "tick_to_fill_ns": 88946894,
+      "scheduled_to_fill_ns": 534105768,
+      "pre_service_ns": 445158874,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 799601,
+      "sync_fraction": 0.9724856721809758
+    },
+    {
+      "index": 645,
+      "tick_to_fill_ns": 88938528,
+      "scheduled_to_fill_ns": 534105658,
+      "pre_service_ns": 445167130,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 791235,
+      "sync_fraction": 0.972577149016903
+    },
+    {
+      "index": 646,
+      "tick_to_fill_ns": 88932777,
+      "scheduled_to_fill_ns": 534105558,
+      "pre_service_ns": 445172781,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 785484,
+      "sync_fraction": 0.9726400424896211
+    },
+    {
+      "index": 647,
+      "tick_to_fill_ns": 88927057,
+      "scheduled_to_fill_ns": 534105448,
+      "pre_service_ns": 445178391,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 779764,
+      "sync_fraction": 0.9727026050125555
+    },
+    {
+      "index": 648,
+      "tick_to_fill_ns": 88921366,
+      "scheduled_to_fill_ns": 534105338,
+      "pre_service_ns": 445183972,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 774073,
+      "sync_fraction": 0.9727648583356221
+    },
+    {
+      "index": 649,
+      "tick_to_fill_ns": 88915695,
+      "scheduled_to_fill_ns": 534105237,
+      "pre_service_ns": 445189542,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 768402,
+      "sync_fraction": 0.9728269008075571
+    },
+    {
+      "index": 650,
+      "tick_to_fill_ns": 88910025,
+      "scheduled_to_fill_ns": 534105127,
+      "pre_service_ns": 445195102,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 762732,
+      "sync_fraction": 0.9728889402516758
+    },
+    {
+      "index": 651,
+      "tick_to_fill_ns": 88904424,
+      "scheduled_to_fill_ns": 534105017,
+      "pre_service_ns": 445200593,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 757131,
+      "sync_fraction": 0.972950232487868
+    },
+    {
+      "index": 652,
+      "tick_to_fill_ns": 88898713,
+      "scheduled_to_fill_ns": 534104917,
+      "pre_service_ns": 445206204,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 751420,
+      "sync_fraction": 0.9730127364161054
+    },
+    {
+      "index": 653,
+      "tick_to_fill_ns": 88893073,
+      "scheduled_to_fill_ns": 534104807,
+      "pre_service_ns": 445211734,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 745780,
+      "sync_fraction": 0.973074471168299
+    },
+    {
+      "index": 654,
+      "tick_to_fill_ns": 88887442,
+      "scheduled_to_fill_ns": 534104706,
+      "pre_service_ns": 445217264,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 740149,
+      "sync_fraction": 0.9731361152231155
+    },
+    {
+      "index": 655,
+      "tick_to_fill_ns": 88881621,
+      "scheduled_to_fill_ns": 534104596,
+      "pre_service_ns": 445222975,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 734328,
+      "sync_fraction": 0.9731998474690285
+    },
+    {
+      "index": 656,
+      "tick_to_fill_ns": 88875981,
+      "scheduled_to_fill_ns": 534104486,
+      "pre_service_ns": 445228505,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 728688,
+      "sync_fraction": 0.9732616059675335
+    },
+    {
+      "index": 657,
+      "tick_to_fill_ns": 88870350,
+      "scheduled_to_fill_ns": 534104386,
+      "pre_service_ns": 445234036,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 723057,
+      "sync_fraction": 0.9733232737352784
+    },
+    {
+      "index": 658,
+      "tick_to_fill_ns": 88864730,
+      "scheduled_to_fill_ns": 534104276,
+      "pre_service_ns": 445239546,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 717437,
+      "sync_fraction": 0.9733848288291654
+    },
+    {
+      "index": 659,
+      "tick_to_fill_ns": 88859029,
+      "scheduled_to_fill_ns": 534104165,
+      "pre_service_ns": 445245136,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 711736,
+      "sync_fraction": 0.9734472790604093
+    },
+    {
+      "index": 660,
+      "tick_to_fill_ns": 88853408,
+      "scheduled_to_fill_ns": 534104065,
+      "pre_service_ns": 445250657,
+      "write_overlap_ns": 1647713,
+      "sync_overlap_ns": 86499580,
+      "other_wall_ns": 706115,
+      "sync_fraction": 0.9735088607968757
+    }
+  ]
+}

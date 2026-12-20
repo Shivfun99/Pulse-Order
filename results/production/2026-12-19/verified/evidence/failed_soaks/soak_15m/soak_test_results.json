@@ -1,0 +1,57 @@
+{
+  "status": "INCOMPLETE",
+  "requested_seconds": 900,
+  "elapsed_seconds": 63.87682934999975,
+  "processed": 2045,
+  "error": "SafetyError",
+  "timeline": [
+    {
+      "elapsed_seconds": 9.971441182999115,
+      "orders": 320,
+      "peak_rss_kib": 25924,
+      "journal_bytes": 4292136,
+      "latency_ns": 1359107,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 19.971295821999774,
+      "orders": 640,
+      "peak_rss_kib": 25924,
+      "journal_bytes": 4443688,
+      "latency_ns": 1355881,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 29.971649278999394,
+      "orders": 960,
+      "peak_rss_kib": 25924,
+      "journal_bytes": 4541992,
+      "latency_ns": 1669842,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 39.971644571999605,
+      "orders": 1280,
+      "peak_rss_kib": 25924,
+      "journal_bytes": 4693544,
+      "latency_ns": 1714956,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 49.98266029899969,
+      "orders": 1600,
+      "peak_rss_kib": 25924,
+      "journal_bytes": 4836904,
+      "latency_ns": 9080423,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 63.351483228999314,
+      "orders": 1920,
+      "peak_rss_kib": 25924,
+      "journal_bytes": 4984360,
+      "latency_ns": 2047592,
+      "queue_backlog": 107
+    }
+  ]
+}

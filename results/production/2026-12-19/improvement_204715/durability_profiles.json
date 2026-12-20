@@ -1,0 +1,19 @@
+{
+  "established": {
+    "scope": "Python durable simulation",
+    "policy": "SQLite WAL FULL client and venue, before routing/report publication; retained"
+  },
+  "candidate": {
+    "scope": "Standalone native binary journal, not integrated replacement",
+    "record_bytes": 96,
+    "queue_capacity": 1024,
+    "max_records_default": 1000000,
+    "strict": "One record per write/sync; durability-required publication waits for durable watermark.",
+    "group": "Up to 64 records/100us collection window by default; publication waits for group sync watermark.",
+    "asynchronous": "Enqueue acknowledgement is weaker: records since last successful fdatasync may be lost. 10ms target interval is not a worst-case storage-stall bound.",
+    "restart": "Validate complete prefix, sequence, version, CRC and padding. Complete unacknowledged records may survive. Torn or corrupt tails halt; no silent truncation.",
+    "snapshot": "Pinned successful-sync prefix; separate copying/sync, unique atomic publication. No financial/book snapshot association or segment rotation/compaction yet."
+  },
+  "power_loss_tested": false,
+  "async_sustainable_capacity": "NOT ESTABLISHED: benchmark deliberately waits on each window flush"
+}

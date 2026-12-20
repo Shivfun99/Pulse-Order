@@ -1,0 +1,13 @@
+{
+  "validation": "/home/shiv/Pulse-Order/results/local/production_validation_final_20261219",
+  "historical": "/home/shiv/Pulse-Order/results/local/production_20261219_182631/historical_regression",
+  "control_soak": "/home/shiv/Pulse-Order/results/local/production_20261219_182631/soak_15m_accounted",
+  "integrated_soak": "/home/shiv/Pulse-Order/results/local/production_20261219_182631/integrated_soak_15m",
+  "additional": "/home/shiv/Pulse-Order/results/local/production_20261219_182631/additional_measurements",
+  "components": "/home/shiv/Pulse-Order/results/local/production_20261219_182631/components_final",
+  "failed_soaks": [
+    "/home/shiv/Pulse-Order/results/local/production_20261219_182631/soak_15m/soak_test_results.json",
+    "/home/shiv/Pulse-Order/results/local/production_20261219_182631/soak_15m_async/soak_test_results.json"
+  ],
+  "static_analysis": "Clang --analyze apps/pulsebook_production_native.cpp: exit 0, no diagnostics; limited source scope, not independent security review."
+}

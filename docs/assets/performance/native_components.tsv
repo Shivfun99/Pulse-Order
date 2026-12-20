@@ -1,0 +1,8 @@
+# index	component	p50_ns	p99_ns
+0	Encoding	20	40
+1	Matching	100	371
+2	OMS intent	361	772
+3	Accounting	380	912
+4	Risk	611	1333
+5	WAL enqueue	662	12814
+6	Order ready	3476	40005

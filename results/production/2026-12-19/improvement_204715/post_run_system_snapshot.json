@@ -1,0 +1,18 @@
+{
+  "scope": "Read-only end-of-run snapshot, not continuous frequency/temperature monitoring",
+  "values": {
+    "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq": "1091250",
+    "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor": "powersave",
+    "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "2352518",
+    "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq": "4753000",
+    "/sys/devices/system/cpu/cpu0/cpufreq/scaling_driver": "amd-pstate-epp",
+    "/sys/devices/system/cpu/amd_pstate/status": "active",
+    "/sys/class/hwmon/hwmon6/temp1_input": "41000",
+    "/sys/class/hwmon/hwmon10/temp1_input": "39000",
+    "/sys/class/hwmon/hwmon4/temp3_input": "20850",
+    "/sys/class/hwmon/hwmon4/temp1_input": "20850",
+    "/sys/class/hwmon/hwmon4/temp2_input": "29850",
+    "/sys/class/hwmon/hwmon2/temp1_input": "40000",
+    "/sys/class/hwmon/hwmon7/temp1_input": "40500"
+  }
+}

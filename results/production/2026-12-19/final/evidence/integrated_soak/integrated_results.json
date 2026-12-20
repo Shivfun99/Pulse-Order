@@ -1,0 +1,799 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+  "requested_ticks": 3601,
+  "processed_ticks": 3601,
+  "orders": 7202,
+  "offered_tick_rate": 4.0,
+  "scheduled_span_seconds": 900.0,
+  "elapsed_seconds": 900.7888693570003,
+  "cpu_seconds": 41.08217207,
+  "achieved_ticks_per_second": 3.9976071224886027,
+  "peak_rss_kib": 48744,
+  "tick_to_committed_ack": {
+    "samples": 3601,
+    "retained": 3601,
+    "minimum_ns": 4755750,
+    "mean_ns": 10544149.972229935,
+    "maximum_ns": 576510658,
+    "stddev_ns": 22288710.948812395,
+    "p50_ns": 7753260,
+    "p90_ns": 10669244,
+    "p95_ns": 13985524,
+    "p99_ns": 64551681,
+    "p999_ns": null,
+    "p9999_ns": null
+  },
+  "tick_to_committed_fill": {
+    "samples": 3601,
+    "retained": 3601,
+    "minimum_ns": 5633448,
+    "mean_ns": 12486250.90835879,
+    "maximum_ns": 610468581,
+    "stddev_ns": 28495730.70601905,
+    "p50_ns": 8913145,
+    "p90_ns": 12138002,
+    "p95_ns": 16096250,
+    "p99_ns": 94139107,
+    "p999_ns": null,
+    "p9999_ns": null
+  },
+  "queue_inclusive_tick_completion": {
+    "samples": 3601,
+    "retained": 3601,
+    "minimum_ns": 8003018,
+    "mean_ns": 90140931.43043599,
+    "maximum_ns": 8833277571,
+    "stddev_ns": 652755679.8583425,
+    "p50_ns": 12641499,
+    "p90_ns": 16500903,
+    "p95_ns": 25219015,
+    "p99_ns": 3221850475,
+    "p999_ns": null,
+    "p9999_ns": null
+  },
+  "hedge_submit_to_fill": {
+    "samples": 3601,
+    "retained": 3601,
+    "minimum_ns": 3532584,
+    "mean_ns": 7681912.6520411,
+    "maximum_ns": 476418893,
+    "stddev_ns": 19535266.95118056,
+    "p50_ns": 5371061,
+    "p90_ns": 7176543,
+    "p95_ns": 9727249,
+    "p99_ns": 52586163,
+    "p999_ns": null,
+    "p9999_ns": null
+  },
+  "timeline": [
+    {
+      "elapsed_seconds": 9.783763752000596,
+      "ticks": 40,
+      "orders": 80,
+      "peak_rss_kib": 27412,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 19.897916463,
+      "ticks": 80,
+      "orders": 160,
+      "peak_rss_kib": 27412,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 38.807857079000314,
+      "ticks": 120,
+      "orders": 240,
+      "peak_rss_kib": 27540,
+      "queue_backlog": 35
+    },
+    {
+      "elapsed_seconds": 39.797984265000196,
+      "ticks": 160,
+      "orders": 320,
+      "peak_rss_kib": 27540,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 49.78178602300068,
+      "ticks": 200,
+      "orders": 400,
+      "peak_rss_kib": 27668,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 59.78182679400015,
+      "ticks": 240,
+      "orders": 480,
+      "peak_rss_kib": 27668,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 69.78104913700008,
+      "ticks": 280,
+      "orders": 560,
+      "peak_rss_kib": 28308,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 79.78100781300054,
+      "ticks": 320,
+      "orders": 640,
+      "peak_rss_kib": 28308,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 89.78066255900012,
+      "ticks": 360,
+      "orders": 720,
+      "peak_rss_kib": 28308,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 99.7785554359998,
+      "ticks": 400,
+      "orders": 800,
+      "peak_rss_kib": 28308,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 109.77468260800015,
+      "ticks": 440,
+      "orders": 880,
+      "peak_rss_kib": 28308,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 119.77807966,
+      "ticks": 480,
+      "orders": 960,
+      "peak_rss_kib": 28440,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 129.78243379000014,
+      "ticks": 520,
+      "orders": 1040,
+      "peak_rss_kib": 30488,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 139.78781744300068,
+      "ticks": 560,
+      "orders": 1120,
+      "peak_rss_kib": 30488,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 149.77917154200077,
+      "ticks": 600,
+      "orders": 1200,
+      "peak_rss_kib": 30488,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 159.77920374600035,
+      "ticks": 640,
+      "orders": 1280,
+      "peak_rss_kib": 30488,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 169.77928306899958,
+      "ticks": 680,
+      "orders": 1360,
+      "peak_rss_kib": 30488,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 179.78311073999976,
+      "ticks": 720,
+      "orders": 1440,
+      "peak_rss_kib": 30488,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 189.77547281199986,
+      "ticks": 760,
+      "orders": 1520,
+      "peak_rss_kib": 32636,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 199.7780169029993,
+      "ticks": 800,
+      "orders": 1600,
+      "peak_rss_kib": 32636,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 209.7780054750001,
+      "ticks": 840,
+      "orders": 1680,
+      "peak_rss_kib": 32636,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 219.77917423399958,
+      "ticks": 880,
+      "orders": 1760,
+      "peak_rss_kib": 32636,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 229.7812826770005,
+      "ticks": 920,
+      "orders": 1840,
+      "peak_rss_kib": 32636,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 239.77813301599963,
+      "ticks": 960,
+      "orders": 1920,
+      "peak_rss_kib": 32636,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 249.77896000299916,
+      "ticks": 1000,
+      "orders": 2000,
+      "peak_rss_kib": 34804,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 259.7791377699996,
+      "ticks": 1040,
+      "orders": 2080,
+      "peak_rss_kib": 34804,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 269.77814598700024,
+      "ticks": 1080,
+      "orders": 2160,
+      "peak_rss_kib": 34804,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 279.7811801600001,
+      "ticks": 1120,
+      "orders": 2240,
+      "peak_rss_kib": 34804,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 289.781204601999,
+      "ticks": 1160,
+      "orders": 2320,
+      "peak_rss_kib": 34804,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 299.775223016999,
+      "ticks": 1200,
+      "orders": 2400,
+      "peak_rss_kib": 34804,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 309.77916123400064,
+      "ticks": 1240,
+      "orders": 2480,
+      "peak_rss_kib": 36024,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 319.78025473100024,
+      "ticks": 1280,
+      "orders": 2560,
+      "peak_rss_kib": 36024,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 329.7804291649991,
+      "ticks": 1320,
+      "orders": 2640,
+      "peak_rss_kib": 36024,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 339.7932276770007,
+      "ticks": 1360,
+      "orders": 2720,
+      "peak_rss_kib": 36024,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 349.7812444529991,
+      "ticks": 1400,
+      "orders": 2800,
+      "peak_rss_kib": 36024,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 359.78142363699953,
+      "ticks": 1440,
+      "orders": 2880,
+      "peak_rss_kib": 36024,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 369.7800219620003,
+      "ticks": 1480,
+      "orders": 2960,
+      "peak_rss_kib": 36932,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 379.78009351199944,
+      "ticks": 1520,
+      "orders": 3040,
+      "peak_rss_kib": 37060,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 389.7800570599993,
+      "ticks": 1560,
+      "orders": 3120,
+      "peak_rss_kib": 37188,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 399.780915243,
+      "ticks": 1600,
+      "orders": 3200,
+      "peak_rss_kib": 37188,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 409.7812851759991,
+      "ticks": 1640,
+      "orders": 3280,
+      "peak_rss_kib": 37316,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 419.78210895399934,
+      "ticks": 1680,
+      "orders": 3360,
+      "peak_rss_kib": 37316,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 429.78106370000023,
+      "ticks": 1720,
+      "orders": 3440,
+      "peak_rss_kib": 37700,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 439.7753540970007,
+      "ticks": 1760,
+      "orders": 3520,
+      "peak_rss_kib": 37700,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 449.7797208920001,
+      "ticks": 1800,
+      "orders": 3600,
+      "peak_rss_kib": 37828,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 459.89199625900073,
+      "ticks": 1840,
+      "orders": 3680,
+      "peak_rss_kib": 37956,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 469.7801656419997,
+      "ticks": 1880,
+      "orders": 3760,
+      "peak_rss_kib": 37956,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 479.7798838870003,
+      "ticks": 1920,
+      "orders": 3840,
+      "peak_rss_kib": 38084,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 489.7802451030002,
+      "ticks": 1960,
+      "orders": 3920,
+      "peak_rss_kib": 38340,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 499.77942798000004,
+      "ticks": 2000,
+      "orders": 4000,
+      "peak_rss_kib": 38468,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 509.77881031200013,
+      "ticks": 2040,
+      "orders": 4080,
+      "peak_rss_kib": 38468,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 519.7835145520003,
+      "ticks": 2080,
+      "orders": 4160,
+      "peak_rss_kib": 38596,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 529.8229823769998,
+      "ticks": 2120,
+      "orders": 4240,
+      "peak_rss_kib": 38724,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 539.7818662480004,
+      "ticks": 2160,
+      "orders": 4320,
+      "peak_rss_kib": 38724,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 549.7799312179995,
+      "ticks": 2200,
+      "orders": 4400,
+      "peak_rss_kib": 39108,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 559.7813491249999,
+      "ticks": 2240,
+      "orders": 4480,
+      "peak_rss_kib": 39108,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 569.7826382299991,
+      "ticks": 2280,
+      "orders": 4560,
+      "peak_rss_kib": 39236,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 579.7814265529996,
+      "ticks": 2320,
+      "orders": 4640,
+      "peak_rss_kib": 39236,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 589.7836254020003,
+      "ticks": 2360,
+      "orders": 4720,
+      "peak_rss_kib": 39364,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 599.7813298929996,
+      "ticks": 2400,
+      "orders": 4800,
+      "peak_rss_kib": 39492,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 609.7812418030007,
+      "ticks": 2440,
+      "orders": 4880,
+      "peak_rss_kib": 43972,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 619.781455802,
+      "ticks": 2480,
+      "orders": 4960,
+      "peak_rss_kib": 43972,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 629.7812725629992,
+      "ticks": 2520,
+      "orders": 5040,
+      "peak_rss_kib": 43972,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 639.7848666110003,
+      "ticks": 2560,
+      "orders": 5120,
+      "peak_rss_kib": 43972,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 649.7825813510008,
+      "ticks": 2600,
+      "orders": 5200,
+      "peak_rss_kib": 43972,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 659.7814656650007,
+      "ticks": 2640,
+      "orders": 5280,
+      "peak_rss_kib": 43972,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 669.7814824819998,
+      "ticks": 2680,
+      "orders": 5360,
+      "peak_rss_kib": 44868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 679.781908089999,
+      "ticks": 2720,
+      "orders": 5440,
+      "peak_rss_kib": 44868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 689.7834017410005,
+      "ticks": 2760,
+      "orders": 5520,
+      "peak_rss_kib": 44868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 699.7806256849999,
+      "ticks": 2800,
+      "orders": 5600,
+      "peak_rss_kib": 44868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 709.7819203010004,
+      "ticks": 2840,
+      "orders": 5680,
+      "peak_rss_kib": 44868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 719.7810478129995,
+      "ticks": 2880,
+      "orders": 5760,
+      "peak_rss_kib": 44868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 729.7837784940002,
+      "ticks": 2920,
+      "orders": 5840,
+      "peak_rss_kib": 45992,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 739.7845299159999,
+      "ticks": 2960,
+      "orders": 5920,
+      "peak_rss_kib": 45992,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 749.7819765599997,
+      "ticks": 3000,
+      "orders": 6000,
+      "peak_rss_kib": 45992,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 759.782453804999,
+      "ticks": 3040,
+      "orders": 6080,
+      "peak_rss_kib": 45992,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 769.7820872009997,
+      "ticks": 3080,
+      "orders": 6160,
+      "peak_rss_kib": 45992,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 779.7814493450005,
+      "ticks": 3120,
+      "orders": 6240,
+      "peak_rss_kib": 45992,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 789.7850920149995,
+      "ticks": 3160,
+      "orders": 6320,
+      "peak_rss_kib": 46868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 799.7810430110003,
+      "ticks": 3200,
+      "orders": 6400,
+      "peak_rss_kib": 46868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 809.7883430530001,
+      "ticks": 3240,
+      "orders": 6480,
+      "peak_rss_kib": 46868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 819.7820742059994,
+      "ticks": 3280,
+      "orders": 6560,
+      "peak_rss_kib": 46868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 829.7816761520007,
+      "ticks": 3320,
+      "orders": 6640,
+      "peak_rss_kib": 46868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 839.7854134999998,
+      "ticks": 3360,
+      "orders": 6720,
+      "peak_rss_kib": 46868,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 849.7814057140004,
+      "ticks": 3400,
+      "orders": 6800,
+      "peak_rss_kib": 47748,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 859.7815153459997,
+      "ticks": 3440,
+      "orders": 6880,
+      "peak_rss_kib": 47748,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 869.7864811100008,
+      "ticks": 3480,
+      "orders": 6960,
+      "peak_rss_kib": 47748,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 879.8005714259998,
+      "ticks": 3520,
+      "orders": 7040,
+      "peak_rss_kib": 47748,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 889.7853426370002,
+      "ticks": 3560,
+      "orders": 7120,
+      "peak_rss_kib": 47748,
+      "queue_backlog": 0
+    },
+    {
+      "elapsed_seconds": 899.7940392399996,
+      "ticks": 3600,
+      "orders": 7200,
+      "peak_rss_kib": 47748,
+      "queue_backlog": 0
+    }
+  ],
+  "faults": [
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 26906944,
+      "at_tick": 240
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 88937912,
+      "at_tick": 480
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 37450762,
+      "at_tick": 720
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 48144131,
+      "at_tick": 960
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 178378360,
+      "at_tick": 1200
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 56774181,
+      "at_tick": 1440
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 68407060,
+      "at_tick": 1680
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 275248703,
+      "at_tick": 1920
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 79068098,
+      "at_tick": 2160
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 82269831,
+      "at_tick": 2400
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 378198192,
+      "at_tick": 2640
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 408005298,
+      "at_tick": 2880
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 97157064,
+      "at_tick": 3120
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 102651407,
+      "at_tick": 3360
+    },
+    {
+      "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+      "status": "PASS",
+      "elapsed_ns": 741304797,
+      "at_tick": 3600
+    }
+  ],
+  "final_position": 0,
+  "final_cash": -72020,
+  "duplicate_financial_executions": 0,
+  "correctness_violations": 0,
+  "reference_match": true,
+  "final_state_sha256": "55c8443570ced44e2000780c3b8f226dab844f14dd63163fb3e2737232f10990"
+}

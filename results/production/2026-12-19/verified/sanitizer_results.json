@@ -1,0 +1,110 @@
+{
+  "commands": [
+    {
+      "name": "sanitizer_configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/shiv/Pulse-Order",
+        "-B",
+        "/home/shiv/Pulse-Order/build-production-sanitize",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DPULSEBOOK_ENABLE_DPDK=OFF",
+        "-DPULSEBOOK_ENABLE_AF_XDP=OFF",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.21511431399994763
+    },
+    {
+      "name": "sanitizer_build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/shiv/Pulse-Order/build-production-sanitize",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 43.82608899099978
+    },
+    {
+      "name": "sanitizer_tests",
+      "command": [
+        "cmake",
+        "-E",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "/home/shiv/Pulse-Order/build-production-sanitize",
+        "--output-on-failure",
+        "-E",
+        "production_controls"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.781718982998427
+    },
+    {
+      "name": "sanitizer_native_integration",
+      "command": [
+        "cmake",
+        "-E",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "PULSE_PRODUCTION_NATIVE=/home/shiv/Pulse-Order/build-production-sanitize/pulsebook_production_native",
+        "/usr/bin/python3",
+        "-B",
+        "/home/shiv/Pulse-Order/tests/test_production.py",
+        "NativeIntegration",
+        "--evidence-json",
+        "/home/shiv/Pulse-Order/results/local/production_validation_final_20261219/sanitizer_native_tests.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.4159371679998003
+    },
+    {
+      "name": "tsan_configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/shiv/Pulse-Order",
+        "-B",
+        "/home/shiv/Pulse-Order/build-production-tsan",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DPULSEBOOK_ENABLE_DPDK=OFF",
+        "-DPULSEBOOK_ENABLE_AF_XDP=OFF",
+        "-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.2649529970003641
+    },
+    {
+      "name": "tsan_build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/shiv/Pulse-Order/build-production-tsan",
+        "--parallel",
+        "2",
+        "--target",
+        "pulsebook_test_spsc_queue"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.11460504900060187
+    },
+    {
+      "name": "tsan_spsc",
+      "command": [
+        "/home/shiv/Pulse-Order/build-production-tsan/pulsebook_test_spsc_queue"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06420677700043598
+    }
+  ],
+  "leak_detection": "detect_leaks=1 explicitly requested in final runner",
+  "static_analysis": "Clang --analyze apps/pulsebook_production_native.cpp: exit 0, no diagnostics; limited source scope, not independent security review.",
+  "scope": "ASan/UBSan/LeakSan native suite/bridge; TSan native SPSC only."
+}

@@ -1,0 +1,125 @@
+{
+  "crashes": [
+    {
+      "scenario": "before_intent",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2450852,
+      "unresolved_orders": 0,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "97777a90abac0c163da0cfe9ed88a9bc9eafcd5c4a68ff7fef9fc546898f1555",
+      "wall_ns": 74257845
+    },
+    {
+      "scenario": "uncommitted_intent",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2351937,
+      "unresolved_orders": 0,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "97777a90abac0c163da0cfe9ed88a9bc9eafcd5c4a68ff7fef9fc546898f1555",
+      "wall_ns": 72215171
+    },
+    {
+      "scenario": "after_intent",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2874117,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+      "wall_ns": 72555609
+    },
+    {
+      "scenario": "after_partial_fill",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2048387,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "e0a264f7f581cd8623f9227f9ba5f9c835f695dd33bdc249218e20cbabfb8047",
+      "wall_ns": 76586147
+    },
+    {
+      "scenario": "during_cancel",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2561520,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "5b07c920a492207584090935471511469b50560eb1003a3667cd201449457e52",
+      "wall_ns": 74060145
+    },
+    {
+      "scenario": "during_replace",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2369559,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "08d0e56fa3fe0e1be55fd897e4847b462890cdecc17fe9ba893e4283eef65aff",
+      "wall_ns": 77182888
+    },
+    {
+      "scenario": "during_snapshot",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2476289,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "e0a264f7f581cd8623f9227f9ba5f9c835f695dd33bdc249218e20cbabfb8047",
+      "wall_ns": 95196072
+    }
+  ],
+  "feed": {
+    "status": "PASS",
+    "gap_detection_ns": 38472,
+    "recovery_apply_ns": 24506,
+    "next_sequence": 3,
+    "applied": [
+      [
+        1,
+        "61"
+      ],
+      [
+        2,
+        "62"
+      ]
+    ],
+    "scope": "Single synthetic local Mold gap and A/B repair; not network retransmission latency"
+  },
+  "bundle_tests": [
+    {
+      "test": "__main__.NativeIntegration.test_durable_local_venue_and_complete_bundle_recovery",
+      "status": "PASS",
+      "elapsed_ns": 27561413
+    },
+    {
+      "test": "__main__.NativeIntegration.test_lost_ack_fill_replayed_from_durable_venue_without_resend",
+      "status": "PASS",
+      "elapsed_ns": 13711116
+    },
+    {
+      "test": "__main__.RuntimeTests.test_restart_reconcile_no_blind_resend",
+      "status": "PASS",
+      "elapsed_ns": 2532345
+    },
+    {
+      "test": "__main__.RuntimeTests.test_snapshot_fsync_does_not_hold_admission_lock",
+      "status": "PASS",
+      "elapsed_ns": 3561557
+    },
+    {
+      "test": "__main__.RuntimeTests.test_snapshot_restore_deterministic_replay_and_corruption",
+      "status": "PASS",
+      "elapsed_ns": 5524523
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+test_ab_loss_reorder_and_native_callback_order (__main__.FeedTests.test_ab_loss_reorder_and_native_callback_order) ... ok
+test_bounded_reorder_stale_reset_and_end (__main__.FeedTests.test_bounded_reorder_stale_reset_and_end) ... ok
+test_full_reorder_window_accepts_the_gap_repair (__main__.FeedTests.test_full_reorder_window_accepts_the_gap_repair) ... ok
+test_seeded_fault_arbitration (__main__.FeedTests.test_seeded_fault_arbitration) ... ok
+test_atomic_market_batch_matches_separate_updates_and_replay (__main__.MarketBatchTests.test_atomic_market_batch_matches_separate_updates_and_replay) ... ok
+test_close_keeps_fence_until_inflight_route_finishes (__main__.NativeIntegration.test_close_keeps_fence_until_inflight_route_finishes) ... ok
+test_complete_itch_to_simulated_fill (__main__.NativeIntegration.test_complete_itch_to_simulated_fill) ... ok
+test_durable_local_venue_and_complete_bundle_recovery (__main__.NativeIntegration.test_durable_local_venue_and_complete_bundle_recovery) ... ok
+test_failed_integrated_hedge_retains_partial_position_and_revokes_admission (__main__.NativeIntegration.test_failed_integrated_hedge_retains_partial_position_and_revokes_admission) ... ok
+test_gateway_native_fills_cancels_kill_and_symbol_isolation (__main__.NativeIntegration.test_gateway_native_fills_cancels_kill_and_symbol_isolation) ... ok
+test_itch_ab_feed_native_reference_and_strategy (__main__.NativeIntegration.test_itch_ab_feed_native_reference_and_strategy) ... ok
+test_lost_ack_fill_replayed_from_durable_venue_without_resend (__main__.NativeIntegration.test_lost_ack_fill_replayed_from_durable_venue_without_resend) ... ok
+test_real_ouch_soup_native_matching_and_durable_fills (__main__.NativeIntegration.test_real_ouch_soup_native_matching_and_durable_fills) ... ok
+test_configuration_rejects_live_and_unknown_limits (__main__.OperationsTests.test_configuration_rejects_live_and_unknown_limits) ... ok
+test_owner_authenticated_unix_health_and_controls (__main__.OperationsTests.test_owner_authenticated_unix_health_and_controls) ... ok
+test_crashes_at_lifecycle_boundaries (__main__.ProcessRecoveryTests.test_crashes_at_lifecycle_boundaries) ... ok
+test_real_process_fencing_crash_and_controlled_takeover (__main__.ProcessRecoveryTests.test_real_process_fencing_crash_and_controlled_takeover) ... ok
+test_ouch_golden_fields_and_version (__main__.ProtocolTests.test_ouch_golden_fields_and_version) ... ok
+test_soup_fragmentation_concatenation_and_bounds (__main__.ProtocolTests.test_soup_fragmentation_concatenation_and_bounds) ... ok
+test_soup_session_heartbeat_reconnect (__main__.ProtocolTests.test_soup_session_heartbeat_reconnect) ... ok
+test_spec_golden_mold (__main__.ProtocolTests.test_spec_golden_mold) ... ok
+test_actual_sqlite_capacity_error_rolls_back_and_halts (__main__.RuntimeTests.test_actual_sqlite_capacity_error_rolls_back_and_halts) ... ok
+test_collars_overflow_strategy_and_self_trade (__main__.RuntimeTests.test_collars_overflow_strategy_and_self_trade) ... ok
+test_concurrent_global_position_reservation (__main__.RuntimeTests.test_concurrent_global_position_reservation) ... ok
+test_daily_loss_and_rate_limits_fail_closed (__main__.RuntimeTests.test_daily_loss_and_rate_limits_fail_closed) ... ok
+test_fencing_and_configuration_integrity (__main__.RuntimeTests.test_fencing_and_configuration_integrity) ... ok
+test_fill_before_ack_cancel_race_duplicate (__main__.RuntimeTests.test_fill_before_ack_cancel_race_duplicate) ... ok
+test_full_fill_does_not_release_pending_replacement_liability (__main__.RuntimeTests.test_full_fill_does_not_release_pending_replacement_liability) ... ok
+test_independent_cash_position_reference_randomized (__main__.RuntimeTests.test_independent_cash_position_reference_randomized) ... ok
+test_journal_corruption_and_resource_fail_closed (__main__.RuntimeTests.test_journal_corruption_and_resource_fail_closed) ... ok
+test_kill_barrier_precedes_journal_lock_wait (__main__.RuntimeTests.test_kill_barrier_precedes_journal_lock_wait) ... ok
+test_pending_replacement_self_trade_price (__main__.RuntimeTests.test_pending_replacement_self_trade_price) ... ok
+test_persisted_wire_cursor_and_partial_cancel (__main__.RuntimeTests.test_persisted_wire_cursor_and_partial_cancel) ... ok
+test_price_cost_pnl_crossing_and_rounding (__main__.RuntimeTests.test_price_cost_pnl_crossing_and_rounding) ... ok
+test_randomized_average_cost_and_cancel_accounting_reference (__main__.RuntimeTests.test_randomized_average_cost_and_cancel_accounting_reference) ... ok
+test_replacement_reserves_worst_case_and_fill_race (__main__.RuntimeTests.test_replacement_reserves_worst_case_and_fill_race) ... ok
+test_restart_reconcile_no_blind_resend (__main__.RuntimeTests.test_restart_reconcile_no_blind_resend) ... ok
+test_snapshot_fsync_does_not_hold_admission_lock (__main__.RuntimeTests.test_snapshot_fsync_does_not_hold_admission_lock) ... ok
+test_snapshot_restore_deterministic_replay_and_corruption (__main__.RuntimeTests.test_snapshot_restore_deterministic_replay_and_corruption) ... ok
+test_stale_market_state_kill_and_explicit_rearm (__main__.RuntimeTests.test_stale_market_state_kill_and_explicit_rearm) ... ok
+test_replication_corruption_and_directory_replacement_halt (__main__.StandbyTests.test_replication_corruption_and_directory_replacement_halt) ... ok
+test_replication_delayed_heartbeat_and_fenced_takeover (__main__.StandbyTests.test_replication_delayed_heartbeat_and_fenced_takeover) ... ok
+test_chunked_native_response_and_fragmentation (__main__.TransportBoundaryTests.test_chunked_native_response_and_fragmentation) ... ok
+test_native_bound_malformed_extra_and_deadline_fail_closed (__main__.TransportBoundaryTests.test_native_bound_malformed_extra_and_deadline_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 4.099s
+
+OK

@@ -1,0 +1,13 @@
+Test project /home/shiv/Pulse-Order/build-production-sanitize
+    Start 17: pulsebook_test_binary_journal
+1/4 Test #17: pulsebook_test_binary_journal .........   Passed    0.28 sec
+    Start 18: pulsebook_test_financial_account
+2/4 Test #18: pulsebook_test_financial_account ......   Passed    0.01 sec
+    Start 19: pulsebook_test_journal_snapshot
+3/4 Test #19: pulsebook_test_journal_snapshot .......   Passed    0.03 sec
+    Start 28: pulsebook_test_accounting_reference
+4/4 Test #28: pulsebook_test_accounting_reference ...   Passed    0.37 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.69 sec

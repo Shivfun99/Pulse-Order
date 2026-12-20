@@ -1,0 +1,41 @@
+[
+  {
+    "name": "sanitizers_final",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build-production-sanitize",
+      "--output-on-failure",
+      "-R",
+      "binary_journal|journal_snapshot|financial_account|accounting_reference"
+    ],
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 0.7041391700004169
+  },
+  {
+    "name": "tsan_journal_final",
+    "command": [
+      "./build-production-tsan/pulsebook_test_binary_journal"
+    ],
+    "environment": {
+      "TSAN_OPTIONS": "halt_on_error=1"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 0.31122690299889655
+  },
+  {
+    "name": "tsan_snapshot_final",
+    "command": [
+      "./build-production-tsan/pulsebook_test_journal_snapshot"
+    ],
+    "environment": {
+      "TSAN_OPTIONS": "halt_on_error=1"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 0.03551421299926005
+  }
+]
