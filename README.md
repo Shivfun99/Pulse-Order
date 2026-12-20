@@ -2,6 +2,16 @@
 
 Native C++20 trading simulation infrastructure: NASDAQ TotalView-ITCH market-by-order reconstruction, strategy execution, pre-trade risk, OMS, price-time matching, accounting, durable journaling and recovery. Linux networking experiments exercise AF_XDP and DPDK separately.
 
+**Networking status: AF_XDP generic/copy — partial network-stack bypass.** Selected Ethernet frames are redirected to userspace instead of normal network-stack delivery. The Linux NIC driver, generic kernel receive path and packet copies remain involved. Direct NIC DMA through DPDK and AF_XDP zero-copy have not been verified.
+
+| Verified experiment | Data processed | Measured result |
+|---|---|---|
+| AF_XDP Nasdaq packet engine | 1,000 AAPL ITCH records; 33,463 ITCH bytes; 88 encoded order responses | **3.807 µs p50** from RX descriptor handling to order-response TX submission, across 84 timed order responses |
+| Full software network round trip | Same packet test; 900 timed responses after 100 warmup records | **1.991 ms p50** through Wi-Fi, router and Ethernet, including both software processes |
+| Offline full-market replay | **268,744,780 records**, **8,906 symbols**, **8.25 GB** of decompressed ITCH data | **1.429 million records/s** median; **188.03 seconds** median across three full-file runs |
+
+The full-day replay was offline; its 268.7 million records were not transmitted through AF_XDP. Descriptor-to-TX timing excludes kernel RX, queueing and the wire; **physical-wire latency has not been measured**. [Packet-test evidence](results/production/2026-12-20/release/network_evidence.json) · [Replay evidence](results/production/2026-12-19/final/evidence/historical/market_throughput_1/counts.json)
+
 The project connects market-data correctness to order lifecycle and financial state, then measures CPU work, persistence and queueing independently. It is a production-oriented systems engineering project, **not independently certified or approved for live exchange deployment**. Historical feeds, simulated fills and experimental networking do not constitute live exchange connectivity.
 
 [Quick start](#quick-start) · [Architecture](docs/architecture/SYSTEM_DESIGN.md) · [Results and charts](docs/performance/BENCHMARK_RESULTS.md) · [Documentation index](docs/README.md)
