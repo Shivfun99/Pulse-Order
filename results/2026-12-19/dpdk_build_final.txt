@@ -1,0 +1,60 @@
+[0/1] Re-running CMake...
+-- DPDK Ring PMD library: /usr/lib/x86_64-linux-gnu/dpdk/pmds-26.0/librte_net_ring.so
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/shiv/Pulse-Order/build
+[1/56] Generating pulsebook_probe.bpf.o
+[2/56] Building CXX object CMakeFiles/pulsebook_test_engine_wire_adapter.dir/tests/test_engine_wire_adapter.cpp.o
+[3/56] Building CXX object CMakeFiles/pulsebook_test_engine_scenarios.dir/tests/test_engine_scenarios.cpp.o
+[4/56] Building CXX object CMakeFiles/pulsebook_test_order_manager.dir/tests/test_order_manager.cpp.o
+[5/56] Building CXX object CMakeFiles/pulsebook_test_engine_snapshot.dir/tests/test_engine_snapshot.cpp.o
+[6/56] Building CXX object CMakeFiles/pulsebook_test_afxdp_filter.dir/tests/test_afxdp_filter.cpp.o
+[7/56] Building CXX object CMakeFiles/pulsebook_test_local_exchange.dir/tests/test_local_exchange.cpp.o
+[8/56] Building CXX object CMakeFiles/pulsebook_test_price_time_exchange.dir/tests/test_price_time_exchange.cpp.o
+[9/56] Building CXX object CMakeFiles/pulsebook_test_historical_pipeline.dir/tests/test_historical_pipeline.cpp.o
+[10/56] Building CXX object CMakeFiles/pulsebook_test_benchmark_statistics.dir/tests/test_benchmark_statistics.cpp.o
+[11/56] Building CXX object CMakeFiles/pulsebook_test_itch_decoder.dir/tests/test_itch_decoder.cpp.o
+[12/56] Building CXX object CMakeFiles/pulsebook_test_itch_packet_engine.dir/tests/test_itch_packet_engine.cpp.o
+[13/56] Building CXX object CMakeFiles/pulsebook_itch_sample.dir/apps/pulsebook_itch_sample.cpp.o
+[14/56] Building CXX object CMakeFiles/pulsebook_itch_replay.dir/apps/pulsebook_itch_replay.cpp.o
+[15/56] Building CXX object CMakeFiles/pulsebook_component_benchmark.dir/apps/pulsebook_component_benchmark.cpp.o
+[16/56] Building CXX object CMakeFiles/pulsebook_historical_benchmark.dir/apps/pulsebook_historical_benchmark.cpp.o
+[17/56] Building CXX object CMakeFiles/pulsebook_itch_packet_check.dir/apps/pulsebook_itch_packet_check.cpp.o
+[18/56] Building CXX object CMakeFiles/pulsebook_loopback_latency.dir/apps/pulsebook_loopback_latency.cpp.o
+[19/56] Building CXX object CMakeFiles/pulsebook_cache_benchmark.dir/apps/pulsebook_cache_benchmark.cpp.o
+[20/56] Building CXX object CMakeFiles/pulsebook_exchange_scenarios.dir/apps/pulsebook_exchange_scenarios.cpp.o
+[21/56] Building CXX object CMakeFiles/pulsebook_load_benchmark.dir/apps/pulsebook_load_benchmark.cpp.o
+[22/56] Building CXX object CMakeFiles/pulsebook_afpacket_benchmark_generator.dir/apps/pulsebook_afpacket_benchmark_generator.cpp.o
+[23/56] Building CXX object CMakeFiles/pulsebook_dpdk_scenarios.dir/apps/pulsebook_dpdk_scenarios.cpp.o
+[24/56] Building CXX object CMakeFiles/pulsebook_dpdk_afpacket_engine.dir/apps/pulsebook_dpdk_afpacket_engine.cpp.o
+[25/56] Building CXX object CMakeFiles/pulsebook_dpdk_latency_benchmark.dir/apps/pulsebook_dpdk_latency_benchmark.cpp.o
+[26/56] Building CXX object CMakeFiles/pulsebook_dpdk_regime_benchmark.dir/apps/pulsebook_dpdk_regime_benchmark.cpp.o
+[27/56] Building CXX object CMakeFiles/pulsebook_dpdk_afpacket_latency.dir/apps/pulsebook_dpdk_afpacket_latency.cpp.o
+[28/56] Linking CXX executable pulsebook_test_engine_wire_adapter
+[29/56] Linking CXX executable pulsebook_test_engine_scenarios
+[30/56] Linking CXX executable pulsebook_test_engine_snapshot
+[31/56] Linking CXX executable pulsebook_test_order_manager
+[32/56] Linking CXX executable pulsebook_test_local_exchange
+[33/56] Linking CXX executable pulsebook_test_afxdp_filter
+[34/56] Linking CXX executable pulsebook_test_historical_pipeline
+[35/56] Linking CXX executable pulsebook_test_price_time_exchange
+[36/56] Linking CXX executable pulsebook_test_benchmark_statistics
+[37/56] Linking CXX executable pulsebook_test_itch_packet_engine
+[38/56] Linking CXX executable pulsebook_test_itch_decoder
+[39/56] Linking CXX executable pulsebook_itch_replay
+[40/56] Linking CXX executable pulsebook_itch_sample
+[41/56] Linking CXX executable pulsebook_historical_benchmark
+[42/56] Linking CXX executable pulsebook_component_benchmark
+[43/56] Linking CXX executable pulsebook_itch_packet_check
+[44/56] Linking CXX executable pulsebook_loopback_latency
+[45/56] Linking CXX executable pulsebook_load_benchmark
+[46/56] Linking CXX executable pulsebook_cache_benchmark
+[47/56] Linking CXX executable pulsebook_exchange_scenarios
+[48/56] Linking CXX executable pulsebook_afpacket_benchmark_generator
+[49/56] Linking CXX executable pulsebook_dpdk_scenarios
+[50/56] Linking CXX executable pulsebook_dpdk_afpacket_engine
+[51/56] Linking CXX executable pulsebook_dpdk_latency_benchmark
+[52/56] Linking CXX executable pulsebook_dpdk_regime_benchmark
+[53/56] Linking CXX executable pulsebook_dpdk_afpacket_latency
+[54/56] Building CXX object CMakeFiles/pulsebook_afxdp_probe.dir/apps/pulsebook_afxdp_probe.cpp.o
+[55/56] Linking CXX executable pulsebook_afxdp_probe

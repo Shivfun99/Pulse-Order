@@ -1,0 +1,49 @@
+ M .gitignore
+ M CMakeLists.txt
+ M README.md
+ M include/pulsebook/risk/risk_guard.hpp
+ M upcoming_version.md
+?? apps/pulsebook_afxdp_probe.cpp
+?? apps/pulsebook_cache_benchmark.cpp
+?? apps/pulsebook_component_benchmark.cpp
+?? apps/pulsebook_dpdk_nic_probe.cpp
+?? apps/pulsebook_historical_benchmark.cpp
+?? apps/pulsebook_itch_packet_check.cpp
+?? apps/pulsebook_itch_sample.cpp
+?? apps/pulsebook_load_benchmark.cpp
+?? apps/pulsebook_loopback_latency.cpp
+?? bpf/
+?? docs/AF_XDP_PROBE.md
+?? docs/BENCHMARK_IMPLEMENTATION_PLAN.md
+?? docs/COMPLETE_BENCHMARKS.md
+?? docs/COMPLETE_BENCHMARK_REPORT.md
+?? docs/HARDWARE_BYPASS.md
+?? include/pulsebook/bench/options.hpp
+?? include/pulsebook/bench/spsc_queue.hpp
+?? include/pulsebook/bench/statistics.hpp
+?? include/pulsebook/dpdk/nic_probe_frame.hpp
+?? include/pulsebook/replay/historical_book.hpp
+?? include/pulsebook/replay/itch_decoder.hpp
+?? include/pulsebook/replay/reference_book.hpp
+?? include/pulsebook/replay/trading_pipeline.hpp
+?? include/pulsebook/sim/price_time_exchange.hpp
+?? include/pulsebook/xdp/
+?? results/2026-12-19/
+?? scripts/afxdp_probe.py
+?? scripts/afxdp_veth_probe.py
+?? scripts/benchmark_all.py
+?? scripts/benchmark_all.sh
+?? scripts/hardware_bypass_probe.py
+?? tests/test_afxdp_filter.cpp
+?? tests/test_afxdp_probe_guard.py
+?? tests/test_afxdp_veth_guard.py
+?? tests/test_benchmark_integration.py
+?? tests/test_benchmark_statistics.cpp
+?? tests/test_hardware_probe_guard.py
+?? tests/test_historical_pipeline.cpp
+?? tests/test_itch_decoder.cpp
+?? tests/test_itch_packet_engine.cpp
+?? tests/test_itch_sample_export.py
+?? tests/test_nic_probe_frame.cpp
+?? tests/test_price_time_exchange.cpp
+?? tests/test_spsc_queue.cpp

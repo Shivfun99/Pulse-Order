@@ -1,0 +1,79 @@
+[
+  {
+    "scenario": "before_intent",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 2456797,
+    "unresolved_orders": 0,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "97777a90abac0c163da0cfe9ed88a9bc9eafcd5c4a68ff7fef9fc546898f1555",
+    "wall_ns": 74937240
+  },
+  {
+    "scenario": "uncommitted_intent",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 3015746,
+    "unresolved_orders": 0,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "97777a90abac0c163da0cfe9ed88a9bc9eafcd5c4a68ff7fef9fc546898f1555",
+    "wall_ns": 80195040
+  },
+  {
+    "scenario": "after_intent",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 3040422,
+    "unresolved_orders": 1,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+    "wall_ns": 77607808
+  },
+  {
+    "scenario": "after_partial_fill",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 2494488,
+    "unresolved_orders": 1,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "e0a264f7f581cd8623f9227f9ba5f9c835f695dd33bdc249218e20cbabfb8047",
+    "wall_ns": 80443005
+  },
+  {
+    "scenario": "during_cancel",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 2549090,
+    "unresolved_orders": 1,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "5b07c920a492207584090935471511469b50560eb1003a3667cd201449457e52",
+    "wall_ns": 92500006
+  },
+  {
+    "scenario": "during_replace",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 2285286,
+    "unresolved_orders": 1,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "08d0e56fa3fe0e1be55fd897e4847b462890cdecc17fe9ba893e4283eef65aff",
+    "wall_ns": 78592695
+  },
+  {
+    "scenario": "during_snapshot",
+    "status": "PASS",
+    "seed": null,
+    "recovery_ns": 4336041,
+    "unresolved_orders": 1,
+    "duplicate_financial_executions": 0,
+    "automatic_resubmissions": 0,
+    "final_state_sha256": "e0a264f7f581cd8623f9227f9ba5f9c835f695dd33bdc249218e20cbabfb8047",
+    "wall_ns": 113708538
+  }
+]

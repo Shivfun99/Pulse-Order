@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "mode": "simulation",
+  "state_directory": "/var/lib/pulse-order",
+  "control_socket": "/var/lib/pulse-order/control.sock",
+  "durability": "full",
+  "limits": {
+    "max_quantity": 100,
+    "max_order_value": 1000000,
+    "position": 1000,
+    "gross": 10000000,
+    "net": 10000000,
+    "strategy_gross": 5000000,
+    "outstanding": 128,
+    "submissions_per_second": 100,
+    "cancels_per_second": 100,
+    "daily_loss": 1000000,
+    "collar_bps": 500,
+    "stale_ns": 1000000000
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "tests_exit_code": 0,
+  "reference_runs": [
+    {
+      "kind": "validation",
+      "variant": "reference",
+      "run": 0,
+      "folder": "validation_reference_0",
+      "status": "PASS",
+      "counts": {
+        "complete_to_eof": true,
+        "records_scanned": 110040,
+        "bytes_consumed": 4181368,
+        "valid_records": 110040,
+        "book_events": 110032,
+        "unsupported": 0,
+        "malformed": 0,
+        "skipped_records": 0,
+        "orders": 0,
+        "risk_rejections": 0,
+        "session_suppressed": 0,
+        "instruments": 1,
+        "active_orders": 110032,
+        "reference_checks": 1,
+        "timestamp_regressions": 0,
+        "first_timestamp_ns": 1000,
+        "last_timestamp_ns": 110040000,
+        "wall_seconds": 0.044007642,
+        "cpu_seconds": 0.044028,
+        "cpu_utilization_percent": 100.046260147,
+        "peak_rss_kib": 43224,
+        "observed_cpu_migrations": 0,
+        "records_per_second": 2500474.8039,
+        "book_events_per_second": 2500293.01729,
+        "instrumented": false,
+        "pooled": false,
+        "event_digest": 4444745170649900179,
+        "order_resource_allocations": 110035,
+        "order_resource_deallocations": 1,
+        "order_resource_allocated_bytes": 7793632,
+        "order_resource_peak_bytes": 7255176,
+        "error": "",
+        "types": {
+          "A": 110032,
+          "H": 1,
+          "R": 1,
+          "S": 6
+        },
+        "session_markers_ns": {
+          "C": 110040000,
+          "E": 110039000,
+          "M": 110038000,
+          "O": 1000,
+          "Q": 5000,
+          "S": 4000
+        }
+      },
+      "process_wall_seconds": 0.06454730600034964,
+      "process_cpu_seconds": 0.06408800000000026,
+      "process_cpu_utilization_percent": 99.28841956572613
+    }
+  ],
+  "imported_reference": null,
+  "complete_core_runs": 2,
+  "deterministic_event_digest": true,
+  "deterministic_counts": true,
+  "failures": [],
+  "load_delivery": {
+    "trials": 3,
+    "counters_present": true,
+    "all_events_accounted": true,
+    "all_requested_events_offered": true,
+    "lossless_backpressure": true
+  },
+  "ordered_complete_session_markers": true,
+  "matches_imported_reference_counts": null,
+  "matches_executed_reference_counts": true
+}

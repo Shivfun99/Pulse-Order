@@ -1,0 +1,322 @@
+[
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/validation.py",
+    "line": 38,
+    "function": "benchmark",
+    "calls": 1,
+    "self_seconds": 0.008131994,
+    "cumulative_seconds": 3.3052910050000004
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 292,
+    "function": "command",
+    "calls": 1610,
+    "self_seconds": 0.008106397000000001,
+    "cumulative_seconds": 3.194928012
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 308,
+    "function": "_command",
+    "calls": 1610,
+    "self_seconds": 0.041974568000000004,
+    "cumulative_seconds": 3.1839970990000004
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'execute' of 'sqlite3.Connection' objects>",
+    "calls": 6068,
+    "self_seconds": 2.384332425,
+    "cumulative_seconds": 2.384332425
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.next>",
+    "calls": 2420,
+    "self_seconds": 0.002817345,
+    "cumulative_seconds": 2.36086653
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 108,
+    "function": "transaction",
+    "calls": 2420,
+    "self_seconds": 0.004438582,
+    "cumulative_seconds": 2.358049185
+  },
+  {
+    "file": "/usr/lib/python3.14/contextlib.py",
+    "line": 145,
+    "function": "__exit__",
+    "calls": 1210,
+    "self_seconds": 0.0020765270000000003,
+    "cumulative_seconds": 2.345525771
+  },
+  {
+    "file": "/usr/lib/python3.14/copy.py",
+    "line": 110,
+    "function": "deepcopy",
+    "calls": 561954,
+    "self_seconds": 0.138626376,
+    "cumulative_seconds": 0.35135497200000004
+  },
+  {
+    "file": "/usr/lib/python3.14/copy.py",
+    "line": 198,
+    "function": "_deepcopy_dict",
+    "calls": 29656,
+    "self_seconds": 0.159953077,
+    "cumulative_seconds": 0.346570935
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 140,
+    "function": "append",
+    "calls": 1210,
+    "self_seconds": 0.008000561,
+    "cumulative_seconds": 0.285776175
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 39,
+    "function": "canonical",
+    "calls": 5632,
+    "self_seconds": 0.007683024,
+    "cumulative_seconds": 0.14017497
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.sum>",
+    "calls": 4432,
+    "self_seconds": 0.006064866,
+    "cumulative_seconds": 0.139649335
+  },
+  {
+    "file": "/usr/lib/python3.14/json/__init__.py",
+    "line": 185,
+    "function": "dumps",
+    "calls": 5633,
+    "self_seconds": 0.015772196000000002,
+    "cumulative_seconds": 0.13035427400000002
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 141,
+    "function": "<genexpr>",
+    "calls": 4840,
+    "self_seconds": 0.010579492000000001,
+    "cumulative_seconds": 0.128191745
+  },
+  {
+    "file": "/usr/lib/python3.14/json/encoder.py",
+    "line": 185,
+    "function": "encode",
+    "calls": 5633,
+    "self_seconds": 0.01173191,
+    "cumulative_seconds": 0.111776733
+  },
+  {
+    "file": "/usr/lib/python3.14/json/encoder.py",
+    "line": 207,
+    "function": "iterencode",
+    "calls": 5633,
+    "self_seconds": 0.095615107,
+    "cumulative_seconds": 0.09561533700000001
+  },
+  {
+    "file": "/usr/lib/python3.14/glob.py",
+    "line": 452,
+    "function": "select_wildcard",
+    "calls": 4840,
+    "self_seconds": 0.006497933,
+    "cumulative_seconds": 0.050732752000000006
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 223,
+    "function": "__init__",
+    "calls": 2,
+    "self_seconds": 8.4559e-05,
+    "cumulative_seconds": 0.048969881
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 531,
+    "function": "close",
+    "calls": 2,
+    "self_seconds": 2.4375000000000003e-05,
+    "cumulative_seconds": 0.048623512
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 199,
+    "function": "close",
+    "calls": 2,
+    "self_seconds": 7.685e-06,
+    "cumulative_seconds": 0.048563009000000004
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'close' of 'sqlite3.Connection' objects>",
+    "calls": 2,
+    "self_seconds": 0.048555324000000004,
+    "cumulative_seconds": 0.048555324000000004
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 74,
+    "function": "__init__",
+    "calls": 2,
+    "self_seconds": 0.013167710000000001,
+    "cumulative_seconds": 0.040422602
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method posix.stat>",
+    "calls": 7270,
+    "self_seconds": 0.034587762,
+    "cumulative_seconds": 0.039217427
+  },
+  {
+    "file": "/usr/lib/python3.14/glob.py",
+    "line": 551,
+    "function": "scandir",
+    "calls": 1210,
+    "self_seconds": 0.021838936,
+    "cumulative_seconds": 0.038299748
+  },
+  {
+    "file": "/usr/lib/python3.14/pathlib/__init__.py",
+    "line": 844,
+    "function": "glob",
+    "calls": 1210,
+    "self_seconds": 0.00928061,
+    "cumulative_seconds": 0.031764618
+  },
+  {
+    "file": "/usr/lib/python3.14/copy.py",
+    "line": 212,
+    "function": "_keep_alive",
+    "calls": 29656,
+    "self_seconds": 0.021395216,
+    "cumulative_seconds": 0.030616781000000003
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 488,
+    "function": "invariants",
+    "calls": 1212,
+    "self_seconds": 0.021183151,
+    "cumulative_seconds": 0.029316057000000003
+  },
+  {
+    "file": "/usr/lib/python3.14/pathlib/__init__.py",
+    "line": 686,
+    "function": "is_file",
+    "calls": 3630,
+    "self_seconds": 0.0033510980000000003,
+    "cumulative_seconds": 0.028378555000000003
+  },
+  {
+    "file": "<frozen genericpath>",
+    "line": 36,
+    "function": "isfile",
+    "calls": 3630,
+    "self_seconds": 0.003098365,
+    "cumulative_seconds": 0.025027457000000003
+  },
+  {
+    "file": "/usr/lib/python3.14/pathlib/__init__.py",
+    "line": 650,
+    "function": "stat",
+    "calls": 3638,
+    "self_seconds": 0.001702886,
+    "cumulative_seconds": 0.019821205
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/runtime.py",
+    "line": 257,
+    "function": "_risk",
+    "calls": 400,
+    "self_seconds": 0.01104979,
+    "cumulative_seconds": 0.019373651000000002
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'get' of 'dict' objects>",
+    "calls": 114710,
+    "self_seconds": 0.019144583,
+    "cumulative_seconds": 0.019144583
+  },
+  {
+    "file": "/usr/lib/python3.14/pathlib/__init__.py",
+    "line": 275,
+    "function": "_from_parsed_string",
+    "calls": 3630,
+    "self_seconds": 0.002261267,
+    "cumulative_seconds": 0.018717312
+  },
+  {
+    "file": "/usr/lib/python3.14/contextlib.py",
+    "line": 136,
+    "function": "__enter__",
+    "calls": 1210,
+    "self_seconds": 0.0011615240000000002,
+    "cumulative_seconds": 0.01857881
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'executescript' of 'sqlite3.Connection' objects>",
+    "calls": 2,
+    "self_seconds": 0.018546995,
+    "cumulative_seconds": 0.018546995
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.sorted>",
+    "calls": 1218,
+    "self_seconds": 0.007012452000000001,
+    "cumulative_seconds": 0.016709047
+  },
+  {
+    "file": "/usr/lib/python3.14/pathlib/__init__.py",
+    "line": 156,
+    "function": "with_segments",
+    "calls": 3637,
+    "self_seconds": 0.005343024,
+    "cumulative_seconds": 0.016531676000000002
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method posix.scandir>",
+    "calls": 1210,
+    "self_seconds": 0.015721547000000002,
+    "cumulative_seconds": 0.015721547000000002
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.id>",
+    "calls": 90178,
+    "self_seconds": 0.012013876000000001,
+    "cumulative_seconds": 0.012013876000000001
+  },
+  {
+    "file": "/home/shiv/Pulse-Order/scripts/production/validation.py",
+    "line": 31,
+    "function": "initialize",
+    "calls": 2,
+    "self_seconds": 1.63e-05,
+    "cumulative_seconds": 0.011334803000000001
+  }
+]

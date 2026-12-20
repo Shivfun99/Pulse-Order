@@ -1,0 +1,34 @@
+{
+  "workspace": {
+    "command": [
+      "findmnt",
+      "-T",
+      "/home/shiv/Pulse-Order",
+      "-o",
+      "SOURCE,FSTYPE,TARGET"
+    ],
+    "exit_code": 0,
+    "stdout": "SOURCE                            FSTYPE TARGET\n/dev/sda2[/home/shiv/Pulse-Order] ext4   /home/shiv/Pulse-Order\n"
+  },
+  "temporary": {
+    "command": [
+      "findmnt",
+      "-T",
+      "/tmp",
+      "-o",
+      "SOURCE,FSTYPE,TARGET"
+    ],
+    "exit_code": 0,
+    "stdout": "SOURCE FSTYPE TARGET\ntmpfs  tmpfs  /tmp\ntmpfs  tmpfs  /tmp\n"
+  },
+  "transport": {
+    "command": [
+      "lsblk",
+      "-d",
+      "-o",
+      "NAME,TRAN,MODEL,ROTA"
+    ],
+    "exit_code": 0,
+    "stdout": "NAME    TRAN   MODEL                           ROTA\nloop0                                             1\nloop1                                             1\nloop2                                             1\nloop3                                             1\nloop4                                             1\nloop5                                             1\nloop6                                             1\nloop7                                             1\nloop8                                             1\nloop9                                             1\nloop10                                            1\nloop11                                            1\nloop12                                            1\nloop13                                            1\nloop14                                            1\nloop15                                            1\nloop16                                            1\nloop17                                            1\nloop18                                            1\nloop19                                            1\nloop20                                            1\nloop21                                            1\nloop22                                            1\nloop23                                            1\nloop24                                            1\nloop25                                            1\nloop26                                            1\nloop27                                            1\nloop28                                            1\nloop29                                            1\nloop30                                            1\nloop31                                            1\nloop32                                            1\nloop33                                            1\nloop34                                            1\nloop35                                            1\nloop36                                            1\nloop37                                            1\nsda     usb    ZEB-SD13                           1\nnvme0n1 nvme   WD PC SN5000S SDEQNSJ-512G-1002    0\n"
+  }
+}

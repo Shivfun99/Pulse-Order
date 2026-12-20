@@ -1,0 +1,10 @@
+{
+  "original_aapl_load_allocator": "Pooled; confirmed by archived source, use --load-pooled for that subset",
+  "original_exchange": "Superseded by supplemental five-trial results after stronger venue input barriers",
+  "raw_samples": "Local bounded reservoirs retained under original suite folders, not copied into Git",
+  "native_versions": "See per-suite source_manifest.json and archived source_snapshot coverage; final CLI/guard/report changes occurred afterwards",
+  "late_book_query_accessors": "Best bid/ask/signed spread API added and tested; historical/load Release executable SHA-256 values remained identical",
+  "tail_suite_versions": "Native executables were unchanged during the new trials. Per-suite source snapshots preserve their runner versions; subsequent reporting/delivery checks and zero-order chart guard were tested in runner_end_to_end, and saved real-data counters were revalidated.",
+  "tail_rate_order": "Rates execute in ascending order within each repeat, not randomized; no causal rate/allocator/frequency comparison is implied.",
+  "physical_engine": "Later actual engine run verified in generic/copy mode; prior blocked attempts retained as historical evidence"
+}

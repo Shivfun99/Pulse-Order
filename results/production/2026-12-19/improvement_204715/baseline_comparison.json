@@ -1,0 +1,917 @@
+{
+  "trials": [
+    {
+      "mode": "before",
+      "repetition": 0,
+      "status": "PASS",
+      "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+      "requested_ticks": 1000,
+      "processed_ticks": 1000,
+      "orders": 2000,
+      "offered_tick_rate": 0.0,
+      "scheduled_span_seconds": 0,
+      "elapsed_seconds": 13.175899665000543,
+      "cpu_seconds": 6.5133048769999995,
+      "achieved_ticks_per_second": 75.89614564660991,
+      "peak_rss_kib": 31588,
+      "tick_to_committed_ack": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4628664,
+        "mean_ns": 5730351.904,
+        "maximum_ns": 21320883,
+        "stddev_ns": 1747908.0811090155,
+        "p50_ns": 5260412,
+        "p90_ns": 6631210,
+        "p95_ns": 7739484,
+        "p99_ns": 15957698,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "tick_to_committed_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 5394765,
+        "mean_ns": 6762587.504,
+        "maximum_ns": 28330315,
+        "stddev_ns": 2035655.6632582333,
+        "p50_ns": 6207292,
+        "p90_ns": 7875069,
+        "p95_ns": 9065497,
+        "p99_ns": 19844307,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "queue_inclusive_tick_completion": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 6807802,
+        "mean_ns": 8656453.187,
+        "maximum_ns": 30161689,
+        "stddev_ns": 2339094.768799186,
+        "p50_ns": 7950330,
+        "p90_ns": 9953247,
+        "p95_ns": 11355564,
+        "p99_ns": 21611290,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "hedge_submit_to_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3578119,
+        "mean_ns": 4468105.597,
+        "maximum_ns": 18119653,
+        "stddev_ns": 1195049.1735112637,
+        "p50_ns": 4127642,
+        "p90_ns": 5255012,
+        "p95_ns": 6284798,
+        "p99_ns": 8201353,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "timeline": [
+        {
+          "elapsed_seconds": 1.4869088199993712,
+          "ticks": 100,
+          "orders": 200,
+          "peak_rss_kib": 27492,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 2.9997717259993806,
+          "ticks": 200,
+          "orders": 400,
+          "peak_rss_kib": 27620,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 4.425611276999916,
+          "ticks": 300,
+          "orders": 600,
+          "peak_rss_kib": 27748,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 5.792452191000848,
+          "ticks": 400,
+          "orders": 800,
+          "peak_rss_kib": 28132,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 7.052309304999653,
+          "ticks": 500,
+          "orders": 1000,
+          "peak_rss_kib": 28644,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 8.290540452000641,
+          "ticks": 600,
+          "orders": 1200,
+          "peak_rss_kib": 29284,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 9.49440139699982,
+          "ticks": 700,
+          "orders": 1400,
+          "peak_rss_kib": 29924,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 10.731016445000932,
+          "ticks": 800,
+          "orders": 1600,
+          "peak_rss_kib": 30436,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 11.926218996999523,
+          "ticks": 900,
+          "orders": 1800,
+          "peak_rss_kib": 31076,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 13.148187922999568,
+          "ticks": 1000,
+          "orders": 2000,
+          "peak_rss_kib": 31588,
+          "queue_backlog": 0
+        }
+      ],
+      "faults": [],
+      "final_position": 0,
+      "final_cash": -20000,
+      "duplicate_financial_executions": 0,
+      "correctness_violations": 0,
+      "reference_match": true,
+      "final_state_sha256": "3a2493d7539493cb9a045fd6fc12fd7288c7d40c4eda2756efd55073655bf5c8"
+    },
+    {
+      "mode": "before",
+      "repetition": 1,
+      "status": "PASS",
+      "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+      "requested_ticks": 1000,
+      "processed_ticks": 1000,
+      "orders": 2000,
+      "offered_tick_rate": 0.0,
+      "scheduled_span_seconds": 0,
+      "elapsed_seconds": 12.514025643999048,
+      "cpu_seconds": 5.806898143,
+      "achieved_ticks_per_second": 79.91033648548883,
+      "peak_rss_kib": 31700,
+      "tick_to_committed_ack": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4409402,
+        "mean_ns": 5377319.598,
+        "maximum_ns": 19767783,
+        "stddev_ns": 1669423.764374103,
+        "p50_ns": 4985265,
+        "p90_ns": 5620880,
+        "p95_ns": 7166236,
+        "p99_ns": 15394238,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "tick_to_committed_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 5253710,
+        "mean_ns": 6329206.381,
+        "maximum_ns": 20875596,
+        "stddev_ns": 1773568.2147687688,
+        "p50_ns": 5900385,
+        "p90_ns": 6970798,
+        "p95_ns": 8319715,
+        "p99_ns": 17256871,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "queue_inclusive_tick_completion": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 6538355,
+        "mean_ns": 8202983.912,
+        "maximum_ns": 33751649,
+        "stddev_ns": 2361246.799844721,
+        "p50_ns": 7600593,
+        "p90_ns": 9519972,
+        "p95_ns": 10819466,
+        "p99_ns": 20690047,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "hedge_submit_to_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3515952,
+        "mean_ns": 4258339.199,
+        "maximum_ns": 18496172,
+        "stddev_ns": 1536509.4287446425,
+        "p50_ns": 3891848,
+        "p90_ns": 4539907,
+        "p95_ns": 5922938,
+        "p99_ns": 14283299,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "timeline": [
+        {
+          "elapsed_seconds": 1.3730216980002297,
+          "ticks": 100,
+          "orders": 200,
+          "peak_rss_kib": 27476,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 2.678786639999089,
+          "ticks": 200,
+          "orders": 400,
+          "peak_rss_kib": 27604,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 3.858250716999464,
+          "ticks": 300,
+          "orders": 600,
+          "peak_rss_kib": 27732,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 5.031115153000428,
+          "ticks": 400,
+          "orders": 800,
+          "peak_rss_kib": 28116,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 6.209869926000465,
+          "ticks": 500,
+          "orders": 1000,
+          "peak_rss_kib": 28628,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 7.3844278269989445,
+          "ticks": 600,
+          "orders": 1200,
+          "peak_rss_kib": 29268,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 8.598747619000278,
+          "ticks": 700,
+          "orders": 1400,
+          "peak_rss_kib": 29908,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 9.795849833999455,
+          "ticks": 800,
+          "orders": 1600,
+          "peak_rss_kib": 30420,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 11.018853034998756,
+          "ticks": 900,
+          "orders": 1800,
+          "peak_rss_kib": 31060,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 12.484933317000468,
+          "ticks": 1000,
+          "orders": 2000,
+          "peak_rss_kib": 31572,
+          "queue_backlog": 0
+        }
+      ],
+      "faults": [],
+      "final_position": 0,
+      "final_cash": -20000,
+      "duplicate_financial_executions": 0,
+      "correctness_violations": 0,
+      "reference_match": true,
+      "final_state_sha256": "39497af390339ae8c553da9f9f618edbabc4b6a4e602e1d633aac87635bcf7e9"
+    },
+    {
+      "mode": "before",
+      "repetition": 2,
+      "status": "PASS",
+      "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+      "requested_ticks": 1000,
+      "processed_ticks": 1000,
+      "orders": 2000,
+      "offered_tick_rate": 0.0,
+      "scheduled_span_seconds": 0,
+      "elapsed_seconds": 20.480888747999416,
+      "cpu_seconds": 6.606909909,
+      "achieved_ticks_per_second": 48.82600615159733,
+      "peak_rss_kib": 31460,
+      "tick_to_committed_ack": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4453434,
+        "mean_ns": 8825278.191,
+        "maximum_ns": 38189705,
+        "stddev_ns": 4700236.43628175,
+        "p50_ns": 6732400,
+        "p90_ns": 16395762,
+        "p95_ns": 17754847,
+        "p99_ns": 21274055,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "tick_to_committed_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 5287362,
+        "mean_ns": 10497272.407,
+        "maximum_ns": 41026089,
+        "stddev_ns": 5204894.457710787,
+        "p50_ns": 8387783,
+        "p90_ns": 17879202,
+        "p95_ns": 18978849,
+        "p99_ns": 24564753,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "queue_inclusive_tick_completion": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 6860721,
+        "mean_ns": 13663094.429,
+        "maximum_ns": 43592544,
+        "stddev_ns": 5967507.983162466,
+        "p50_ns": 12420317,
+        "p90_ns": 20487256,
+        "p95_ns": 23061857,
+        "p99_ns": 32133216,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "hedge_submit_to_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3499681,
+        "mean_ns": 6757177.55,
+        "maximum_ns": 161681749,
+        "stddev_ns": 6284598.260693817,
+        "p50_ns": 4614648,
+        "p90_ns": 12577823,
+        "p95_ns": 15649759,
+        "p99_ns": 20662876,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "timeline": [
+        {
+          "elapsed_seconds": 2.0586636820007698,
+          "ticks": 100,
+          "orders": 200,
+          "peak_rss_kib": 27364,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 3.9743331970003055,
+          "ticks": 200,
+          "orders": 400,
+          "peak_rss_kib": 27492,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 5.786760347000381,
+          "ticks": 300,
+          "orders": 600,
+          "peak_rss_kib": 27620,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 7.554531092000616,
+          "ticks": 400,
+          "orders": 800,
+          "peak_rss_kib": 28004,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 9.749978232999638,
+          "ticks": 500,
+          "orders": 1000,
+          "peak_rss_kib": 28516,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 11.597950704999676,
+          "ticks": 600,
+          "orders": 1200,
+          "peak_rss_kib": 29156,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 13.404114225999365,
+          "ticks": 700,
+          "orders": 1400,
+          "peak_rss_kib": 29796,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 15.278961625999727,
+          "ticks": 800,
+          "orders": 1600,
+          "peak_rss_kib": 30308,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 17.633620201000667,
+          "ticks": 900,
+          "orders": 1800,
+          "peak_rss_kib": 30948,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 20.45243213499998,
+          "ticks": 1000,
+          "orders": 2000,
+          "peak_rss_kib": 31460,
+          "queue_backlog": 0
+        }
+      ],
+      "faults": [],
+      "final_position": 0,
+      "final_cash": -20000,
+      "duplicate_financial_executions": 0,
+      "correctness_violations": 0,
+      "reference_match": true,
+      "final_state_sha256": "b616174ece076fe0e4d08bc6aad3d3d8ce7e514a372923dc7c816b89200dbb80"
+    },
+    {
+      "mode": "after",
+      "repetition": 0,
+      "status": "PASS",
+      "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+      "requested_ticks": 1000,
+      "processed_ticks": 1000,
+      "orders": 2000,
+      "offered_tick_rate": 0.0,
+      "scheduled_span_seconds": 0,
+      "elapsed_seconds": 12.515310800999941,
+      "cpu_seconds": 4.476788345,
+      "achieved_ticks_per_second": 79.90213075012907,
+      "peak_rss_kib": 31620,
+      "tick_to_committed_ack": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3253949,
+        "mean_ns": 5028178.344,
+        "maximum_ns": 34358190,
+        "stddev_ns": 3696183.601211782,
+        "p50_ns": 3690890,
+        "p90_ns": 12750528,
+        "p95_ns": 15131574,
+        "p99_ns": 16407353,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "tick_to_committed_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4080533,
+        "mean_ns": 6275937.898,
+        "maximum_ns": 60945798,
+        "stddev_ns": 4297499.736286197,
+        "p50_ns": 4643762,
+        "p90_ns": 15242663,
+        "p95_ns": 16318827,
+        "p99_ns": 18002494,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "queue_inclusive_tick_completion": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4903220,
+        "mean_ns": 7375361.464,
+        "maximum_ns": 61802989,
+        "stddev_ns": 4509016.0407379065,
+        "p50_ns": 5563181,
+        "p90_ns": 16435958,
+        "p95_ns": 17289102,
+        "p99_ns": 19461948,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "hedge_submit_to_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3151066,
+        "mean_ns": 5095816.662,
+        "maximum_ns": 25153220,
+        "stddev_ns": 3656347.3764329073,
+        "p50_ns": 3657538,
+        "p90_ns": 13602168,
+        "p95_ns": 14994075,
+        "p99_ns": 16972707,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "timeline": [
+        {
+          "elapsed_seconds": 1.1535910030015657,
+          "ticks": 100,
+          "orders": 200,
+          "peak_rss_kib": 27652,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 2.1617296260010335,
+          "ticks": 200,
+          "orders": 400,
+          "peak_rss_kib": 27780,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 3.1398176990005595,
+          "ticks": 300,
+          "orders": 600,
+          "peak_rss_kib": 27908,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 4.085357677000502,
+          "ticks": 400,
+          "orders": 800,
+          "peak_rss_kib": 28164,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 5.363767718999952,
+          "ticks": 500,
+          "orders": 1000,
+          "peak_rss_kib": 28676,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 6.7469610040006955,
+          "ticks": 600,
+          "orders": 1200,
+          "peak_rss_kib": 29316,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 8.20381902400004,
+          "ticks": 700,
+          "orders": 1400,
+          "peak_rss_kib": 29828,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 9.625022727001124,
+          "ticks": 800,
+          "orders": 1600,
+          "peak_rss_kib": 30468,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 11.060704506000548,
+          "ticks": 900,
+          "orders": 1800,
+          "peak_rss_kib": 30980,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 12.489454509001007,
+          "ticks": 1000,
+          "orders": 2000,
+          "peak_rss_kib": 31492,
+          "queue_backlog": 0
+        }
+      ],
+      "faults": [],
+      "final_position": 0,
+      "final_cash": -20000,
+      "duplicate_financial_executions": 0,
+      "correctness_violations": 0,
+      "reference_match": true,
+      "final_state_sha256": "a2c1593e6a16437c8c68d91b3fd06c987ff128b6a37568e3dae05f40098ecc8a"
+    },
+    {
+      "mode": "after",
+      "repetition": 1,
+      "status": "PASS",
+      "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+      "requested_ticks": 1000,
+      "processed_ticks": 1000,
+      "orders": 2000,
+      "offered_tick_rate": 0.0,
+      "scheduled_span_seconds": 0,
+      "elapsed_seconds": 15.110242323999046,
+      "cpu_seconds": 4.6920186820000005,
+      "achieved_ticks_per_second": 66.18027550833759,
+      "peak_rss_kib": 31584,
+      "tick_to_committed_ack": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3319312,
+        "mean_ns": 6248452.649,
+        "maximum_ns": 307937861,
+        "stddev_ns": 10459155.626145083,
+        "p50_ns": 4107995,
+        "p90_ns": 11171678,
+        "p95_ns": 15553949,
+        "p99_ns": 21401215,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "tick_to_committed_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4124286,
+        "mean_ns": 7793935.007,
+        "maximum_ns": 311023243,
+        "stddev_ns": 11488726.607530478,
+        "p50_ns": 5087316,
+        "p90_ns": 14004836,
+        "p95_ns": 18054652,
+        "p99_ns": 23885826,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "queue_inclusive_tick_completion": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4948806,
+        "mean_ns": 9391083.35,
+        "maximum_ns": 318448376,
+        "stddev_ns": 13223094.124511832,
+        "p50_ns": 6115610,
+        "p90_ns": 16377578,
+        "p95_ns": 20455135,
+        "p99_ns": 28640137,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "hedge_submit_to_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3239371,
+        "mean_ns": 5674736.915,
+        "maximum_ns": 152849550,
+        "stddev_ns": 5792547.219158193,
+        "p50_ns": 3756204,
+        "p90_ns": 10119851,
+        "p95_ns": 13992974,
+        "p99_ns": 17633810,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "timeline": [
+        {
+          "elapsed_seconds": 1.790192348000346,
+          "ticks": 100,
+          "orders": 200,
+          "peak_rss_kib": 27488,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 3.401628489000359,
+          "ticks": 200,
+          "orders": 400,
+          "peak_rss_kib": 27744,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 5.028481190000093,
+          "ticks": 300,
+          "orders": 600,
+          "peak_rss_kib": 27872,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 7.0835888759993395,
+          "ticks": 400,
+          "orders": 800,
+          "peak_rss_kib": 28128,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 10.39439647799918,
+          "ticks": 500,
+          "orders": 1000,
+          "peak_rss_kib": 28640,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 11.336914311999863,
+          "ticks": 600,
+          "orders": 1200,
+          "peak_rss_kib": 29280,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 12.243633127000066,
+          "ticks": 700,
+          "orders": 1400,
+          "peak_rss_kib": 29792,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 13.166648418000477,
+          "ticks": 800,
+          "orders": 1600,
+          "peak_rss_kib": 30432,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 14.117121881999992,
+          "ticks": 900,
+          "orders": 1800,
+          "peak_rss_kib": 30944,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 15.085289430000557,
+          "ticks": 1000,
+          "orders": 2000,
+          "peak_rss_kib": 31584,
+          "queue_backlog": 0
+        }
+      ],
+      "faults": [],
+      "final_position": 0,
+      "final_cash": -20000,
+      "duplicate_financial_executions": 0,
+      "correctness_violations": 0,
+      "reference_match": true,
+      "final_state_sha256": "29be0078a72a1218900ba0a2fcd6a2d81938601c7432aee3f18df68f84833050"
+    },
+    {
+      "mode": "after",
+      "repetition": 2,
+      "status": "PASS",
+      "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+      "requested_ticks": 1000,
+      "processed_ticks": 1000,
+      "orders": 2000,
+      "offered_tick_rate": 0.0,
+      "scheduled_span_seconds": 0,
+      "elapsed_seconds": 10.731835264001347,
+      "cpu_seconds": 4.240602028,
+      "achieved_ticks_per_second": 93.18070725091914,
+      "peak_rss_kib": 31712,
+      "tick_to_committed_ack": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3295026,
+        "mean_ns": 4236394.848,
+        "maximum_ns": 116334975,
+        "stddev_ns": 4144037.090577125,
+        "p50_ns": 3592575,
+        "p90_ns": 4727199,
+        "p95_ns": 5934960,
+        "p99_ns": 16575450,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "tick_to_committed_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4073210,
+        "mean_ns": 5246119.608,
+        "maximum_ns": 130802260,
+        "stddev_ns": 4723028.265550746,
+        "p50_ns": 4501375,
+        "p90_ns": 5907629,
+        "p95_ns": 6984754,
+        "p99_ns": 18557407,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "queue_inclusive_tick_completion": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 4912588,
+        "mean_ns": 6246312.828,
+        "maximum_ns": 154975137,
+        "stddev_ns": 5565087.971480003,
+        "p50_ns": 5361132,
+        "p90_ns": 7188798,
+        "p95_ns": 7872404,
+        "p99_ns": 22105759,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "hedge_submit_to_fill": {
+        "samples": 1000,
+        "retained": 1000,
+        "minimum_ns": 3172826,
+        "mean_ns": 4420614.399,
+        "maximum_ns": 485003970,
+        "stddev_ns": 15334943.393073551,
+        "p50_ns": 3519328,
+        "p90_ns": 4035859,
+        "p95_ns": 5304315,
+        "p99_ns": 15397625,
+        "p999_ns": null,
+        "p9999_ns": null
+      },
+      "timeline": [
+        {
+          "elapsed_seconds": 2.2801239440013887,
+          "ticks": 100,
+          "orders": 200,
+          "peak_rss_kib": 27616,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 3.2791320369997266,
+          "ticks": 200,
+          "orders": 400,
+          "peak_rss_kib": 27872,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 4.197369683000943,
+          "ticks": 300,
+          "orders": 600,
+          "peak_rss_kib": 28000,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 5.113509714001339,
+          "ticks": 400,
+          "orders": 800,
+          "peak_rss_kib": 28256,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 6.041944706001232,
+          "ticks": 500,
+          "orders": 1000,
+          "peak_rss_kib": 28768,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 6.945581496000159,
+          "ticks": 600,
+          "orders": 1200,
+          "peak_rss_kib": 29408,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 7.877570360000391,
+          "ticks": 700,
+          "orders": 1400,
+          "peak_rss_kib": 30048,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 8.81413771500047,
+          "ticks": 800,
+          "orders": 1600,
+          "peak_rss_kib": 30560,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 9.759688112000731,
+          "ticks": 900,
+          "orders": 1800,
+          "peak_rss_kib": 31072,
+          "queue_backlog": 0
+        },
+        {
+          "elapsed_seconds": 10.707182023999849,
+          "ticks": 1000,
+          "orders": 2000,
+          "peak_rss_kib": 31712,
+          "queue_backlog": 0
+        }
+      ],
+      "faults": [],
+      "final_position": 0,
+      "final_cash": -20000,
+      "duplicate_financial_executions": 0,
+      "correctness_violations": 0,
+      "reference_match": true,
+      "final_state_sha256": "daa0e935425edb505a1532fbe2238de9bb54e64b3da5756bb7ce21a16fc0cf11"
+    }
+  ],
+  "summary": {
+    "before": {
+      "tick_to_fill_p50_median_ns": 6207292,
+      "tick_to_fill_p99_median_ns": 19844307
+    },
+    "after": {
+      "tick_to_fill_p50_median_ns": 4643762,
+      "tick_to_fill_p99_median_ns": 18557407
+    }
+  },
+  "observed_p50_change_fraction": -0.25188600761813684,
+  "contract": "Same native binary, 1000 synthetic ticks + 1000 hedges, FULL client and venue SQLite commits, CPU 4; AB/BA/AB order.",
+  "limitations": "Single laptop, no fixed clocks or isolated storage; initial tests overlapped some trials. Observed change is not an institutional SLO or clean attribution of every tail."
+}

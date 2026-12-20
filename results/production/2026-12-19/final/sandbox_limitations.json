@@ -1,0 +1,10 @@
+{
+  "limited_command": "ASAN_OPTIONS=detect_leaks=1 component benchmark inside sandbox",
+  "initial_exit_code": 1,
+  "diagnostic": "LeakSanitizer does not work under ptrace",
+  "retry": "Approved outside-sandbox run with leak checking still enabled",
+  "retry_exit_code": 0,
+  "iterations": 100000,
+  "correctness_failures": 0,
+  "evidence": "results/local/production_20261219_182631/components_sanitized_verified/counts.json"
+}

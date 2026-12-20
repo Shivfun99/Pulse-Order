@@ -1,0 +1,49 @@
+[  6%] Built target pulsebook_test_wire_market_data
+[  6%] Built target pulsebook_test_wire_order
+[  9%] Built target pulsebook_test_ethernet_market_frame
+[ 12%] Built target pulsebook_test_wire_invalid_packet
+[ 18%] Built target pulsebook_test_ethernet_order_frame
+[ 18%] Built target pulsebook_test_engine_wire_adapter
+[ 24%] Built target pulsebook_test_engine_scenarios
+[ 24%] Built target pulsebook_test_latency_recorder
+[ 27%] Built target pulsebook_test_engine_snapshot
+[ 30%] Built target pulsebook_test_itch_replay
+[ 36%] Built target pulsebook_test_local_exchange
+[ 36%] Built target pulsebook_test_order_manager
+[ 42%] Built target pulsebook_test_nic_probe_frame
+[ 42%] Built target pulsebook_test_afxdp_filter
+[ 43%] Building CXX object CMakeFiles/pulsebook_test_book_checkpoint.dir/tests/test_book_checkpoint.cpp.o
+[ 45%] Building CXX object CMakeFiles/pulsebook_test_historical_pipeline.dir/tests/test_historical_pipeline.cpp.o
+[ 46%] Linking CXX executable pulsebook_test_historical_pipeline
+[ 46%] Built target pulsebook_test_historical_pipeline
+[ 48%] Linking CXX executable pulsebook_test_book_checkpoint
+[ 51%] Built target pulsebook_test_price_time_exchange
+[ 54%] Built target pulsebook_test_spsc_queue
+[ 57%] Built target pulsebook_test_benchmark_statistics
+[ 59%] Building CXX object CMakeFiles/pulsebook_test_itch_packet_engine.dir/tests/test_itch_packet_engine.cpp.o
+[ 59%] Built target pulsebook_test_book_checkpoint
+[ 62%] Built target pulsebook_test_itch_decoder
+[ 65%] Built target pulsebook_itch_replay
+[ 68%] Built target pulsebook_itch_sample
+[ 69%] Building CXX object CMakeFiles/pulsebook_historical_benchmark.dir/apps/pulsebook_historical_benchmark.cpp.o
+[ 71%] Linking CXX executable pulsebook_test_itch_packet_engine
+[ 71%] Built target pulsebook_test_itch_packet_engine
+[ 72%] Building CXX object CMakeFiles/pulsebook_production_native.dir/apps/pulsebook_production_native.cpp.o
+[ 74%] Linking CXX executable pulsebook_historical_benchmark
+[ 74%] Built target pulsebook_historical_benchmark
+[ 75%] Building CXX object CMakeFiles/pulsebook_component_benchmark.dir/apps/pulsebook_component_benchmark.cpp.o
+[ 77%] Linking CXX executable pulsebook_component_benchmark
+[ 77%] Built target pulsebook_component_benchmark
+[ 78%] Building CXX object CMakeFiles/pulsebook_itch_packet_check.dir/apps/pulsebook_itch_packet_check.cpp.o
+[ 80%] Linking CXX executable pulsebook_itch_packet_check
+[ 80%] Built target pulsebook_itch_packet_check
+[ 83%] Built target pulsebook_loopback_latency
+[ 84%] Building CXX object CMakeFiles/pulsebook_load_benchmark.dir/apps/pulsebook_load_benchmark.cpp.o
+[ 86%] Linking CXX executable pulsebook_production_native
+[ 86%] Built target pulsebook_production_native
+[ 89%] Built target pulsebook_cache_benchmark
+[ 92%] Built target pulsebook_exchange_scenarios
+[ 95%] Built target pulsebook_afpacket_generator
+[ 98%] Built target pulsebook_afpacket_benchmark_generator
+[100%] Linking CXX executable pulsebook_load_benchmark
+[100%] Built target pulsebook_load_benchmark

@@ -1,0 +1,233 @@
+[
+  {
+    "trial": "core_baseline_0",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "41000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1274977",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1300117",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1287123",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "2972830",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1336192",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "3185679",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1645308"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "46000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1329998",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1610339",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "2059417",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "2513991",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1360830",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1348482",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1091250"
+    }
+  },
+  {
+    "trial": "core_pooled_0",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "46000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1329998",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1666331",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "3042895",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "2059417",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "2513991",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1360830",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1348482",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1091250"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "50000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "3158583",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "2357117",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "3136002",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1892802",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "2284663",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1677041",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "2536542"
+    }
+  },
+  {
+    "trial": "throughput_uninstrumented_0",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "50000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "3157494",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "2358012",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "3137408",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1886211",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "2284663",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1677041",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "4735706"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "45000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1461060",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1385114",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1981651",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1448105",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1397358",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1091250"
+    }
+  },
+  {
+    "trial": "throughput_uninstrumented_1",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "45000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1369789",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1461060",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1385114",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1981651",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1448105",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "2742188",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1091250"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "50000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1501197",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1453970",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1355923",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1403069",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "3042773",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "2304359",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1396443",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1324164",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1342426",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1624480"
+    }
+  },
+  {
+    "trial": "throughput_uninstrumented_2",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "50000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1501197",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1453970",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1590897",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "2268662",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "3044117",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "2304359",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1396443",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1352212",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1351711"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "50000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1554369",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "2395165",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "2395072",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1329794",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1330453",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "2009744",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1889989",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1330353"
+    }
+  },
+  {
+    "trial": "throughput_uninstrumented_3",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "50000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1554369",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "2354280",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "2395072",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1347472",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "2822810",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "2009744",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1889989",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1610636"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "46000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "2479908",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1330570",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1574893",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1329971",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "2371481",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "1330796",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "2396313"
+    }
+  },
+  {
+    "trial": "throughput_uninstrumented_4",
+    "before": {
+      "/sys/class/thermal/thermal_zone0/temp": "46000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "2479908",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "1489668",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "1574893",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1329971",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "2371481",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "2129737",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "2306996"
+    },
+    "after": {
+      "/sys/class/thermal/thermal_zone0/temp": "46000",
+      "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "1833322",
+      "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "2569170",
+      "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "3008127",
+      "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "1385952",
+      "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "2539690",
+      "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "1959695",
+      "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "1091250",
+      "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "1639436",
+      "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "2027434",
+      "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "1729931",
+      "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "1390984"
+    }
+  }
+]

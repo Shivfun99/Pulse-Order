@@ -12,6 +12,8 @@ results/local/
 /Data/*.gz
 
 # Compiler-generated files
+__pycache__/
+*.py[cod]
 *.o
 *.a
 *.so
@@ -25,3 +27,15 @@ results/local/
 
 # OS files
 .DS_Store
+
+# Local secrets and crash/profiling output (selected evidence stays in results/production).
+.env
+.env.*
+!.env.example
+/.aws/
+*.pem
+*.key
+core
+core.[0-9]*
+*.profraw
+*.profdata

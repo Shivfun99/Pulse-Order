@@ -1,0 +1,13 @@
+scope,component,samples,retained,minimum_ns,mean_ns,maximum_ns,stddev_ns,p50_ns,p90_ns,p95_ns,p99_ns,p999_ns,p9999_ns,wall_seconds,cpu_seconds,cpu_utilization_percent,achieved_messages_per_second,peak_rss_kib,correctness_violations,policy,boundary
+durable_control,durable_admission_normal,1000,1000,175119,227115.693,1003264,50991.02408791915,214984,264617,321594,408287,,,0.8268302500000573,0.7259771,87.80243586878319,1209.4380920387598,1005616,0,normal,"Python API request through atomic risk reservation, event/state SQLite transaction and commit; excludes transport/native matching"
+durable_control,risk_rejection_normal,1000,1000,7815,11078.257,80191,4983.88980104406,9408,15960,18866,27692,,,,,,,,,,
+durable_control,kill_commit_normal,1,1,244328,244328.0,244328,0.0,244328,244328,244328,,,,,,,,,,,
+durable_control,python_timer_normal,1000,1000,60,131.646,682,54.59394365678303,120,190,231,351,,,,,,,,,,
+durable_control,durable_admission_full,1000,1000,636265,803111.907,2733112,201978.05533970354,727486,1157724,1247362,1442408,,,2.486675541000295,1.030589021,41.444450794148764,402.1433369621426,1005616,0,full,"Python API request through atomic risk reservation, event/state SQLite transaction and commit; excludes transport/native matching"
+durable_control,risk_rejection_full,1000,1000,12434,18920.903,64611,4664.429349405026,17593,24055,27772,37270,,,,,,,,,,
+durable_control,kill_commit_full,1,1,799992,799992.0,799992,0.0,799992,799992,799992,,,,,,,,,,,
+durable_control,python_timer_full,1000,1000,100,185.789,612,53.13594338110504,171,241,290,381,,,,,,,,,,
+durable_local_pipes,tick_to_committed_ack,20,20,6781073,9479872.8,17128212,2760843.161261802,8156436,13620024,14112320,,,,,,,,,,,
+durable_local_pipes,tick_to_committed_fill,20,20,8678216,12336893.45,18725281,3152347.598565147,11200762,16069845,16987407,,,,,,,,,,,
+durable_local_pipes,hedge_submit_to_fill,20,20,5438462,7852471.75,15738813,3219759.095120268,6492461,13761089,13875254,,,,,,,,,,,
+durable_local_pipes,queue_inclusive_tick_completion,20,20,11091067,15333792.75,21572207,3259060.3756507006,15064878,19666288,19880871,,,,,,,,,,,

@@ -1,0 +1,116 @@
+9cf7b6068b4b6f71329fa34ed8028e8db193cbd4
+
+c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 7445HS w/ Radeon 740M Graphics
+CPU family:                              25
+Model:                                   124
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+Stepping:                                0
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      38%
+CPU max MHz:                             4753.0000
+CPU min MHz:                             412.2500
+BogoMIPS:                                6388.17
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d amd_lbr_pmc_freeze
+Virtualization:                          AMD-V
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                6 MiB (6 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-11
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+Linux shiv-Inspiron-15-3511 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+
+NAME         TYPE   SIZE ROTA MODEL
+loop0        loop  17.9M    1 
+loop1        loop  17.5M    1 
+loop2        loop 188.9M    1 
+loop3        loop     4K    1 
+loop4        loop  64.1M    1 
+loop5        loop    74M    1 
+loop6        loop  66.8M    1 
+loop7        loop  66.8M    1 
+loop8        loop 190.7M    1 
+loop9        loop  60.7M    1 
+loop10       loop    74M    1 
+loop11       loop  60.7M    1 
+loop12       loop  47.9M    1 
+loop13       loop  50.7M    1 
+loop14       loop  14.4M    1 
+loop15       loop  14.2M    1 
+loop16       loop 287.3M    1 
+loop17       loop 261.3M    1 
+loop18       loop  12.7M    1 
+loop19       loop  12.8M    1 
+loop20       loop 606.1M    1 
+loop21       loop 473.1M    1 
+loop22       loop 473.1M    1 
+loop23       loop   616M    1 
+loop24       loop  91.7M    1 
+loop25       loop   395M    1 
+loop26       loop   402M    1 
+loop27       loop 205.2M    1 
+loop28       loop  18.4M    1 
+loop29       loop  14.5M    1 
+loop30       loop  11.6M    1 
+loop31       loop  11.9M    1 
+loop32       loop  44.7M    1 
+loop33       loop  32.5M    1 
+loop34       loop   828K    1 
+loop35       loop   828K    1 
+loop36       loop 133.3M    1 
+loop37       loop 134.6M    1 
+sda          disk 119.2G    1 ZEB-SD13
+├─sda1       part     1G    1 
+└─sda2       part 118.2G    1 
+nvme0n1      disk 476.9G    0 WD PC SN5000S SDEQNSJ-512G-1002
+├─nvme0n1p1  part   260M    0 
+├─nvme0n1p2  part    16M    0 
+├─nvme0n1p3  part 226.4G    0 
+├─nvme0n1p4  part   1.1G    0 
+├─nvme0n1p5  part     2G    0 
+├─nvme0n1p6  part   4.9G    0 
+├─nvme0n1p7  part     4G    0 
+├─nvme0n1p8  part     5G    0 
+├─nvme0n1p9  part 204.1G    0 
+├─nvme0n1p10 part    28G    0 
+└─nvme0n1p11 part   260M    0 
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       116G   80G   31G  73% /home/shiv/Pulse-Order
+
+Benchmarks on an untuned shared laptop; individual trial metadata retained in baseline_comparison.json. No NIC/BIOS/IOMMU/security changes.

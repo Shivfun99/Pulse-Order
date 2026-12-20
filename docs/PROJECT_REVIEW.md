@@ -1,6 +1,8 @@
+> Historical report: retain its original workload/date. Current native results and completed final soak are in [benchmark results](performance/BENCHMARK_RESULTS.md); use the [documentation index](README.md) for current guidance.
+
 # Project review
 
-Historical ITCH replay and a local exchange have since been added. The [replay guide](NASDAQ_REPLAY.md) describes order reconstruction and timing; the [exchange guide](LOCAL_EXCHANGE.md) covers acceptance, fills, cancels and pending exposure. The review below records the initial cleanup and its verification. Paced queues and live venue connectivity remain future work.
+Historical ITCH replay and a local exchange have since been added. The [replay guide](NASDAQ_REPLAY.md) describes order reconstruction and timing; the [exchange guide](LOCAL_EXCHANGE.md) covers acceptance, fills, cancels and pending exposure. The review below records the initial cleanup and its verification. This initial review predates native paced queues and financial accounting; live venue connectivity remains unverified.
 
 Pulse Order has a compact, understandable core. Its strongest engineering choices are predictable storage, fixed packet fields, integer prices and a single-core processing loop. The DPDK apps exercise a complete decode-to-order path, and the existing scenario tests check outcomes rather than just successful packet transport.
 

@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {"major": 3, "minor": 22, "patch": 0},
+  "configurePresets": [
+    {"name":"base","hidden":true,"binaryDir":"${sourceDir}/build-production-${presetName}","cacheVariables":{"PULSEBOOK_ENABLE_DPDK":"OFF","PULSEBOOK_ENABLE_AF_XDP":"OFF","PULSEBOOK_HARDENING":"ON","BUILD_TESTING":"ON"}},
+    {"name":"release","inherits":"base","cacheVariables":{"CMAKE_BUILD_TYPE":"Release"}},
+    {"name":"debug","inherits":"base","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug"}},
+    {"name":"benchmark","inherits":"release","cacheVariables":{"PULSEBOOK_HARDENING":"OFF"}},
+    {"name":"benchmark-lto","inherits":"benchmark","cacheVariables":{"CMAKE_INTERPROCEDURAL_OPTIMIZATION":"ON"}},
+    {"name":"asan","inherits":"debug","cacheVariables":{"CMAKE_CXX_FLAGS":"-fsanitize=address,undefined -fno-omit-frame-pointer"}},
+    {"name":"tsan","inherits":"debug","cacheVariables":{"CMAKE_CXX_FLAGS":"-fsanitize=thread -fno-omit-frame-pointer"}}
+  ],
+  "buildPresets": [
+    {"name":"release","configurePreset":"release","jobs":2},
+    {"name":"debug","configurePreset":"debug","jobs":2},
+    {"name":"benchmark","configurePreset":"benchmark","jobs":2},
+    {"name":"benchmark-lto","configurePreset":"benchmark-lto","jobs":2},
+    {"name":"asan","configurePreset":"asan","jobs":2},
+    {"name":"tsan","configurePreset":"tsan","jobs":2}
+  ],
+  "testPresets": [
+    {"name":"release","configurePreset":"release","output":{"outputOnFailure":true}},
+    {"name":"debug","configurePreset":"debug","output":{"outputOnFailure":true}},
+    {"name":"asan","configurePreset":"asan","output":{"outputOnFailure":true}},
+    {"name":"tsan","configurePreset":"tsan","filter":{"include":{"name":"native_execution|native_feed|native_standby|binary_journal|journal_snapshot|spsc_queue"}},"output":{"outputOnFailure":true}}
+  ]
+}

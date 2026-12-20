@@ -1,0 +1,10 @@
+[1/10] Building CXX object CMakeFiles/pulsebook_component_benchmark.dir/apps/pulsebook_component_benchmark.cpp.o
+[2/10] Building CXX object CMakeFiles/pulsebook_loopback_latency.dir/apps/pulsebook_loopback_latency.cpp.o
+[3/10] Building CXX object CMakeFiles/pulsebook_historical_benchmark.dir/apps/pulsebook_historical_benchmark.cpp.o
+[4/10] Building CXX object CMakeFiles/pulsebook_cache_benchmark.dir/apps/pulsebook_cache_benchmark.cpp.o
+[5/10] Linking CXX executable pulsebook_historical_benchmark
+[6/10] Linking CXX executable pulsebook_component_benchmark
+[7/10] Linking CXX executable pulsebook_loopback_latency
+[8/10] Linking CXX executable pulsebook_cache_benchmark
+[9/10] Building CXX object CMakeFiles/pulsebook_load_benchmark.dir/apps/pulsebook_load_benchmark.cpp.o
+[10/10] Linking CXX executable pulsebook_load_benchmark

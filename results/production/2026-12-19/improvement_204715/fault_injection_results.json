@@ -1,0 +1,88 @@
+{
+  "existing_durable_pipeline": [
+    {
+      "scenario": "before_intent",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2267137,
+      "unresolved_orders": 0,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "97777a90abac0c163da0cfe9ed88a9bc9eafcd5c4a68ff7fef9fc546898f1555",
+      "wall_ns": 70472421
+    },
+    {
+      "scenario": "uncommitted_intent",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 1958067,
+      "unresolved_orders": 0,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "97777a90abac0c163da0cfe9ed88a9bc9eafcd5c4a68ff7fef9fc546898f1555",
+      "wall_ns": 63797445
+    },
+    {
+      "scenario": "after_intent",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 1940564,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+      "wall_ns": 70666516
+    },
+    {
+      "scenario": "after_partial_fill",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2574606,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "e0a264f7f581cd8623f9227f9ba5f9c835f695dd33bdc249218e20cbabfb8047",
+      "wall_ns": 76643120
+    },
+    {
+      "scenario": "during_cancel",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2170707,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "5b07c920a492207584090935471511469b50560eb1003a3667cd201449457e52",
+      "wall_ns": 66780818
+    },
+    {
+      "scenario": "during_replace",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 2153895,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "08d0e56fa3fe0e1be55fd897e4847b462890cdecc17fe9ba893e4283eef65aff",
+      "wall_ns": 78795964
+    },
+    {
+      "scenario": "during_snapshot",
+      "status": "PASS",
+      "seed": null,
+      "recovery_ns": 1993965,
+      "unresolved_orders": 1,
+      "duplicate_financial_executions": 0,
+      "automatic_resubmissions": 0,
+      "final_state_sha256": "e0a264f7f581cd8623f9227f9ba5f9c835f695dd33bdc249218e20cbabfb8047",
+      "wall_ns": 74822791
+    }
+  ],
+  "candidate_journal": "Final CTest covers four SIGKILL boundaries, injected write/sync failures, bounded saturation, corruption, capacity and fencing.",
+  "failed_soak": "716.838330535 seconds; stale hedge rejected after 2858 complete hedged ticks and one additional buy; +10 position retained, no invented flattening.",
+  "not_tested": [
+    "Actual power loss",
+    "multi-host partitions",
+    "complete native financial/OMS failover"
+  ]
+}

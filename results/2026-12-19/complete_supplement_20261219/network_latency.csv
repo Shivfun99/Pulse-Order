@@ -1,0 +1,15 @@
+component,variant,status,samples,minimum_ns,mean_ns,p50_ns,p90_ns,p95_ns,p99_ns,p999_ns,p9999_ns,maximum_ns,stddev_ns,reason
+udp_loopback_rtt,loopback,PASS,10000,11361,15388.4961,14959,15219,15870,19226,108403,,148039,5577.35626777,
+loopback_timer_overhead,loopback,PASS,10000,20,29.0467,30,30,31,31,31,,400,4.89345676491,
+udp_loopback_rtt,loopback,PASS,10000,11411,15501.9726,14998,15309,16561,19627,110587,,182202,5897.82583653,
+loopback_timer_overhead,loopback,PASS,10000,20,29.0319,30,30,31,31,31,,270,4.2051970691,
+udp_loopback_rtt,loopback,PASS,10000,11311,15466.7039,14998,15259,16290,19957,114014,,164179,5786.47336595,
+loopback_timer_overhead,loopback,PASS,10000,20,28.8979,30,30,31,31,31,,101,3.31907752094,
+udp_loopback_rtt,loopback,PASS,10000,11522,15535.2818,15108,15329,16120,19928,127139,,278122,6838.83725737,
+loopback_timer_overhead,loopback,PASS,10000,20,28.9102,30,30,30,31,31,,261,4.42272946946,
+udp_loopback_rtt,loopback,PASS,10000,11171,16757.3028,15038,19166,19838,25999,140584,,3205902,32709.8380115,
+loopback_timer_overhead,loopback,PASS,10000,20,29.7855,30,30,31,31,31,,8395,83.7426921573,
+integrated_AF_XDP,veth,NOT_MEASURED,,,,,,,,,,,,sudo: interactive authentication is required
+integrated_AF_XDP,physical,NOT_MEASURED,,,,,,,,,,,,sudo: interactive authentication is required
+physical_wire,,NOT_MEASURED,,,,,,,,,,,,No hardware timestamp instrumentation
+external_exchange_execution,,NOT_MEASURED,,,,,,,,,,,,No external exchange connection

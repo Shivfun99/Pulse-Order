@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "__main__.RuntimeTests.test_randomized_average_cost_and_cancel_accounting_reference",
+      "status": "PASS",
+      "elapsed_ns": 2953510128
+    }
+  ]
+}

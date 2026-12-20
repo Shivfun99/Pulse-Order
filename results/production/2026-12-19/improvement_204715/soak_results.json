@@ -1,0 +1,3567 @@
+{
+  "controlled": {
+    "status": "PASS",
+    "scope": "Synthetic ITCH A/B -> native book/strategy -> FULL durable client journal -> OUCH/Soup -> FULL durable local native venue -> committed ACK/fill. Local pipes; no physical network.",
+    "requested_ticks": 3601,
+    "processed_ticks": 3601,
+    "orders": 7202,
+    "offered_tick_rate": 4.0,
+    "scheduled_span_seconds": 900.0,
+    "elapsed_seconds": 900.4501269609973,
+    "cpu_seconds": 27.291873946,
+    "achieved_ticks_per_second": 3.9991109914696876,
+    "peak_rss_kib": 48996,
+    "tick_to_committed_ack": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 3435753,
+      "mean_ns": 6020823.435712302,
+      "maximum_ns": 165544459,
+      "stddev_ns": 5798133.932174497,
+      "p50_ns": 5292891,
+      "p90_ns": 7201105,
+      "p95_ns": 8252530,
+      "p99_ns": 15382492,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "tick_to_committed_fill": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 4352535,
+      "mean_ns": 7177327.374062761,
+      "maximum_ns": 166430674,
+      "stddev_ns": 6746432.781095578,
+      "p50_ns": 6320061,
+      "p90_ns": 8367947,
+      "p95_ns": 9568602,
+      "p99_ns": 19278139,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "queue_inclusive_tick_completion": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 5774758,
+      "mean_ns": 9519477.23076923,
+      "maximum_ns": 342737700,
+      "stddev_ns": 11091065.79596293,
+      "p50_ns": 8263559,
+      "p90_ns": 10631186,
+      "p95_ns": 12186705,
+      "p99_ns": 27148811,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "hedge_submit_to_fill": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 3261616,
+      "mean_ns": 4643549.618717023,
+      "maximum_ns": 139096435,
+      "stddev_ns": 3835227.0295366347,
+      "p50_ns": 4061929,
+      "p90_ns": 5495502,
+      "p95_ns": 6786937,
+      "p99_ns": 14791151,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "timeline": [
+      {
+        "elapsed_seconds": 9.771829405999597,
+        "ticks": 40,
+        "orders": 80,
+        "peak_rss_kib": 26100,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 26284,
+              "threads": 1,
+              "file_descriptors": 14
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5496,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 31780,
+          "threads": 2,
+          "file_descriptors": 18
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 19.77074020099826,
+        "ticks": 80,
+        "orders": 160,
+        "peak_rss_kib": 26228,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 26388,
+              "threads": 1,
+              "file_descriptors": 14
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5500,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 31888,
+          "threads": 2,
+          "file_descriptors": 18
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 29.772051894997276,
+        "ticks": 120,
+        "orders": 240,
+        "peak_rss_kib": 26484,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 26580,
+              "threads": 1,
+              "file_descriptors": 14
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5504,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 32084,
+          "threads": 2,
+          "file_descriptors": 18
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 39.77202747999763,
+        "ticks": 160,
+        "orders": 320,
+        "peak_rss_kib": 26740,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 26828,
+              "threads": 1,
+              "file_descriptors": 14
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5504,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 32332,
+          "threads": 2,
+          "file_descriptors": 18
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 49.77209711099931,
+        "ticks": 200,
+        "orders": 400,
+        "peak_rss_kib": 26868,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 27044,
+              "threads": 1,
+              "file_descriptors": 14
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5512,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 32556,
+          "threads": 2,
+          "file_descriptors": 18
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 59.77052037099929,
+        "ticks": 240,
+        "orders": 480,
+        "peak_rss_kib": 27124,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 27264,
+              "threads": 1,
+              "file_descriptors": 14
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5516,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 32780,
+          "threads": 2,
+          "file_descriptors": 18
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 69.77044682300038,
+        "ticks": 280,
+        "orders": 560,
+        "peak_rss_kib": 28148,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 27860,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5608,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 33468,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 79.77058271900023,
+        "ticks": 320,
+        "orders": 640,
+        "peak_rss_kib": 28148,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 27932,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5608,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 33540,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 89.77047433599728,
+        "ticks": 360,
+        "orders": 720,
+        "peak_rss_kib": 28148,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 28024,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5608,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 33632,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 99.77021988900015,
+        "ticks": 400,
+        "orders": 800,
+        "peak_rss_kib": 28148,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 28132,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5608,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 33740,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 109.77041551699949,
+        "ticks": 440,
+        "orders": 880,
+        "peak_rss_kib": 28248,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 28324,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5612,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 33936,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 119.77026555599878,
+        "ticks": 480,
+        "orders": 960,
+        "peak_rss_kib": 28376,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 28548,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5616,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 34164,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 129.77130497899998,
+        "ticks": 520,
+        "orders": 1040,
+        "peak_rss_kib": 30296,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 29516,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5668,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 35184,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 139.78485449899745,
+        "ticks": 560,
+        "orders": 1120,
+        "peak_rss_kib": 30296,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 29608,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5668,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 35276,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 149.77252350900017,
+        "ticks": 600,
+        "orders": 1200,
+        "peak_rss_kib": 30296,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 29704,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5668,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 35372,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 159.77309170700028,
+        "ticks": 640,
+        "orders": 1280,
+        "peak_rss_kib": 30296,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 29784,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5668,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 35452,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 169.77233615799923,
+        "ticks": 680,
+        "orders": 1360,
+        "peak_rss_kib": 30296,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 29880,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5668,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 35548,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 179.77186515399808,
+        "ticks": 720,
+        "orders": 1440,
+        "peak_rss_kib": 30296,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 29964,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5668,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 35632,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 189.77163031399687,
+        "ticks": 760,
+        "orders": 1520,
+        "peak_rss_kib": 32568,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 31268,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5736,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 37004,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 199.7726252129978,
+        "ticks": 800,
+        "orders": 1600,
+        "peak_rss_kib": 32568,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 31360,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5736,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 37096,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 209.7726794959999,
+        "ticks": 840,
+        "orders": 1680,
+        "peak_rss_kib": 32568,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 31440,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5736,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 37176,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 219.77248910900016,
+        "ticks": 880,
+        "orders": 1760,
+        "peak_rss_kib": 32568,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 31544,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5736,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 37280,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 229.77288527400015,
+        "ticks": 920,
+        "orders": 1840,
+        "peak_rss_kib": 32568,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 31624,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5736,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 37360,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 239.77269852399695,
+        "ticks": 960,
+        "orders": 1920,
+        "peak_rss_kib": 32568,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 31720,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5736,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 37456,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 249.77468330299962,
+        "ticks": 1000,
+        "orders": 2000,
+        "peak_rss_kib": 34684,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 32916,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5788,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 38704,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 259.77216651599883,
+        "ticks": 1040,
+        "orders": 2080,
+        "peak_rss_kib": 34684,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 33060,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5788,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 38848,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 269.77219859699835,
+        "ticks": 1080,
+        "orders": 2160,
+        "peak_rss_kib": 34684,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 33144,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5788,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 38932,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 279.77186526199876,
+        "ticks": 1120,
+        "orders": 2240,
+        "peak_rss_kib": 34684,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 33232,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5788,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 39020,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 289.7724558819973,
+        "ticks": 1160,
+        "orders": 2320,
+        "peak_rss_kib": 34684,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 33320,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5788,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 39108,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 299.7721965549972,
+        "ticks": 1200,
+        "orders": 2400,
+        "peak_rss_kib": 34684,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 33396,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5788,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 39184,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 309.7696581379969,
+        "ticks": 1240,
+        "orders": 2480,
+        "peak_rss_kib": 36164,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 34428,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5836,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 40264,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 319.77162035400033,
+        "ticks": 1280,
+        "orders": 2560,
+        "peak_rss_kib": 36164,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 34516,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5836,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 40352,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 329.77027638099753,
+        "ticks": 1320,
+        "orders": 2640,
+        "peak_rss_kib": 36164,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 34600,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5836,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 40436,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 339.77055040599953,
+        "ticks": 1360,
+        "orders": 2720,
+        "peak_rss_kib": 36164,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 34688,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5836,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 40524,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 349.76999506399807,
+        "ticks": 1400,
+        "orders": 2800,
+        "peak_rss_kib": 36164,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 34768,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5836,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 40604,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 359.7694053669984,
+        "ticks": 1440,
+        "orders": 2880,
+        "peak_rss_kib": 36164,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 34852,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5836,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 40688,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 369.77714924300017,
+        "ticks": 1480,
+        "orders": 2960,
+        "peak_rss_kib": 37072,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 35720,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5880,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 41600,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 379.769826279,
+        "ticks": 1520,
+        "orders": 3040,
+        "peak_rss_kib": 37072,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 35796,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5880,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 41676,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 389.7717549219997,
+        "ticks": 1560,
+        "orders": 3120,
+        "peak_rss_kib": 37072,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 35884,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5880,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 41764,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 399.7775055339989,
+        "ticks": 1600,
+        "orders": 3200,
+        "peak_rss_kib": 37072,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 35968,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5880,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 41848,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 409.7695973009977,
+        "ticks": 1640,
+        "orders": 3280,
+        "peak_rss_kib": 37072,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 36044,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5880,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 41924,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 419.7701604089998,
+        "ticks": 1680,
+        "orders": 3360,
+        "peak_rss_kib": 37072,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 36128,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5880,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 42008,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 429.77409835599974,
+        "ticks": 1720,
+        "orders": 3440,
+        "peak_rss_kib": 37812,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 36868,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5912,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 42780,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 439.77253972999824,
+        "ticks": 1760,
+        "orders": 3520,
+        "peak_rss_kib": 37812,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 36948,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5912,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 42860,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 449.7739015979969,
+        "ticks": 1800,
+        "orders": 3600,
+        "peak_rss_kib": 37812,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 37032,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5912,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 42944,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 459.77074023099703,
+        "ticks": 1840,
+        "orders": 3680,
+        "peak_rss_kib": 37812,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 37116,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5912,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 43028,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 469.7710457059984,
+        "ticks": 1880,
+        "orders": 3760,
+        "peak_rss_kib": 37812,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 37196,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5912,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 43108,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 479.7714426120001,
+        "ticks": 1920,
+        "orders": 3840,
+        "peak_rss_kib": 37812,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 37280,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5912,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 43192,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 489.77374815299845,
+        "ticks": 1960,
+        "orders": 3920,
+        "peak_rss_kib": 38600,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 38808,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5948,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 44756,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 499.77092479099883,
+        "ticks": 2000,
+        "orders": 4000,
+        "peak_rss_kib": 38728,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 38888,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5948,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 44836,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 509.7709312429979,
+        "ticks": 2040,
+        "orders": 4080,
+        "peak_rss_kib": 38728,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 38976,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5948,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 44924,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 519.7724555469977,
+        "ticks": 2080,
+        "orders": 4160,
+        "peak_rss_kib": 38856,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39060,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5948,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45008,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 529.7713124509974,
+        "ticks": 2120,
+        "orders": 4240,
+        "peak_rss_kib": 38984,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39140,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5948,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45088,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 539.783601793999,
+        "ticks": 2160,
+        "orders": 4320,
+        "peak_rss_kib": 38984,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39224,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5948,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45172,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 549.7708636589996,
+        "ticks": 2200,
+        "orders": 4400,
+        "peak_rss_kib": 39368,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39548,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5980,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45528,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 559.7712856019971,
+        "ticks": 2240,
+        "orders": 4480,
+        "peak_rss_kib": 39496,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39632,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5980,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45612,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 569.7709202469996,
+        "ticks": 2280,
+        "orders": 4560,
+        "peak_rss_kib": 39496,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39712,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5980,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45692,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 579.7718761429969,
+        "ticks": 2320,
+        "orders": 4640,
+        "peak_rss_kib": 39624,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39800,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5980,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45780,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 589.7711085419978,
+        "ticks": 2360,
+        "orders": 4720,
+        "peak_rss_kib": 39752,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39876,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5980,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45856,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 599.7716216359986,
+        "ticks": 2400,
+        "orders": 4800,
+        "peak_rss_kib": 39752,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 39960,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 5980,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 45940,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 609.7713839209973,
+        "ticks": 2440,
+        "orders": 4880,
+        "peak_rss_kib": 44104,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40260,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6016,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46276,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 619.771709452998,
+        "ticks": 2480,
+        "orders": 4960,
+        "peak_rss_kib": 44104,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40340,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6016,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46356,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 629.771954292999,
+        "ticks": 2520,
+        "orders": 5040,
+        "peak_rss_kib": 44104,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40432,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6016,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46448,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 639.7735388799993,
+        "ticks": 2560,
+        "orders": 5120,
+        "peak_rss_kib": 44104,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40516,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6016,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46532,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 649.7717453719997,
+        "ticks": 2600,
+        "orders": 5200,
+        "peak_rss_kib": 44104,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40592,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6016,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46608,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 659.770418680997,
+        "ticks": 2640,
+        "orders": 5280,
+        "peak_rss_kib": 44104,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40680,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6016,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46696,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 669.7716485919991,
+        "ticks": 2680,
+        "orders": 5360,
+        "peak_rss_kib": 45068,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40788,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6172,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 46960,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 679.7726064620001,
+        "ticks": 2720,
+        "orders": 5440,
+        "peak_rss_kib": 45068,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40876,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6172,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47048,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 689.777202604997,
+        "ticks": 2760,
+        "orders": 5520,
+        "peak_rss_kib": 45068,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 40964,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6172,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47136,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 699.7711690929973,
+        "ticks": 2800,
+        "orders": 5600,
+        "peak_rss_kib": 45068,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41040,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6172,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47212,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 709.7712071749993,
+        "ticks": 2840,
+        "orders": 5680,
+        "peak_rss_kib": 45068,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41124,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6172,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47296,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 719.7732386520001,
+        "ticks": 2880,
+        "orders": 5760,
+        "peak_rss_kib": 45068,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41204,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6172,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47376,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 729.771929904,
+        "ticks": 2920,
+        "orders": 5840,
+        "peak_rss_kib": 46116,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41456,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6080,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47536,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 739.7712016969999,
+        "ticks": 2960,
+        "orders": 5920,
+        "peak_rss_kib": 46116,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41540,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6080,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47620,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 749.7717752149983,
+        "ticks": 3000,
+        "orders": 6000,
+        "peak_rss_kib": 46116,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41624,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6080,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47704,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 759.7735693959985,
+        "ticks": 3040,
+        "orders": 6080,
+        "peak_rss_kib": 46116,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41704,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6080,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47784,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 769.7719235650002,
+        "ticks": 3080,
+        "orders": 6160,
+        "peak_rss_kib": 46116,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41784,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6080,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47864,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 779.7740023699989,
+        "ticks": 3120,
+        "orders": 6240,
+        "peak_rss_kib": 46116,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41868,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6080,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 47948,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 789.7722142729981,
+        "ticks": 3160,
+        "orders": 6320,
+        "peak_rss_kib": 47160,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 41988,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6200,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48188,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 799.7729473199979,
+        "ticks": 3200,
+        "orders": 6400,
+        "peak_rss_kib": 47160,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42072,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6200,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48272,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 809.7719950520004,
+        "ticks": 3240,
+        "orders": 6480,
+        "peak_rss_kib": 47160,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42152,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6200,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48352,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 819.7750103359976,
+        "ticks": 3280,
+        "orders": 6560,
+        "peak_rss_kib": 47160,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42240,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6200,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48440,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 829.7728554999994,
+        "ticks": 3320,
+        "orders": 6640,
+        "peak_rss_kib": 47160,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42320,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6200,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48520,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 839.7722715829987,
+        "ticks": 3360,
+        "orders": 6720,
+        "peak_rss_kib": 47160,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42400,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6200,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48600,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 849.7742388689985,
+        "ticks": 3400,
+        "orders": 6800,
+        "peak_rss_kib": 48076,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42528,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6148,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48676,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 859.7730626209996,
+        "ticks": 3440,
+        "orders": 6880,
+        "peak_rss_kib": 48076,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42608,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6148,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48756,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 869.7725537349979,
+        "ticks": 3480,
+        "orders": 6960,
+        "peak_rss_kib": 48076,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42696,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6148,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48844,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 879.7740707960002,
+        "ticks": 3520,
+        "orders": 7040,
+        "peak_rss_kib": 48076,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42776,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6148,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 48924,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 889.7725408129991,
+        "ticks": 3560,
+        "orders": 7120,
+        "peak_rss_kib": 48076,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42856,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6148,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 49004,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 899.7752225499971,
+        "ticks": 3600,
+        "orders": 7200,
+        "peak_rss_kib": 48076,
+        "process_tree": {
+          "processes": [
+            {
+              "pid": 3,
+              "rss_kib": 42940,
+              "threads": 1,
+              "file_descriptors": 16
+            },
+            {
+              "pid": 4,
+              "rss_kib": 6148,
+              "threads": 1,
+              "file_descriptors": 4
+            }
+          ],
+          "rss_kib": 49088,
+          "threads": 2,
+          "file_descriptors": 20
+        },
+        "queue_backlog": 0
+      }
+    ],
+    "faults": [
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 28196178,
+        "at_tick": 240,
+        "book_checkpoint_ns": 4029638,
+        "client_snapshot_ns": 12511940,
+        "venue_snapshot_ns": 8095806
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 95147969,
+        "at_tick": 480,
+        "book_checkpoint_ns": 4208805,
+        "client_snapshot_ns": 53883886,
+        "venue_snapshot_ns": 32831856
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 38557169,
+        "at_tick": 720,
+        "book_checkpoint_ns": 4034778,
+        "client_snapshot_ns": 18766508,
+        "venue_snapshot_ns": 11324380
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 49102586,
+        "at_tick": 960,
+        "book_checkpoint_ns": 4706200,
+        "client_snapshot_ns": 25284520,
+        "venue_snapshot_ns": 13802514
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 53466663,
+        "at_tick": 1200,
+        "book_checkpoint_ns": 4196953,
+        "client_snapshot_ns": 26501175,
+        "venue_snapshot_ns": 17796436
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 213844047,
+        "at_tick": 1440,
+        "book_checkpoint_ns": 3763950,
+        "client_snapshot_ns": 139654392,
+        "venue_snapshot_ns": 66083008
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 58102209,
+        "at_tick": 1680,
+        "book_checkpoint_ns": 4665522,
+        "client_snapshot_ns": 31869358,
+        "venue_snapshot_ns": 17915820
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 63716705,
+        "at_tick": 1920,
+        "book_checkpoint_ns": 4338629,
+        "client_snapshot_ns": 35215042,
+        "venue_snapshot_ns": 19004935
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 269981395,
+        "at_tick": 2160,
+        "book_checkpoint_ns": 8700060,
+        "client_snapshot_ns": 155656217,
+        "venue_snapshot_ns": 98255736
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 76788426,
+        "at_tick": 2400,
+        "book_checkpoint_ns": 4341074,
+        "client_snapshot_ns": 42709147,
+        "venue_snapshot_ns": 23344536
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 80425958,
+        "at_tick": 2640,
+        "book_checkpoint_ns": 4987127,
+        "client_snapshot_ns": 44179269,
+        "venue_snapshot_ns": 26172197
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 344152956,
+        "at_tick": 2880,
+        "book_checkpoint_ns": 4694528,
+        "client_snapshot_ns": 204301523,
+        "venue_snapshot_ns": 130096330
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 93624979,
+        "at_tick": 3120,
+        "book_checkpoint_ns": 5181642,
+        "client_snapshot_ns": 55118074,
+        "venue_snapshot_ns": 28150804
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 100148412,
+        "at_tick": 3360,
+        "book_checkpoint_ns": 4844729,
+        "client_snapshot_ns": 57524193,
+        "venue_snapshot_ns": 29032109
+      },
+      {
+        "scenario": "disconnect_reconcile_kill_snapshot_rearm",
+        "status": "PASS",
+        "elapsed_ns": 536249766,
+        "at_tick": 3600,
+        "book_checkpoint_ns": 5276030,
+        "client_snapshot_ns": 295884987,
+        "venue_snapshot_ns": 198992883
+      }
+    ],
+    "final_position": 0,
+    "final_cash": -72020,
+    "duplicate_financial_executions": 0,
+    "correctness_violations": 0,
+    "reference_match": true,
+    "final_state_sha256": "46339dfe21dcf3d3414c998078495151e7fcc2313f0aa117e7c81130c7d93721",
+    "completed_hedged_ticks": 3601,
+    "strategy_ticks_filled": 3601,
+    "arrival_lateness": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 3116,
+      "mean_ns": 301054.7850597056,
+      "maximum_ns": 302908111,
+      "stddev_ns": 5449013.5166218,
+      "p50_ns": 111315,
+      "p90_ns": 331641,
+      "p95_ns": 485634,
+      "p99_ns": 1001818,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "feed_refresh": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 827224,
+      "mean_ns": 2036571.9527908915,
+      "maximum_ns": 113906261,
+      "stddev_ns": 3368084.9619989726,
+      "p50_ns": 1779663,
+      "p90_ns": 2210492,
+      "p95_ns": 2553807,
+      "p99_ns": 6467898,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "engine_service": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 4355390,
+      "mean_ns": 7181850.492918634,
+      "maximum_ns": 166435122,
+      "stddev_ns": 6747087.183953035,
+      "p50_ns": 6323867,
+      "p90_ns": 8373928,
+      "p95_ns": 9572489,
+      "p99_ns": 19285172,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "intended_arrival_to_engine_start": {
+      "samples": 3601,
+      "retained": 3601,
+      "minimum_ns": 1045363,
+      "mean_ns": 2337626.737850597,
+      "maximum_ns": 334406392,
+      "stddev_ns": 6791124.113429048,
+      "p50_ns": 1924149,
+      "p90_ns": 2504815,
+      "p95_ns": 2972034,
+      "p99_ns": 7122637,
+      "p999_ns": null,
+      "p9999_ns": null
+    },
+    "accounts": {
+      "0:AAPL": {
+        "position": 0,
+        "cost": 0,
+        "cash": -72020,
+        "realized": -72020
+      }
+    },
+    "orders_submitted": 7202,
+    "financial_executions": 7202,
+    "admission_revoked": false,
+    "process_tree": {
+      "processes": [
+        {
+          "pid": 3,
+          "rss_kib": 42984,
+          "threads": 1,
+          "file_descriptors": 16
+        },
+        {
+          "pid": 4,
+          "rss_kib": 6280,
+          "threads": 1,
+          "file_descriptors": 4
+        }
+      ],
+      "rss_kib": 49264,
+      "threads": 2,
+      "file_descriptors": 20
+    }
+  },
+  "contended_failure": {
+    "status": "INCOMPLETE",
+    "error": "SafetyError: stale/invalid market data",
+    "processed_ticks": 2858,
+    "elapsed_seconds": 716.8383305349998,
+    "timeline": [
+      {
+        "elapsed_seconds": 9.774901410999519,
+        "ticks": 40,
+        "orders": 80,
+        "peak_rss_kib": 27276,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 19.778490172999227,
+        "ticks": 80,
+        "orders": 160,
+        "peak_rss_kib": 27276,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 29.793662737998602,
+        "ticks": 120,
+        "orders": 240,
+        "peak_rss_kib": 27276,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 39.77430693399947,
+        "ticks": 160,
+        "orders": 320,
+        "peak_rss_kib": 27276,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 49.775001101999806,
+        "ticks": 200,
+        "orders": 400,
+        "peak_rss_kib": 27276,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 59.77346711099926,
+        "ticks": 240,
+        "orders": 480,
+        "peak_rss_kib": 27404,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 69.77359999500004,
+        "ticks": 280,
+        "orders": 560,
+        "peak_rss_kib": 27792,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 79.77410961699934,
+        "ticks": 320,
+        "orders": 640,
+        "peak_rss_kib": 27792,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 89.78317496699856,
+        "ticks": 360,
+        "orders": 720,
+        "peak_rss_kib": 27792,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 99.77684183199926,
+        "ticks": 400,
+        "orders": 800,
+        "peak_rss_kib": 27792,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 110.5322575479986,
+        "ticks": 440,
+        "orders": 880,
+        "peak_rss_kib": 27792,
+        "queue_backlog": 2
+      },
+      {
+        "elapsed_seconds": 119.77503645400066,
+        "ticks": 480,
+        "orders": 960,
+        "peak_rss_kib": 27920,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 129.77522515199962,
+        "ticks": 520,
+        "orders": 1040,
+        "peak_rss_kib": 29840,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 139.77715527499822,
+        "ticks": 560,
+        "orders": 1120,
+        "peak_rss_kib": 29840,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 149.77298164999956,
+        "ticks": 600,
+        "orders": 1200,
+        "peak_rss_kib": 29840,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 159.77260228999876,
+        "ticks": 640,
+        "orders": 1280,
+        "peak_rss_kib": 29840,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 169.77878898799827,
+        "ticks": 680,
+        "orders": 1360,
+        "peak_rss_kib": 29840,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 179.77443976299764,
+        "ticks": 720,
+        "orders": 1440,
+        "peak_rss_kib": 29840,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 189.77497096499792,
+        "ticks": 760,
+        "orders": 1520,
+        "peak_rss_kib": 31884,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 199.7731357679986,
+        "ticks": 800,
+        "orders": 1600,
+        "peak_rss_kib": 31884,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 209.77476665799986,
+        "ticks": 840,
+        "orders": 1680,
+        "peak_rss_kib": 31884,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 219.77323334799803,
+        "ticks": 880,
+        "orders": 1760,
+        "peak_rss_kib": 31884,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 229.77325934100008,
+        "ticks": 920,
+        "orders": 1840,
+        "peak_rss_kib": 31884,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 239.7728609049991,
+        "ticks": 960,
+        "orders": 1920,
+        "peak_rss_kib": 31884,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 249.7769649260008,
+        "ticks": 1000,
+        "orders": 2000,
+        "peak_rss_kib": 33952,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 259.77448187999835,
+        "ticks": 1040,
+        "orders": 2080,
+        "peak_rss_kib": 33952,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 269.78547920399797,
+        "ticks": 1080,
+        "orders": 2160,
+        "peak_rss_kib": 33952,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 279.78098656899965,
+        "ticks": 1120,
+        "orders": 2240,
+        "peak_rss_kib": 33952,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 289.7777547449987,
+        "ticks": 1160,
+        "orders": 2320,
+        "peak_rss_kib": 33952,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 299.77531820700096,
+        "ticks": 1200,
+        "orders": 2400,
+        "peak_rss_kib": 33952,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 309.77303063900035,
+        "ticks": 1240,
+        "orders": 2480,
+        "peak_rss_kib": 35492,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 319.7754039959982,
+        "ticks": 1280,
+        "orders": 2560,
+        "peak_rss_kib": 35492,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 329.77874720600084,
+        "ticks": 1320,
+        "orders": 2640,
+        "peak_rss_kib": 35492,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 339.7750205230004,
+        "ticks": 1360,
+        "orders": 2720,
+        "peak_rss_kib": 35492,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 349.77577336600007,
+        "ticks": 1400,
+        "orders": 2800,
+        "peak_rss_kib": 35492,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 359.7749359829977,
+        "ticks": 1440,
+        "orders": 2880,
+        "peak_rss_kib": 35492,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 369.7821198849997,
+        "ticks": 1480,
+        "orders": 2960,
+        "peak_rss_kib": 36204,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 379.7761075729977,
+        "ticks": 1520,
+        "orders": 3040,
+        "peak_rss_kib": 36204,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 389.77574041299886,
+        "ticks": 1560,
+        "orders": 3120,
+        "peak_rss_kib": 36204,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 399.77780751499813,
+        "ticks": 1600,
+        "orders": 3200,
+        "peak_rss_kib": 36204,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 409.7762140720006,
+        "ticks": 1640,
+        "orders": 3280,
+        "peak_rss_kib": 36204,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 419.77567250399807,
+        "ticks": 1680,
+        "orders": 3360,
+        "peak_rss_kib": 36204,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 429.77668546600034,
+        "ticks": 1720,
+        "orders": 3440,
+        "peak_rss_kib": 36732,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 439.77686166700005,
+        "ticks": 1760,
+        "orders": 3520,
+        "peak_rss_kib": 36732,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 449.774547099998,
+        "ticks": 1800,
+        "orders": 3600,
+        "peak_rss_kib": 36732,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 459.7751016109978,
+        "ticks": 1840,
+        "orders": 3680,
+        "peak_rss_kib": 36732,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 469.7744248589988,
+        "ticks": 1880,
+        "orders": 3760,
+        "peak_rss_kib": 36732,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 479.7743578929985,
+        "ticks": 1920,
+        "orders": 3840,
+        "peak_rss_kib": 36732,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 489.7797605989981,
+        "ticks": 1960,
+        "orders": 3920,
+        "peak_rss_kib": 37556,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 499.77488050399916,
+        "ticks": 2000,
+        "orders": 4000,
+        "peak_rss_kib": 37556,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 509.7775537439993,
+        "ticks": 2040,
+        "orders": 4080,
+        "peak_rss_kib": 37684,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 519.7813387219976,
+        "ticks": 2080,
+        "orders": 4160,
+        "peak_rss_kib": 37812,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 529.7795297539997,
+        "ticks": 2120,
+        "orders": 4240,
+        "peak_rss_kib": 37812,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 539.7771210909996,
+        "ticks": 2160,
+        "orders": 4320,
+        "peak_rss_kib": 38068,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 549.774958629001,
+        "ticks": 2200,
+        "orders": 4400,
+        "peak_rss_kib": 38452,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 559.7749073619998,
+        "ticks": 2240,
+        "orders": 4480,
+        "peak_rss_kib": 38452,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 569.7771151979978,
+        "ticks": 2280,
+        "orders": 4560,
+        "peak_rss_kib": 38452,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 579.7758990439979,
+        "ticks": 2320,
+        "orders": 4640,
+        "peak_rss_kib": 38452,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 589.7791436970001,
+        "ticks": 2360,
+        "orders": 4720,
+        "peak_rss_kib": 38836,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 599.7838262010009,
+        "ticks": 2400,
+        "orders": 4800,
+        "peak_rss_kib": 38836,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 609.7783293169996,
+        "ticks": 2440,
+        "orders": 4880,
+        "peak_rss_kib": 39092,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 619.7758203249978,
+        "ticks": 2480,
+        "orders": 4960,
+        "peak_rss_kib": 39220,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 629.7753292919988,
+        "ticks": 2520,
+        "orders": 5040,
+        "peak_rss_kib": 39220,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 639.7762257859977,
+        "ticks": 2560,
+        "orders": 5120,
+        "peak_rss_kib": 39348,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 649.778148215999,
+        "ticks": 2600,
+        "orders": 5200,
+        "peak_rss_kib": 39348,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 659.7767865879978,
+        "ticks": 2640,
+        "orders": 5280,
+        "peak_rss_kib": 39476,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 669.797897886001,
+        "ticks": 2680,
+        "orders": 5360,
+        "peak_rss_kib": 44084,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 679.7745720780003,
+        "ticks": 2720,
+        "orders": 5440,
+        "peak_rss_kib": 44084,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 689.7754851229984,
+        "ticks": 2760,
+        "orders": 5520,
+        "peak_rss_kib": 44084,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 699.7778832059994,
+        "ticks": 2800,
+        "orders": 5600,
+        "peak_rss_kib": 44084,
+        "queue_backlog": 0
+      },
+      {
+        "elapsed_seconds": 709.7780142019983,
+        "ticks": 2840,
+        "orders": 5680,
+        "peak_rss_kib": 44084,
+        "queue_backlog": 0
+      }
+    ]
+  },
+  "contended_failure_accounting": {
+    "accounts": {
+      "0:AAPL": {
+        "cash": -58170,
+        "cost": 1010,
+        "position": 10,
+        "realized": -57160
+      }
+    },
+    "orders": {
+      "5702": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5702,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5703": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5703,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5704": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5704,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5705": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5705,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5706": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5706,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5707": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5707,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5708": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5708,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5709": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5709,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5710": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5710,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5711": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5711,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5712": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5712,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5713": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5713,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5714": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5714,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5715": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5715,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5716": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 990,
+        "id": 5716,
+        "leaves": 0,
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      "5717": {
+        "ack": true,
+        "cancel_pending": false,
+        "filled": 10,
+        "filled_value": 1010,
+        "id": 5717,
+        "leaves": 0,
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "state": "FILLED",
+        "strategy": 0,
+        "symbol": "AAPL"
+      }
+    },
+    "counters": {
+      "acknowledgements": 5717,
+      "executions": 5717,
+      "kill_activations": 11,
+      "submit": 5717
+    },
+    "event_id": 22918,
+    "markets": {
+      "AAPL": {
+        "mark": 100,
+        "state": "LIVE",
+        "time": 16995335161759
+      }
+    },
+    "last_events": [
+      {
+        "execution_id": "5717",
+        "id": 5717,
+        "now": 16997161093254,
+        "op": "fill",
+        "price": 101,
+        "quantity": 10,
+        "session": "4c4f43414c3030303031",
+        "wire_digest": "c4dd05d0119c78782daa648937bc5cf091025db7453ad9f82f874e21790b6a56",
+        "wire_sequence": 11434,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5717,
+        "now": 16997099879942,
+        "op": "ack",
+        "wire_digest": "11f8598897587c72b22efd27f6ff30cbc30acbf48980fc837ea66d2e40e1924a",
+        "wire_sequence": 11433,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5717,
+        "op": "submit",
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      {
+        "markets": [
+          {
+            "mark": 100,
+            "state": "LIVE",
+            "symbol": "AAPL"
+          }
+        ],
+        "now": 16995335161759,
+        "op": "market_batch",
+        "session": "LIVE"
+      },
+      {
+        "markets": [
+          {
+            "mark": 100,
+            "state": "LIVE",
+            "symbol": "AAPL"
+          }
+        ],
+        "now": 16994837054274,
+        "op": "market_batch",
+        "session": "LIVE"
+      },
+      {
+        "execution_id": "5716",
+        "id": 5716,
+        "now": 16994624581057,
+        "op": "fill",
+        "price": 99,
+        "quantity": 10,
+        "session": "4c4f43414c3030303031",
+        "wire_digest": "680c7eb95d8bce1d5af561e65aa95b4affd010e6e3874d8d5aff0461292f915c",
+        "wire_sequence": 11432,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5716,
+        "now": 16994622414168,
+        "op": "ack",
+        "wire_digest": "a96f235afd73c3890098a80e8a7486868e175aacf3f6974b510427e2e330ad81",
+        "wire_sequence": 11431,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5716,
+        "op": "submit",
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      {
+        "execution_id": "5715",
+        "id": 5715,
+        "now": 16994609197676,
+        "op": "fill",
+        "price": 101,
+        "quantity": 10,
+        "session": "4c4f43414c3030303031",
+        "wire_digest": "94e69faf8d5289b450778d78c6b9a041fa8e426da864e4e17b3504cf21e806a6",
+        "wire_sequence": 11430,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5715,
+        "now": 16994607370785,
+        "op": "ack",
+        "wire_digest": "82d26097e3368b1b42661140192c11cfabd516dc7e738a7030cdc8acc437149a",
+        "wire_sequence": 11429,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5715,
+        "op": "submit",
+        "price": 101,
+        "quantity": 10,
+        "side": "B",
+        "strategy": 0,
+        "symbol": "AAPL"
+      },
+      {
+        "markets": [
+          {
+            "mark": 100,
+            "state": "LIVE",
+            "symbol": "AAPL"
+          }
+        ],
+        "now": 16994589684379,
+        "op": "market_batch",
+        "session": "LIVE"
+      },
+      {
+        "markets": [
+          {
+            "mark": 100,
+            "state": "LIVE",
+            "symbol": "AAPL"
+          }
+        ],
+        "now": 16994587053188,
+        "op": "market_batch",
+        "session": "LIVE"
+      },
+      {
+        "execution_id": "5714",
+        "id": 5714,
+        "now": 16994431052560,
+        "op": "fill",
+        "price": 99,
+        "quantity": 10,
+        "session": "4c4f43414c3030303031",
+        "wire_digest": "f3568ecb6d8d61c25859b33f7dd4ef04cee7fc3e73723fe8766e2df5c8dd2977",
+        "wire_sequence": 11428,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5714,
+        "now": 16994429069415,
+        "op": "ack",
+        "wire_digest": "00fad4f1d00537dcd19451b445325313dcc70242b18db86b6f672da94f58257d",
+        "wire_sequence": 11427,
+        "wire_session": "4c4f43414c3030303031"
+      },
+      {
+        "id": 5714,
+        "op": "submit",
+        "price": 99,
+        "quantity": 10,
+        "side": "S",
+        "strategy": 0,
+        "symbol": "AAPL"
+      }
+    ]
+  },
+  "conditions": "Controlled rerun: CPU4, no concurrent full replay or journal throughput benchmark. Short tests/compilation and CPU3 fuzz campaign overlapped portions; no system isolation.",
+  "longer_runs": "1h/6h/24h/72h NOT TESTED; complete native production data plane not implemented"
+}

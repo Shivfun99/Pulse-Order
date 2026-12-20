@@ -1,0 +1,9 @@
+{
+  "files_over_1MB": [
+    {
+      "path": "results/2026-12-19/profiling/historical_assembly.txt",
+      "bytes": 1099211
+    }
+  ],
+  "index_is_empty": true
+}

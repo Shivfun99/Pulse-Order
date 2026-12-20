@@ -1,0 +1,205 @@
+[
+  {
+    "requirement": "Full historical replay correctness",
+    "status": "NOT TESTED",
+    "reason": "Native replay only; safeguarded all-market Python mode remains untested.",
+    "evidence": "validation_summary.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Independent reference validation",
+    "status": "PARTIAL",
+    "reason": "Full book reference + native randomized matching + Python cash/position model; not exhaustive financial certification.",
+    "evidence": "test_results.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Concurrent risk enforcement",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_concurrent_global_position_reservation",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Verified kill switch",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_kill_barrier_precedes_journal_lock_wait",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Stale market data protection",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_stale_market_state_kill_and_explicit_rearm",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Sequence gap recovery",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_seeded_fault_arbitration",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Duplicate and out-of-order handling",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_fill_before_ack_cancel_race_duplicate",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Journal corruption handling",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_journal_corruption_and_resource_fail_closed",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Snapshot corruption handling",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_snapshot_restore_deterministic_replay_and_corruption",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "No dual-active local submission",
+    "status": "PASS",
+    "reason": "Verified local tested scope only.",
+    "evidence": "test_real_process_fencing_crash_and_controlled_takeover",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Correct order lifecycle",
+    "status": "PARTIAL",
+    "reason": "Local subset tested; complete OUCH lifecycle missing.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Accurate financial accounting",
+    "status": "PARTIAL",
+    "reason": "Randomized cash/position and cost/PnL cases pass; fees/corrections/full review absent.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Deterministic crash recovery",
+    "status": "PARTIAL",
+    "reason": "SIGKILL/replay/bundle checks pass; power loss and disk loss untested.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Safe failover",
+    "status": "PARTIAL",
+    "reason": "Caught-up shared-disk takeover tested; no multi-host partition safety.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Bounded memory",
+    "status": "PARTIAL",
+    "reason": "Fixed limits and measured bounded-run RSS; 24h leaks/transcript rotation untested.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Bounded queues",
+    "status": "PARTIAL",
+    "reason": "Native fixed queues/feed reorder/transcript bounds tested; comprehensive OS pressure untested.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Safe overload behavior",
+    "status": "PARTIAL",
+    "reason": "Native backpressure/quota/risk halt tests pass; integrated 110/150/200% mixed scenarios not all executed.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Sustained-load latency",
+    "status": "PARTIAL",
+    "reason": "Native open-loop tails and local durable soaks; no institutional SLO demonstrated.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Operational metrics",
+    "status": "PARTIAL",
+    "reason": "Owner HTTP and metrics work; collectors/alerts not deployed.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Security hardening",
+    "status": "PARTIAL",
+    "reason": "Bounds/permissions/build flags implemented; independent review and CVE scan absent.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Reproducible deployment",
+    "status": "PARTIAL",
+    "reason": "Presets/CI/service examples; installed clean-host exercise not executed.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Long-duration soak evidence",
+    "status": "PARTIAL",
+    "reason": "15-minute runs only; 1h/6h/24h/72h not executed.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "No unresolved critical production gaps",
+    "status": "PARTIAL",
+    "reason": "Complete external lifecycle/reconciliation and failure domains absent.",
+    "evidence": "production_readiness.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Applicable sanitizers",
+    "status": "PASS",
+    "reason": "TSan only covers native SPSC; Python locks exercised by concurrency tests.",
+    "evidence": "sanitizer_results.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Fuzz testing",
+    "status": "PASS",
+    "reason": "Native libFuzzer plus bounded Python mutation; no claim of exhaustive SQLite parser fuzzing.",
+    "evidence": "fuzzing_results.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Fault injection",
+    "status": "PASS",
+    "reason": "Seven isolated crash boundaries; missing host memory/CPU-pressure/real network-partition campaigns remain in fault matrix.",
+    "evidence": "fault_injection_results.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Native zero-copy / hardware timestamps",
+    "status": "BLOCKED",
+    "reason": "Protected VFIO firmware blocker; only generic/copy was verified. No new hardware measurement.",
+    "evidence": "docs/HARDWARE_LIMITATIONS.md",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "Official exchange certification and live approval",
+    "status": "BLOCKED",
+    "reason": "Authorized credentials, exchange environment, operational/compliance approvals and independent review are absent.",
+    "evidence": "docs/EXCHANGE_CERTIFICATION_READINESS.md",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  },
+  {
+    "requirement": "24-hour stability",
+    "status": "NOT TESTED",
+    "reason": "Only the recorded 15-minute local runs completed.",
+    "evidence": "soak_test_results.json",
+    "reproduction_command": "./scripts/production_validate.sh --profile standard --dataset Data/nasdaq_full.bin --historical none --soak-seconds 0 --benchmark-samples 10000 --fuzz-seconds 1 --sanitizers all --cpu 2 --producer-cpu 3 --output-dir results/local/production_final_guarded_20261219"
+  }
+]

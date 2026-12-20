@@ -1,0 +1,15 @@
+kind,variant,run,component,samples,retained,minimum_ns,mean_ns,p50_ns,p90_ns,p95_ns,p99_ns,p999_ns,p9999_ns,maximum_ns,stddev_ns,folder
+core,baseline,0,tick_to_trade_order_ready,10712816,131072,250,940.236615844,712,1884,2244,3747,8276,17924,2843968,1213.68138215,core_baseline_0
+core,baseline,0,tick_to_trade_no_order,252519121,131072,140,767.004296178,611,1453,1894,3176,7114,19817,98108558,6235.91310102,core_baseline_0
+core,pooled,0,tick_to_trade_order_ready,10712816,131072,250,1010.34922312,811,1914,2264,3697,7895,20659,3032231,1546.73842144,core_pooled_0
+core,pooled,0,tick_to_trade_no_order,252519121,131072,140,840.946999376,692,1523,1934,3216,7254,18705,82279837,5250.52776479,core_pooled_0
+throughput,uninstrumented,0,tick_to_trade_order_ready,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_0
+throughput,uninstrumented,0,tick_to_trade_no_order,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_0
+throughput,uninstrumented,1,tick_to_trade_order_ready,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_1
+throughput,uninstrumented,1,tick_to_trade_no_order,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_1
+throughput,uninstrumented,2,tick_to_trade_order_ready,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_2
+throughput,uninstrumented,2,tick_to_trade_no_order,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_2
+throughput,uninstrumented,3,tick_to_trade_order_ready,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_3
+throughput,uninstrumented,3,tick_to_trade_no_order,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_3
+throughput,uninstrumented,4,tick_to_trade_order_ready,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_4
+throughput,uninstrumented,4,tick_to_trade_no_order,0,0,0,0,,,,,,,0,0,throughput_uninstrumented_4

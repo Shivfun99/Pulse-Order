@@ -1,0 +1,37 @@
+{
+  "integrated_final_soak_15m": {
+    "status": "PASS",
+    "executed_source_hashes_match": {
+      "scripts/production/runtime.py": true,
+      "scripts/production/protocols.py": true,
+      "scripts/production/feed.py": true,
+      "scripts/production/local_exchange.py": true,
+      "scripts/production/gateway.py": true,
+      "scripts/production/session.py": true,
+      "scripts/production/recovery.py": true,
+      "scripts/production/ha.py": true,
+      "scripts/production/operations.py": true,
+      "scripts/production/integrated.py": true,
+      "scripts/production/validation.py": true,
+      "scripts/production/worker.py": true
+    },
+    "native_binary_sha256": "b85ca4813d0b933416229c666ccb47ae6fcbda94bfdd60991128866a113a1e04"
+  },
+  "control_final_soak_15m": {
+    "status": "PASS",
+    "executed_source_hashes_match": {
+      "scripts/production/runtime.py": true,
+      "scripts/production/protocols.py": true,
+      "scripts/production/feed.py": true,
+      "scripts/production/local_exchange.py": true,
+      "scripts/production/gateway.py": true,
+      "scripts/production/session.py": true,
+      "scripts/production/recovery.py": true,
+      "scripts/production/ha.py": true,
+      "scripts/production/operations.py": true,
+      "scripts/production/integrated.py": true,
+      "scripts/production/validation.py": true,
+      "scripts/production/worker.py": true
+    }
+  }
+}

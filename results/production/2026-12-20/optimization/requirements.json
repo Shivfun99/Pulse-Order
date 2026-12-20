@@ -1,0 +1,48 @@
+{
+  "scope": "Native local simulated venue; final optimization sprint, no live exchange",
+  "status": "PASS",
+  "requirements": [
+    {
+      "requirement": "Durability barriers and journal profiling",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Bounded deadline-aware group batching and 16-case screening",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Repeated operating-rate confirmations in four modes",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Focused native CPU optimization",
+      "status": "PASS"
+    },
+    {
+      "requirement": "All performance stretch targets",
+      "status": "PARTIAL"
+    },
+    {
+      "requirement": "Correctness, reference, crash recovery and sanitizers",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Exactly one final 900-second integrated soak",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Full historical reference reused for unchanged book/parser",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Evidence, documentation and unchanged readiness rubric",
+      "status": "PASS"
+    },
+    {
+      "requirement": "Long-term stability and live exchange certification",
+      "status": "NOT TESTED"
+    }
+  ],
+  "readiness": 79,
+  "stretch_targets_are_not_acceptance_claims": true
+}

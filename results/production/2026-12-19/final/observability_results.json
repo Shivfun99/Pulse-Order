@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "metrics_formatting": {
+    "samples": 1000,
+    "retained": 1000,
+    "minimum_ns": 6582,
+    "mean_ns": 7303.705,
+    "maximum_ns": 48812,
+    "stddev_ns": 1843.8389875406692,
+    "p50_ns": 6813,
+    "p90_ns": 10079,
+    "p95_ns": 10399,
+    "p99_ns": 11121,
+    "p999_ns": null,
+    "p9999_ns": null
+  },
+  "kill_barrier_set_ns": 5230,
+  "scope": "Isolated metrics serialization and Event.set; no HTTP transport; barrier timing excludes durable kill/cancellation"
+}

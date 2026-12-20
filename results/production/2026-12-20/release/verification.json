@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "release": {
+    "checks": 37,
+    "passed": 37,
+    "sandbox": "36 pass; Unix socket reference check rerun outside sandbox and passed"
+  },
+  "debug": {
+    "checks": 37,
+    "passed": 37,
+    "sandbox": "36 pass; Unix socket reference check rerun outside sandbox and passed"
+  },
+  "production_reference_tests": 44,
+  "counts_overlap": true,
+  "optional_network": {
+    "compiled": [
+      "AF_XDP app and BPF filter",
+      "six DPDK applications"
+    ],
+    "virtual_ring_scenarios": "PASS; no PCI access",
+    "physical_dpdk": "BLOCKED by firmware/IOMMU; not run"
+  },
+  "final_native_sha256": "ac8bdeaf07d4bd9f3749f8382a2ca5b1c3a68c5bf8462bdf87c42ea7f2be17fa",
+  "soak_binary_identical": true,
+  "soak_snapshot_recovery": "PASS",
+  "four_modes": "PASS",
+  "license_changed": false,
+  "commit_push_publish": false,
+  "final_release_ctest": "37/37 after cleanup; 7.84 seconds",
+  "docs": {
+    "documents": 43,
+    "local_links": 244,
+    "mermaid_parsed": 15,
+    "parser": "Mermaid 11.12.0 + jsdom 26.1.0; strict security mode; temporary external dependencies",
+    "fixture": "PASS; five records, actual C++ independent reference and BBO checks"
+  },
+  "charts": {
+    "count": 12,
+    "format": "SVG",
+    "xml": "PASS",
+    "input_hashes": "PASS",
+    "generation": "GNUplot; TSV and scripts preserved"
+  },
+  "static_analysis": {
+    "tool": "clang-tidy",
+    "enabled_project_diagnostics": 0,
+    "suppressed_non_user_warnings": 29
+  },
+  "python_syntax_files": 45,
+  "shell_syntax_files": 7,
+  "cleanup": {
+    "bytecode_removed": 27,
+    "hot_path_changed": false
+  },
+  "regression": {
+    "soak_binary": {
+      "p50_ns": 6121.0,
+      "p99_ns": 11130.0,
+      "achieved_ticks_s": 75916.580735424
+    },
+    "fresh_release": {
+      "p50_ns": 6121.0,
+      "p99_ns": 11101.0,
+      "achieved_ticks_s": 76254.652105688
+    }
+  },
+  "current_readonly_network": "No Ethernet carrier; both links required. No attachment, bind or host setting change.",
+  "historical_full_replay": "Reused earlier EOF/reference evidence because book/parser/runtime sources unchanged",
+  "sanitizer_evidence": {
+    "asan_ubsan_leak_checks": 36,
+    "tsan_checks": 6,
+    "reused_unchanged_native_configuration": true
+  },
+  "readiness": 79,
+  "remaining": "No verified native/zero-copy AF_XDP, physical DPDK, hardware timestamps, wire timing, multi-host HA, independent security approval or live deployment certification",
+  "final_retention_checks": "PASS: license unchanged, dataset retained, no staged files, no caches, main; manifest-only deletion",
+  "dataset_bytes": 8251407909,
+  "git_diff_summary": "git_diff_summary.json"
+}

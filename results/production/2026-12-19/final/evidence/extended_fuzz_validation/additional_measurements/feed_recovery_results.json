@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "gap_detection_ns": 38472,
+  "recovery_apply_ns": 24506,
+  "next_sequence": 3,
+  "applied": [
+    [
+      1,
+      "61"
+    ],
+    [
+      2,
+      "62"
+    ]
+  ],
+  "scope": "Single synthetic local Mold gap and A/B repair; not network retransmission latency"
+}

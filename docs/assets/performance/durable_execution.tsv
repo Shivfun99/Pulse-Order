@@ -1,0 +1,5 @@
+# index	mode	p50_ms	p99_ms
+0	strict	1.970279	6.125941
+1	group (repeat 1)	2.957231	8.363262
+2	group (repeat 2)	3.064643	11.469243
+3	async, paced 64/s	1.075018	5.090167

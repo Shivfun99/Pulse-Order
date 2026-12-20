@@ -1,0 +1,23 @@
+{
+  "path": "/home/shiv/Pulse-Order/Data/nasdaq_full.bin",
+  "bytes": 8251407909,
+  "sha256": "5d81c2e14a0f748b29c674b6a342796932702034b4dd341e39e9a9ec5bac610f",
+  "crc32": 3983557952,
+  "checksum_wall_seconds": 38.50059117799992,
+  "provenance": "Consistent with official 2019-12-30 archive: 64 KiB prefix, full CRC and ISIZE match; trusted full SHA-256 comparison unavailable",
+  "official_comparison": {
+    "file": "/home/shiv/Pulse-Order/Data/nasdaq_full.bin",
+    "bytes": 8251407909,
+    "crc32": 3983557952,
+    "sha256": "5d81c2e14a0f748b29c674b6a342796932702034b4dd341e39e9a9ec5bac610f",
+    "crc_wall_seconds": 22.155999291000626,
+    "official_url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/12302019.NASDAQ_ITCH50.gz",
+    "official_compressed_bytes": 3524013057,
+    "official_gzip_crc32": 3983557952,
+    "official_gzip_isize_mod32": 3956440613,
+    "official_prefix_65536_matches": true,
+    "full_crc_matches": true,
+    "size_mod32_matches": true,
+    "sha256_reference_available": false
+  }
+}

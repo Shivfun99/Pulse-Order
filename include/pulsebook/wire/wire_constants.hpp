@@ -39,6 +39,7 @@ enum class OrderType : std::uint8_t {
 
 enum class TimeInForce : std::uint8_t {
     immediate_or_cancel = 1,
+    day = 2,
 };
 
 using WireMessage = std::array<std::byte, kWireMessageBytes>;
@@ -58,7 +59,7 @@ constexpr bool is_valid_order_type(const OrderType value) noexcept {
 }
 
 constexpr bool is_valid_time_in_force(const TimeInForce value) noexcept {
-    return value == TimeInForce::immediate_or_cancel;
+    return value == TimeInForce::immediate_or_cancel || value == TimeInForce::day;
 }
 
 }  // namespace pulsebook::wire

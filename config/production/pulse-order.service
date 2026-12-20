@@ -1,0 +1,36 @@
+[Unit]
+Description=Pulse Order local simulation controls
+After=local-fs.target
+
+[Service]
+Type=simple
+User=pulse-order
+Group=pulse-order
+WorkingDirectory=/opt/pulse-order/scripts
+ExecStart=/usr/bin/python3 -B -m production.operations --config /etc/pulse-order/simulation.json
+StateDirectory=pulse-order
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictSUIDSGID=yes
+LimitNOFILE=256
+MemoryMax=1G
+TasksMax=32
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

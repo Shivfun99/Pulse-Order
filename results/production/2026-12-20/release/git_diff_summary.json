@@ -1,0 +1,9 @@
+{
+  "scope": "Entire pending workspace, including substantial work predating final cleanup",
+  "tracked_diff_stat": " .gitignore                                |  14 ++\n CMakeLists.txt                            |  96 ++++++++\n README.md                                 | 365 ++++++++++++++----------------\n docs/PROJECT_REVIEW.md                    |   4 +-\n include/pulsebook/order/order_manager.hpp |   8 +-\n include/pulsebook/risk/risk_guard.hpp     |   3 +\n include/pulsebook/wire/wire_constants.hpp |   3 +-\n tests/test_order_manager.cpp              |  15 +-\n upcoming_version.md                       |  13 +-\n 9 files changed, 317 insertions(+), 204 deletions(-)\n",
+  "untracked_files": 1290,
+  "staged_files": [],
+  "branch": "main",
+  "cleanup_removed": 27,
+  "license_sha256": "278c325738d6ca4064f2499bb45e7de85ad94a16291b0e78081e435020188de8"
+}

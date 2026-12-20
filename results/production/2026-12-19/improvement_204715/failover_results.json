@@ -1,0 +1,47 @@
+[
+  {
+    "scenario": "primary_SIGKILL_shared_storage_gated_takeover",
+    "repeat": 0,
+    "status": "PASS",
+    "failure_timeout_ns": 30000000,
+    "detection_ns": 3199358,
+    "promotion_ns": 5431310,
+    "total_ns": 11959520,
+    "unresolved_orders": 1,
+    "delayed_live_primary_promotion_denied": true,
+    "automatic_resubmissions": 0,
+    "role": "ACTIVE_GATED",
+    "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+    "scope": "A prior timeout already suspected failure; detection is process termination wait, not network failure detection. Shared-disk local fencing only."
+  },
+  {
+    "scenario": "primary_SIGKILL_shared_storage_gated_takeover",
+    "repeat": 1,
+    "status": "PASS",
+    "failure_timeout_ns": 30000000,
+    "detection_ns": 3175013,
+    "promotion_ns": 5404680,
+    "total_ns": 12146722,
+    "unresolved_orders": 1,
+    "delayed_live_primary_promotion_denied": true,
+    "automatic_resubmissions": 0,
+    "role": "ACTIVE_GATED",
+    "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+    "scope": "A prior timeout already suspected failure; detection is process termination wait, not network failure detection. Shared-disk local fencing only."
+  },
+  {
+    "scenario": "primary_SIGKILL_shared_storage_gated_takeover",
+    "repeat": 2,
+    "status": "PASS",
+    "failure_timeout_ns": 30000000,
+    "detection_ns": 3189620,
+    "promotion_ns": 5455787,
+    "total_ns": 11583575,
+    "unresolved_orders": 1,
+    "delayed_live_primary_promotion_denied": true,
+    "automatic_resubmissions": 0,
+    "role": "ACTIVE_GATED",
+    "final_state_sha256": "775dceb091842f7c5cc3a432f9e78d71a19957451d52759b03c2bb91b25ad653",
+    "scope": "A prior timeout already suspected failure; detection is process termination wait, not network failure detection. Shared-disk local fencing only."
+  }
+]

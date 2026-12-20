@@ -18,13 +18,26 @@ OrderRequest order(const std::uint64_t id, const Side side = Side::buy,
 }
 
 int main() {
+    // Executions can beat an acknowledgement; a late ACK must not revive a
+    // terminal order or release/reserve the same exposure twice.
+    OrderManager<2> early_fill;
+    assert(early_fill.submit(order(1)) == SubmitStatus::submitted);
+    assert(early_fill.on_report({1, 1, ReportType::fill, 4, 100}) == ReportStatus::applied);
+    assert(early_fill.find(1)->state == OrderState::partially_filled);
+    assert(early_fill.on_report({1, 2, ReportType::accepted}) == ReportStatus::applied);
+    assert(early_fill.find(1)->state == OrderState::partially_filled);
+    assert(early_fill.risk().position() == 4 && early_fill.risk().pending_buy() == 6);
+    assert(early_fill.submit(order(2)) == SubmitStatus::submitted);
+    assert(early_fill.on_report({2, 1, ReportType::fill, 10, 100}) == ReportStatus::applied);
+    assert(early_fill.on_report({2, 2, ReportType::accepted}) == ReportStatus::applied);
+    assert(early_fill.find(2)->state == OrderState::filled);
+    assert(early_fill.risk().outstanding_orders() == 1 && early_fill.risk().position() == 14);
     OrderManager<2> client;
     assert(client.submit(order(1)) == SubmitStatus::submitted);
     assert(client.risk().position() == 0);
     assert(client.risk().pending_buy() == 10);
     assert(client.risk().pending_notional() == 1000);
     assert(client.submit(order(1)) == SubmitStatus::invalid_id);
-    assert(client.on_report({1, 1, ReportType::fill, 4, 100}) == ReportStatus::invalid);
     assert(client.on_report({1, 1, ReportType::accepted}) == ReportStatus::applied);
     assert(client.risk().outstanding_orders() == 1); // ACK is not a fill.
     assert(client.risk().pending_buy() == 10);

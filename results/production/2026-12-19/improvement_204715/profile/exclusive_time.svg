@@ -1,0 +1,435 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="220">
+<text x="10" y="24">cProfile exclusive-time flame strip (instrumented; includes waits; not perf samples)</text>
+<g><title>~:0 &lt;function run.&lt;locals&gt;.MeasuredConnection.execute at 0x7ae8384cdb10&gt; self=7.622269s</title><rect x="10.00" y="45" width="683.49" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/copy.py:198 _deepcopy_dict self=0.934410s</title><rect x="693.49" y="45" width="83.79" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/copy.py:110 deepcopy self=0.763791s</title><rect x="777.28" y="45" width="68.49" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/encoder.py:207 iterencode self=0.660319s</title><rect x="845.77" y="45" width="59.21" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;acquire&#x27; of &#x27;_thread.lock&#x27; objects&gt; self=0.614643s</title><rect x="904.98" y="45" width="55.12" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:175 &lt;genexpr&gt; self=0.576607s</title><rect x="960.09" y="45" width="51.70" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.stat&gt; self=0.333209s</title><rect x="1011.80" y="45" width="29.88" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:89 feed self=0.205446s</title><rect x="1041.68" y="45" width="18.42" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:308 _command self=0.192241s</title><rect x="1060.10" y="45" width="17.24" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.scandir&gt; self=0.142105s</title><rect x="1077.34" y="45" width="12.74" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:551 scandir self=0.135419s</title><rect x="1090.08" y="45" width="12.14" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;poll&#x27; of &#x27;select.epoll&#x27; objects&gt; self=0.117135s</title><rect x="1102.22" y="45" width="10.50" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:35 execute self=0.104985s</title><rect x="1112.73" y="45" width="9.41" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.next&gt; self=0.100792s</title><rect x="1122.14" y="45" width="9.04" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:505 invariants self=0.088169s</title><rect x="1131.18" y="45" width="7.91" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:141 &lt;genexpr&gt; self=0.083612s</title><rect x="1139.08" y="45" width="7.50" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;get&#x27; of &#x27;dict&#x27; objects&gt; self=0.081361s</title><rect x="1146.58" y="45" width="7.30" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.len&gt; self=0.080777s</title><rect x="1153.88" y="45" width="7.24" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/copy.py:212 _keep_alive self=0.075365s</title><rect x="1161.12" y="45" width="6.76" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:49 measured self=0.070875s</title><rect x="1167.88" y="45" width="6.36" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/__init__.py:185 dumps self=0.066810s</title><rect x="1174.23" y="45" width="5.99" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:134 __init__ self=0.056495s</title><rect x="1180.22" y="45" width="5.07" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:31 record self=0.055346s</title><rect x="1185.29" y="45" width="4.96" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.id&gt; self=0.054636s</title><rect x="1190.25" y="45" width="4.90" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:844 glob self=0.054533s</title><rect x="1195.15" y="45" width="4.89" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:358 _tail self=0.052568s</title><rect x="1200.04" y="45" width="4.71" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;append&#x27; of &#x27;list&#x27; objects&gt; self=0.050874s</title><rect x="1204.76" y="45" width="4.56" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:140 append self=0.049195s</title><rect x="1209.32" y="45" width="4.41" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:175 ouch_decode self=0.049148s</title><rect x="1213.73" y="45" width="4.41" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/encoder.py:185 encode self=0.048430s</title><rect x="1218.14" y="45" width="4.34" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:157 _order self=0.045691s</title><rect x="1222.48" y="45" width="4.10" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method zlib.crc32&gt; self=0.042982s</title><rect x="1226.58" y="45" width="3.85" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.sum&gt; self=0.042868s</title><rect x="1230.43" y="45" width="3.84" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method from_bytes&gt; self=0.042662s</title><rect x="1234.27" y="45" width="3.83" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:28 request self=0.042421s</title><rect x="1238.10" y="45" width="3.80" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:452 select_wildcard self=0.037973s</title><rect x="1241.90" y="45" width="3.41" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:257 _risk self=0.037225s</title><rect x="1245.31" y="45" width="3.34" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.isinstance&gt; self=0.036841s</title><rect x="1248.65" y="45" width="3.30" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;split&#x27; of &#x27;str&#x27; objects&gt; self=0.035794s</title><rect x="1251.95" y="45" width="3.21" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:33 checked self=0.035180s</title><rect x="1255.16" y="45" width="3.15" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:39 canonical self=0.032599s</title><rect x="1258.31" y="45" width="2.92" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:280 _parse_path self=0.032449s</title><rect x="1261.24" y="45" width="2.91" height="70" fill="hsl(22,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;match&#x27; of &#x27;re.Pattern&#x27; objects&gt; self=0.031087s</title><rect x="1264.15" y="45" width="2.79" height="70" fill="hsl(59,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:490 &lt;genexpr&gt; self=0.031075s</title><rect x="1266.93" y="45" width="2.79" height="70" fill="hsl(31,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:201 apply_ouch_report self=0.030862s</title><rect x="1269.72" y="45" width="2.77" height="70" fill="hsl(3,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.sorted&gt; self=0.030692s</title><rect x="1272.49" y="45" width="2.75" height="70" fill="hsl(40,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:337 wait self=0.029027s</title><rect x="1275.24" y="45" width="2.60" height="70" fill="hsl(12,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:156 with_segments self=0.028342s</title><rect x="1277.84" y="45" width="2.54" height="70" fill="hsl(49,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/feed.py:18 receive self=0.027498s</title><rect x="1280.38" y="45" width="2.47" height="70" fill="hsl(21,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:292 command self=0.027406s</title><rect x="1282.85" y="45" width="2.46" height="70" fill="hsl(58,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;append&#x27; of &#x27;bytearray&#x27; objects&gt; self=0.026267s</title><rect x="1285.31" y="45" width="2.36" height="70" fill="hsl(30,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:108 transaction self=0.025945s</title><rect x="1287.66" y="45" width="2.33" height="70" fill="hsl(2,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method time.monotonic_ns&gt; self=0.025533s</title><rect x="1289.99" y="45" width="2.29" height="70" fill="hsl(39,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/decoder.py:351 raw_decode self=0.024817s</title><rect x="1292.28" y="45" width="2.23" height="70" fill="hsl(11,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;items&#x27; of &#x27;dict&#x27; objects&gt; self=0.024728s</title><rect x="1294.51" y="45" width="2.22" height="70" fill="hsl(48,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:121 receive self=0.023110s</title><rect x="1296.72" y="45" width="2.07" height="70" fill="hsl(20,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;setdefault&#x27; of &#x27;dict&#x27; objects&gt; self=0.021442s</title><rect x="1298.79" y="45" width="1.92" height="70" fill="hsl(57,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:57 submit self=0.020776s</title><rect x="1300.72" y="45" width="1.86" height="70" fill="hsl(29,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix._path_splitroot_ex&gt; self=0.020743s</title><rect x="1302.58" y="45" width="1.86" height="70" fill="hsl(1,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:394 selector self=0.020662s</title><rect x="1304.44" y="45" width="1.85" height="70" fill="hsl(38,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:633 __new__ self=0.020389s</title><rect x="1306.29" y="45" width="1.83" height="70" fill="hsl(10,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:336 __init__ self=0.019483s</title><rect x="1308.12" y="45" width="1.75" height="70" fill="hsl(47,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:35 mold_decode self=0.019465s</title><rect x="1309.87" y="45" width="1.75" height="70" fill="hsl(19,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.min&gt; self=0.019399s</title><rect x="1311.61" y="45" width="1.74" height="70" fill="hsl(56,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:189 __fspath__ self=0.018422s</title><rect x="1313.35" y="45" width="1.65" height="70" fill="hsl(28,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/session.py:25 _receive self=0.018025s</title><rect x="1315.01" y="45" width="1.62" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>&lt;frozen posixpath&gt;:72 join self=0.017980s</title><rect x="1316.62" y="45" width="1.61" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:524 ready self=0.017961s</title><rect x="1318.23" y="45" width="1.61" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:686 is_file self=0.017278s</title><rect x="1319.84" y="45" width="1.55" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;encode&#x27; of &#x27;str&#x27; objects&gt; self=0.017170s</title><rect x="1321.39" y="45" width="1.54" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>&lt;frozen genericpath&gt;:36 isfile self=0.016823s</title><rect x="1322.93" y="45" width="1.51" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:299 _parse_pattern self=0.016592s</title><rect x="1324.44" y="45" width="1.49" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:20 ascii_field self=0.016522s</title><rect x="1325.93" y="45" width="1.48" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:50 _receive_impl self=0.016187s</title><rect x="1327.41" y="45" width="1.45" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method __new__ of type object at 0xa99760&gt; self=0.015462s</title><rect x="1328.86" y="45" width="1.39" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.max&gt; self=0.015450s</title><rect x="1330.25" y="45" width="1.39" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _hashlib.openssl_sha256&gt; self=0.015394s</title><rect x="1331.63" y="45" width="1.38" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;search&#x27; of &#x27;re.Pattern&#x27; objects&gt; self=0.015120s</title><rect x="1333.02" y="45" width="1.36" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/__init__.py:304 loads self=0.014407s</title><rect x="1334.37" y="45" width="1.29" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;update&#x27; of &#x27;dict&#x27; objects&gt; self=0.014269s</title><rect x="1335.66" y="45" width="1.28" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _struct.pack&gt; self=0.013708s</title><rect x="1336.94" y="45" width="1.23" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;close&#x27; of &#x27;select.epoll&#x27; objects&gt; self=0.013616s</title><rect x="1338.17" y="45" width="1.22" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/decoder.py:340 decode self=0.013506s</title><rect x="1339.39" y="45" width="1.21" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:557 &lt;genexpr&gt; self=0.012833s</title><rect x="1340.60" y="45" width="1.15" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/encoder.py:105 __init__ self=0.012669s</title><rect x="1341.75" y="45" width="1.14" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:145 __exit__ self=0.012246s</title><rect x="1342.89" y="45" width="1.10" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:397 name self=0.011916s</title><rect x="1343.99" y="45" width="1.07" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:275 _from_parsed_string self=0.011563s</title><rect x="1345.06" y="45" width="1.04" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:442 wildcard_selector self=0.011314s</title><rect x="1346.09" y="45" width="1.01" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:108 __init__ self=0.011252s</title><rect x="1347.11" y="45" width="1.01" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;write&#x27; of &#x27;_io.FileIO&#x27; objects&gt; self=0.011051s</title><rect x="1348.12" y="45" width="0.99" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;register&#x27; of &#x27;select.epoll&#x27; objects&gt; self=0.010750s</title><rect x="1349.11" y="45" width="0.96" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;executescript&#x27; of &#x27;sqlite3.Connection&#x27; objects&gt; self=0.010728s</title><rect x="1350.07" y="45" width="0.96" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:492 &lt;genexpr&gt; self=0.010564s</title><rect x="1351.03" y="45" width="0.95" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:435 select self=0.010428s</title><rect x="1351.98" y="45" width="0.94" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.fspath&gt; self=0.010319s</title><rect x="1352.92" y="45" width="0.93" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:129 receive self=0.010301s</title><rect x="1353.84" y="45" width="0.92" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/integrated.py:38 measured self=0.010150s</title><rect x="1354.77" y="45" width="0.91" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:329 _raw_path self=0.009984s</title><rect x="1355.68" y="45" width="0.90" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/json/__init__.py:248 detect_encoding self=0.009921s</title><rect x="1356.57" y="45" width="0.89" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:210 ouch_enter self=0.009646s</title><rect x="1357.46" y="45" width="0.86" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:390 compile self=0.009389s</title><rect x="1358.33" y="45" width="0.84" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:303 helper self=0.009385s</title><rect x="1359.17" y="45" width="0.84" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:650 stat self=0.009346s</title><rect x="1360.01" y="45" width="0.84" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.ord&gt; self=0.009019s</title><rect x="1360.85" y="45" width="0.81" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.read&gt; self=0.008766s</title><rect x="1361.66" y="45" width="0.79" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:238 register self=0.008427s</title><rect x="1362.44" y="45" width="0.76" height="70" fill="hsl(22,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _struct.unpack_from&gt; self=0.008393s</title><rect x="1363.20" y="45" width="0.75" height="70" fill="hsl(59,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;lower&#x27; of &#x27;str&#x27; objects&gt; self=0.008346s</title><rect x="1363.95" y="45" width="0.75" height="70" fill="hsl(31,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:100 _persist self=0.008070s</title><rect x="1364.70" y="45" width="0.72" height="70" fill="hsl(3,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:79 soup_encode self=0.007813s</title><rect x="1365.42" y="45" width="0.70" height="70" fill="hsl(40,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:14 uint self=0.007762s</title><rect x="1366.12" y="45" width="0.70" height="70" fill="hsl(12,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;hexdigest&#x27; of &#x27;_hashlib.HASH&#x27; objects&gt; self=0.006944s</title><rect x="1366.82" y="45" width="0.62" height="70" fill="hsl(49,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:61 mold_encode self=0.006829s</title><rect x="1367.44" y="45" width="0.61" height="70" fill="hsl(21,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:651 wait self=0.006687s</title><rect x="1368.05" y="45" width="0.60" height="70" fill="hsl(58,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:250 __str__ self=0.006462s</title><rect x="1368.65" y="45" width="0.58" height="70" fill="hsl(30,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;join&#x27; of &#x27;str&#x27; objects&gt; self=0.006451s</title><rect x="1369.23" y="45" width="0.58" height="70" fill="hsl(2,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__enter__&#x27; of &#x27;_thread.RLock&#x27; objects&gt; self=0.006364s</title><rect x="1369.81" y="45" width="0.57" height="70" fill="hsl(39,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:136 __enter__ self=0.006187s</title><rect x="1370.38" y="45" width="0.55" height="70" fill="hsl(11,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:22 _exchange self=0.006118s</title><rect x="1370.94" y="45" width="0.55" height="70" fill="hsl(48,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__exit__&#x27; of &#x27;_thread.RLock&#x27; objects&gt; self=0.005933s</title><rect x="1371.49" y="45" width="0.53" height="70" fill="hsl(20,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:340 register self=0.005732s</title><rect x="1372.02" y="45" width="0.51" height="70" fill="hsl(57,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:465 close self=0.005497s</title><rect x="1372.53" y="45" width="0.49" height="70" fill="hsl(29,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:188 &lt;genexpr&gt; self=0.005496s</title><rect x="1373.02" y="45" width="0.49" height="70" fill="hsl(1,85%,65%)"/></g>
+<g><title>&lt;string&gt;:2 __init__ self=0.005252s</title><rect x="1373.52" y="45" width="0.47" height="70" fill="hsl(38,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/session.py:13 _apply self=0.004885s</title><rect x="1373.99" y="45" width="0.44" height="70" fill="hsl(10,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:39 &lt;genexpr&gt; self=0.004431s</title><rect x="1374.43" y="45" width="0.40" height="70" fill="hsl(47,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:119 verify self=0.004349s</title><rect x="1374.82" y="45" width="0.39" height="70" fill="hsl(19,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.callable&gt; self=0.004315s</title><rect x="1375.21" y="45" width="0.39" height="70" fill="hsl(56,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _stat.S_ISREG&gt; self=0.004306s</title><rect x="1375.60" y="45" width="0.39" height="70" fill="hsl(28,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;decode&#x27; of &#x27;bytes&#x27; objects&gt; self=0.004006s</title><rect x="1375.99" y="45" width="0.36" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;values&#x27; of &#x27;dict&#x27; objects&gt; self=0.003986s</title><rect x="1376.35" y="45" width="0.36" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;hex&#x27; of &#x27;bytes&#x27; objects&gt; self=0.003910s</title><rect x="1376.70" y="45" width="0.35" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:22 &lt;genexpr&gt; self=0.003904s</title><rect x="1377.05" y="45" width="0.35" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;close&#x27; of &#x27;sqlite3.Connection&#x27; objects&gt; self=0.003862s</title><rect x="1377.40" y="45" width="0.35" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:213 __init__ self=0.003838s</title><rect x="1377.75" y="45" width="0.34" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:526 &lt;genexpr&gt; self=0.003739s</title><rect x="1378.09" y="45" width="0.34" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method sys.audit&gt; self=0.003435s</title><rect x="1378.43" y="45" width="0.31" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:247 _account self=0.003414s</title><rect x="1378.74" y="45" width="0.31" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;endswith&#x27; of &#x27;str&#x27; objects&gt; self=0.003404s</title><rect x="1379.04" y="45" width="0.31" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.getattr&gt; self=0.003389s</title><rect x="1379.35" y="45" width="0.30" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:21 _fileobj_to_fd self=0.003320s</title><rect x="1379.65" y="45" width="0.30" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:193 &lt;genexpr&gt; self=0.003144s</title><rect x="1379.95" y="45" width="0.28" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/session.py:22 receive self=0.003134s</title><rect x="1380.23" y="45" width="0.28" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:66 &lt;lambda&gt; self=0.003132s</title><rect x="1380.51" y="45" width="0.28" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method sys._current_frames&gt; self=0.003100s</title><rect x="1380.79" y="45" width="0.28" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;startswith&#x27; of &#x27;str&#x27; objects&gt; self=0.002972s</title><rect x="1381.07" y="45" width="0.27" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;strip&#x27; of &#x27;bytes&#x27; objects&gt; self=0.002924s</title><rect x="1381.34" y="45" width="0.26" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:245 _count self=0.002923s</title><rect x="1381.60" y="45" width="0.26" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>&lt;frozen posixpath&gt;:42 _get_sep self=0.002880s</title><rect x="1381.86" y="45" width="0.26" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:74 __init__ self=0.002772s</title><rect x="1382.12" y="45" width="0.25" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:272 close self=0.002605s</title><rect x="1382.37" y="45" width="0.23" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:34 _authority self=0.002541s</title><rect x="1382.60" y="45" width="0.23" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__exit__&#x27; of &#x27;posix.ScandirIterator&#x27; objects&gt; self=0.002387s</title><rect x="1382.83" y="45" width="0.21" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;pop&#x27; of &#x27;list&#x27; objects&gt; self=0.002262s</title><rect x="1383.05" y="45" width="0.20" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:43 _receive self=0.002233s</title><rect x="1383.25" y="45" width="0.20" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;end&#x27; of &#x27;re.Match&#x27; objects&gt; self=0.002223s</title><rect x="1383.45" y="45" width="0.20" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;startswith&#x27; of &#x27;bytearray&#x27; objects&gt; self=0.002178s</title><rect x="1383.65" y="45" width="0.20" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;ljust&#x27; of &#x27;bytes&#x27; objects&gt; self=0.002155s</title><rect x="1383.84" y="45" width="0.19" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/integrated.py:23 itch self=0.002148s</title><rect x="1384.04" y="45" width="0.19" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.chr&gt; self=0.002138s</title><rect x="1384.23" y="45" width="0.19" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;clear&#x27; of &#x27;dict&#x27; objects&gt; self=0.002081s</title><rect x="1384.42" y="45" width="0.19" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;decode&#x27; of &#x27;bytearray&#x27; objects&gt; self=0.002073s</title><rect x="1384.61" y="45" width="0.19" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:219 _fileobj_lookup self=0.002010s</title><rect x="1384.79" y="45" width="0.18" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;startswith&#x27; of &#x27;bytes&#x27; objects&gt; self=0.001820s</title><rect x="1384.97" y="45" width="0.16" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>&lt;string&gt;:1 &lt;lambda&gt; self=0.001784s</title><rect x="1385.14" y="45" width="0.16" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:316 __exit__ self=0.001744s</title><rect x="1385.30" y="45" width="0.16" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.abs&gt; self=0.001688s</title><rect x="1385.45" y="45" width="0.15" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/feed.py:64 &lt;genexpr&gt; self=0.001685s</title><rect x="1385.60" y="45" width="0.15" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:362 __init__ self=0.001681s</title><rect x="1385.76" y="45" width="0.15" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;clear&#x27; of &#x27;bytearray&#x27; objects&gt; self=0.001662s</title><rect x="1385.91" y="45" width="0.15" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:325 _acquire_restore self=0.001603s</title><rect x="1386.06" y="45" width="0.14" height="70" fill="hsl(22,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:273 &lt;genexpr&gt; self=0.001603s</title><rect x="1386.20" y="45" width="0.14" height="70" fill="hsl(59,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__enter__&#x27; of &#x27;posix.ScandirIterator&#x27; objects&gt; self=0.001558s</title><rect x="1386.34" y="45" width="0.14" height="70" fill="hsl(31,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _io.open&gt; self=0.001553s</title><rect x="1386.48" y="45" width="0.14" height="70" fill="hsl(3,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__enter__&#x27; of &#x27;_thread.lock&#x27; objects&gt; self=0.001430s</title><rect x="1386.62" y="45" width="0.13" height="70" fill="hsl(40,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:615 is_set self=0.001429s</title><rect x="1386.75" y="45" width="0.13" height="70" fill="hsl(12,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__exit__&#x27; of &#x27;_thread.lock&#x27; objects&gt; self=0.001375s</title><rect x="1386.88" y="45" width="0.12" height="70" fill="hsl(49,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method time.monotonic&gt; self=0.001348s</title><rect x="1387.00" y="45" width="0.12" height="70" fill="hsl(21,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;add&#x27; of &#x27;set&#x27; objects&gt; self=0.001278s</title><rect x="1387.12" y="45" width="0.11" height="70" fill="hsl(58,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;fileno&#x27; of &#x27;_io.FileIO&#x27; objects&gt; self=0.001215s</title><rect x="1387.24" y="45" width="0.11" height="70" fill="hsl(30,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;join&#x27; of &#x27;bytes&#x27; objects&gt; self=0.001195s</title><rect x="1387.35" y="45" width="0.11" height="70" fill="hsl(2,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;discard&#x27; of &#x27;set&#x27; objects&gt; self=0.001172s</title><rect x="1387.45" y="45" width="0.11" height="70" fill="hsl(39,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method math.ceil&gt; self=0.001153s</title><rect x="1387.56" y="45" width="0.10" height="70" fill="hsl(11,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;flush&#x27; of &#x27;_io._IOBase&#x27; objects&gt; self=0.001087s</title><rect x="1387.66" y="45" width="0.10" height="70" fill="hsl(48,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;find&#x27; of &#x27;bytearray&#x27; objects&gt; self=0.001079s</title><rect x="1387.76" y="45" width="0.10" height="70" fill="hsl(20,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _thread.allocate_lock&gt; self=0.001061s</title><rect x="1387.86" y="45" width="0.10" height="70" fill="hsl(57,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method time.sleep&gt; self=0.001058s</title><rect x="1387.95" y="45" width="0.09" height="70" fill="hsl(29,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:86 __init__ self=0.001039s</title><rect x="1388.05" y="45" width="0.09" height="70" fill="hsl(1,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;remove&#x27; of &#x27;collections.deque&#x27; objects&gt; self=0.000962s</title><rect x="1388.14" y="45" width="0.09" height="70" fill="hsl(38,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:70 &lt;lambda&gt; self=0.000960s</title><rect x="1388.23" y="45" width="0.09" height="70" fill="hsl(10,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:328 _is_owned self=0.000945s</title><rect x="1388.31" y="45" width="0.08" height="70" fill="hsl(47,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:313 __enter__ self=0.000938s</title><rect x="1388.40" y="45" width="0.08" height="70" fill="hsl(19,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;fetchone&#x27; of &#x27;sqlite3.Cursor&#x27; objects&gt; self=0.000931s</title><rect x="1388.48" y="45" width="0.08" height="70" fill="hsl(56,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:322 _release_save self=0.000854s</title><rect x="1388.56" y="45" width="0.08" height="70" fill="hsl(28,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/feed.py:49 &lt;genexpr&gt; self=0.000836s</title><rect x="1388.64" y="45" width="0.07" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1511 _ss self=0.000832s</title><rect x="1388.72" y="45" width="0.07" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__exit__&#x27; of &#x27;_io._IOBase&#x27; objects&gt; self=0.000780s</title><rect x="1388.79" y="45" width="0.07" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/feed.py:25 &lt;genexpr&gt; self=0.000691s</title><rect x="1388.86" y="45" width="0.06" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/selectors.py:63 __init__ self=0.000586s</title><rect x="1388.92" y="45" width="0.05" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:274 &lt;genexpr&gt; self=0.000529s</title><rect x="1388.97" y="45" width="0.05" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;to_bytes&#x27; of &#x27;int&#x27; objects&gt; self=0.000528s</title><rect x="1389.02" y="45" width="0.05" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;rstrip&#x27; of &#x27;bytes&#x27; objects&gt; self=0.000516s</title><rect x="1389.07" y="45" width="0.05" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;pop&#x27; of &#x27;dict&#x27; objects&gt; self=0.000494s</title><rect x="1389.12" y="45" width="0.04" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;append&#x27; of &#x27;collections.deque&#x27; objects&gt; self=0.000491s</title><rect x="1389.16" y="45" width="0.04" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;isascii&#x27; of &#x27;str&#x27; objects&gt; self=0.000468s</title><rect x="1389.20" y="45" width="0.04" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;keys&#x27; of &#x27;dict&#x27; objects&gt; self=0.000458s</title><rect x="1389.25" y="45" width="0.04" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;remove&#x27; of &#x27;set&#x27; objects&gt; self=0.000418s</title><rect x="1389.29" y="45" width="0.04" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:285 &lt;genexpr&gt; self=0.000409s</title><rect x="1389.32" y="45" width="0.04" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;read&#x27; of &#x27;_io.FileIO&#x27; objects&gt; self=0.000393s</title><rect x="1389.36" y="45" width="0.04" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:528 metrics self=0.000392s</title><rect x="1389.40" y="45" width="0.04" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;release&#x27; of &#x27;_thread.lock&#x27; objects&gt; self=0.000387s</title><rect x="1389.43" y="45" width="0.03" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:275 &lt;genexpr&gt; self=0.000373s</title><rect x="1389.47" y="45" width="0.03" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.posix_spawn&gt; self=0.000370s</title><rect x="1389.50" y="45" width="0.03" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1597 _exact_ratio self=0.000368s</title><rect x="1389.53" y="45" width="0.03" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:287 &lt;genexpr&gt; self=0.000329s</title><rect x="1389.57" y="45" width="0.03" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _sqlite3.connect&gt; self=0.000303s</title><rect x="1389.59" y="45" width="0.03" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:197 _str_normcase self=0.000224s</title><rect x="1389.62" y="45" width="0.02" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;as_integer_ratio&#x27; of &#x27;int&#x27; objects&gt; self=0.000212s</title><rect x="1389.64" y="45" width="0.02" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/integrated.py:27 run self=0.000204s</title><rect x="1389.66" y="45" width="0.02" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.mkdir&gt; self=0.000170s</title><rect x="1389.68" y="45" width="0.02" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:475 relative_to self=0.000169s</title><rect x="1389.69" y="45" width="0.02" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:62 __getitem__ self=0.000153s</title><rect x="1389.71" y="45" width="0.01" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.lstat&gt; self=0.000136s</title><rect x="1389.72" y="45" width="0.01" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:216 __eq__ self=0.000129s</title><rect x="1389.74" y="45" width="0.01" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:260 _format_parsed_parts self=0.000116s</title><rect x="1389.75" y="45" width="0.01" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:268 _from_parsed_parts self=0.000113s</title><rect x="1389.76" y="45" width="0.01" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>&lt;frozen _collections_abc&gt;:1021 __contains__ self=0.000113s</title><rect x="1389.77" y="45" width="0.01" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:774 read_bytes self=0.000078s</title><rect x="1389.78" y="45" width="0.01" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>&lt;frozen _collections_abc&gt;:1011 __iter__ self=0.000074s</title><rect x="1389.78" y="45" width="0.01" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:800 write_text self=0.000073s</title><rect x="1389.79" y="45" width="0.01" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:340 drive self=0.000072s</title><rect x="1389.80" y="45" width="0.01" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method resource.getrusage&gt; self=0.000069s</title><rect x="1389.80" y="45" width="0.01" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:503 select_recursive_step self=0.000066s</title><rect x="1389.81" y="45" width="0.01" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:539 &lt;genexpr&gt; self=0.000061s</title><rect x="1389.82" y="45" width="0.01" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:53 __init__ self=0.000061s</title><rect x="1389.82" y="45" width="0.01" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:59 __len__ self=0.000060s</title><rect x="1389.83" y="45" width="0.01" height="70" fill="hsl(22,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:512 _parse self=0.000054s</title><rect x="1389.83" y="45" width="0.00" height="70" fill="hsl(59,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1499 _asdict_inner self=0.000049s</title><rect x="1389.84" y="45" width="0.00" height="70" fill="hsl(31,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method time.process_time&gt; self=0.000047s</title><rect x="1389.84" y="45" width="0.00" height="70" fill="hsl(3,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:453 suffix self=0.000047s</title><rect x="1389.85" y="45" width="0.00" height="70" fill="hsl(40,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:390 parents self=0.000045s</title><rect x="1389.85" y="45" width="0.00" height="70" fill="hsl(12,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/__init__.py:330 _compile self=0.000044s</title><rect x="1389.85" y="45" width="0.00" height="70" fill="hsl(49,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:764 open self=0.000040s</title><rect x="1389.86" y="45" width="0.00" height="70" fill="hsl(21,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;disable&#x27; of &#x27;_lsprof.Profiler&#x27; objects&gt; self=0.000036s</title><rect x="1389.86" y="45" width="0.00" height="70" fill="hsl(58,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:963 parse self=0.000035s</title><rect x="1389.87" y="45" width="0.00" height="70" fill="hsl(30,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;__enter__&#x27; of &#x27;_io._IOBase&#x27; objects&gt; self=0.000034s</title><rect x="1389.87" y="45" width="0.00" height="70" fill="hsl(2,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:495 select_recursive self=0.000032s</title><rect x="1389.87" y="45" width="0.00" height="70" fill="hsl(39,85%,65%)"/></g>
+<g><title>&lt;frozen posixpath&gt;:131 splitdrive self=0.000030s</title><rect x="1389.87" y="45" width="0.00" height="70" fill="hsl(11,85%,65%)"/></g>
+<g><title>&lt;frozen posixpath&gt;:388 realpath self=0.000029s</title><rect x="1389.88" y="45" width="0.00" height="70" fill="hsl(48,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:88 seed self=0.000028s</title><rect x="1389.88" y="45" width="0.00" height="70" fill="hsl(20,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/validation.py:22 distribution self=0.000026s</title><rect x="1389.88" y="45" width="0.00" height="70" fill="hsl(57,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:531 &lt;genexpr&gt; self=0.000026s</title><rect x="1389.88" y="45" width="0.00" height="70" fill="hsl(29,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1445 fields self=0.000026s</title><rect x="1389.89" y="45" width="0.00" height="70" fill="hsl(1,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:20 __init__ self=0.000024s</title><rect x="1389.89" y="45" width="0.00" height="70" fill="hsl(38,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:452 _parse_sub self=0.000024s</title><rect x="1389.89" y="45" width="0.00" height="70" fill="hsl(10,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:223 __init__ self=0.000023s</title><rect x="1389.89" y="45" width="0.00" height="70" fill="hsl(47,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.chmod&gt; self=0.000023s</title><rect x="1389.90" y="45" width="0.00" height="70" fill="hsl(19,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method math.fsum&gt; self=0.000022s</title><rect x="1389.90" y="45" width="0.00" height="70" fill="hsl(56,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:206 __new__ self=0.000021s</title><rect x="1389.90" y="45" width="0.00" height="70" fill="hsl(28,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:757 compile self=0.000021s</title><rect x="1389.90" y="45" width="0.00" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:817 __init__ self=0.000021s</title><rect x="1389.90" y="45" width="0.00" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:2052 _wait self=0.000021s</title><rect x="1389.91" y="45" width="0.00" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:697 forward self=0.000020s</title><rect x="1389.91" y="45" width="0.00" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.waitpid&gt; self=0.000020s</title><rect x="1389.91" y="45" width="0.00" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.open&gt; self=0.000019s</title><rect x="1389.91" y="45" width="0.00" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.pipe&gt; self=0.000018s</title><rect x="1389.91" y="45" width="0.00" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:39 _compile self=0.000018s</title><rect x="1389.91" y="45" width="0.00" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method fcntl.flock&gt; self=0.000018s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;replace&#x27; of &#x27;str&#x27; objects&gt; self=0.000017s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;close&#x27; of &#x27;_io.FileIO&#x27; objects&gt; self=0.000017s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/collections/__init__.py:616 __missing__ self=0.000016s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.hasattr&gt; self=0.000016s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:590 _code self=0.000016s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:294 translate self=0.000015s</title><rect x="1389.92" y="45" width="0.00" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:632 pstdev self=0.000015s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:630 set self=0.000015s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:525 _compile_info self=0.000015s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:57 close self=0.000015s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;isalnum&#x27; of &#x27;str&#x27; objects&gt; self=0.000014s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:15 __init__ self=0.000014s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1786 _posix_spawn self=0.000013s</title><rect x="1389.93" y="45" width="0.00" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:548 close self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:571 __exit__ self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1460 &lt;genexpr&gt; self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:349 root self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:711 reverse self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:85 reconcile self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fnmatch.py:109 _translate self=0.000013s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:199 close self=0.000012s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1297 _close_pipe_fds self=0.000012s</title><rect x="1389.94" y="45" width="0.00" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:171 __truediv__ self=0.000012s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _abc._abc_subclasscheck&gt; self=0.000012s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;extend&#x27; of &#x27;list&#x27; objects&gt; self=0.000012s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;fetchall&#x27; of &#x27;sqlite3.Cursor&#x27; objects&gt; self=0.000011s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1717 _float_sqrt_of_frac self=0.000011s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/functools.py:35 update_wrapper self=0.000011s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1773 _replace self=0.000011s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:168 __getitem__ self=0.000010s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/functools.py:593 decorating_function self=0.000010s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;is_dir&#x27; of &#x27;posix.DirEntry&#x27; objects&gt; self=0.000010s</title><rect x="1389.95" y="45" width="0.00" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:66 &lt;genexpr&gt; self=0.000010s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(22,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1475 asdict self=0.000010s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(59,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _abc._abc_instancecheck&gt; self=0.000010s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(31,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/enum.py:677 __call__ self=0.000010s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(3,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:842 _div self=0.000010s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(40,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;lstrip&#x27; of &#x27;str&#x27; objects&gt; self=0.000009s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(12,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;rfind&#x27; of &#x27;str&#x27; objects&gt; self=0.000009s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(49,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:361 _from_coprime_ints self=0.000009s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(21,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:68 __init__ self=0.000009s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(58,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:65 __post_init__ self=0.000008s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(30,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:178 getwidth self=0.000008s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(2,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.close&gt; self=0.000008s</title><rect x="1389.96" y="45" width="0.00" height="70" fill="hsl(39,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1826 _execute_child self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(11,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1274 wait self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(48,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1547 &lt;genexpr&gt; self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(20,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:240 __next self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(57,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:794 _add self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(29,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _json.encode_basestring_ascii&gt; self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(1,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/session.py:10 __init__ self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(38,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _io.text_encoding&gt; self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(10,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:37 connect self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(47,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:450 _get_literal_prefix self=0.000008s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(19,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1722 _get_handles self=0.000007s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(56,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:933 resolve self=0.000007s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(28,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:874 rglob self=0.000007s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;write&#x27; of &#x27;_io.TextIOWrapper&#x27; objects&gt; self=0.000007s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method math.gcd&gt; self=0.000007s</title><rect x="1389.97" y="45" width="0.00" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/__init__.py:305 escape self=0.000007s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:349 _compile_pattern self=0.000007s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:534 callback self=0.000007s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/glob.py:472 recursive_selector self=0.000007s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:438 notify_all self=0.000007s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:261 get self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>&lt;frozen abc&gt;:117 __instancecheck__ self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:123 login self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1996 _handle_exitstatus self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>&lt;frozen genericpath&gt;:60 islink self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:1007 mkdir self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:408 notify self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:826 _mul self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.getcwd&gt; self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:2039 _try_wait self=0.000006s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;rjust&#x27; of &#x27;bytes&#x27; objects&gt; self=0.000005s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:126 RLock self=0.000005s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/enum.py:1594 __and__ self=0.000005s</title><rect x="1389.98" y="45" width="0.00" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/feed.py:12 __init__ self=0.000005s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/__init__.py:241 split self=0.000005s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:176 append self=0.000005s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:704 is_symlink self=0.000005s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1705 _integer_sqrt_of_frac_rto self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:290 __init__ self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:181 fmean self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1754 replace self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:602 __init__ self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;translate&#x27; of &#x27;str&#x27; objects&gt; self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:231 __init__ self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:109 reconciliation self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>&lt;frozen codecs&gt;:189 __init__ self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/profile_pipeline.py:44 measured_connect self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/protocols.py:119 __init__ self=0.000004s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _functools.reduce&gt; self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:421 _generate_overlap_table self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/functools.py:553 lru_cache self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>&lt;frozen posixpath&gt;:176 dirname self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/dataclasses.py:1463 _is_dataclass_instance self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method math.isqrt&gt; self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(22,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.getuid&gt; self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(59,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:810 _sub self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(31,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _stat.S_ISLNK&gt; self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(3,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:134 load self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(40,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1548 &lt;genexpr&gt; self=0.000003s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(12,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:887 _parse_flags self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(49,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:118 close self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(21,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:256 match self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(58,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:372 _escape self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(30,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _operator.add&gt; self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(2,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:481 _exit_wrapper self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(39,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.setattr&gt; self=0.000002s</title><rect x="1389.99" y="45" width="0.00" height="70" fill="hsl(11,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/pathlib/__init__.py:675 is_dir self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(48,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:449 _uniq self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(20,85%,65%)"/></g>
+<g><title>&lt;frozen _collections_abc&gt;:108 _check_methods self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(57,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;setconfig&#x27; of &#x27;sqlite3.Connection&#x27; objects&gt; self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(29,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;setlimit&#x27; of &#x27;sqlite3.Connection&#x27; objects&gt; self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(1,85%,65%)"/></g>
+<g><title>&lt;frozen os&gt;:1134 __subclasshook__ self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(38,85%,65%)"/></g>
+<g><title>&lt;frozen genericpath&gt;:48 isdir self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(10,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _sre.compile&gt; self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(47,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/gateway.py:100 close self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(19,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:293 tell self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(56,85%,65%)"/></g>
+<g><title>&lt;frozen abc&gt;:121 __subclasscheck__ self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(28,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/local_exchange.py:89 &lt;genexpr&gt; self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(0,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/threading.py:641 clear self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(37,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/enum.py:1576 _get_value self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(9,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:164 __len__ self=0.000002s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(46,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:587 isstring self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(18,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:479 _create_cb_wrapper self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(55,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:552 _push_exit_callback self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(27,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:947 fix_flags self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(64,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:485 __init__ self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(36,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:274 _cleanup self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(8,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;split&#x27; of &#x27;re.Pattern&#x27; objects&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(45,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/enum.py:187 __get__ self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(17,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:83 groups self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(54,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1254 _remaining_time self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(26,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/enum.py:1146 __new__ self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(63,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:113 __init__ self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(35,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:77 __init__ self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(7,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:412 _simple self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(44,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;bit_length&#x27; of &#x27;int&#x27; objects&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(16,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/statistics.py:1565 _coerce self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(53,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;lower&#x27; of &#x27;bytes&#x27; objects&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(25,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;pop&#x27; of &#x27;collections.deque&#x27; objects&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(62,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:33 _combine_flags self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(34,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method fromkeys&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(6,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_compiler.py:442 _get_iscased self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(43,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/enum.py:1324 value self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(15,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;copy&#x27; of &#x27;dict&#x27; objects&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(52,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method builtins.issubclass&gt; self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(24,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/subprocess.py:1326 _on_error_fd_closer self=0.000001s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(61,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:445 denominator self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(33,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/fractions.py:441 numerator self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(5,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/__init__.py:287 compile self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(42,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;strip&#x27; of &#x27;str&#x27; objects&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(14,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method sys.exception&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(51,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.WIFSTOPPED&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(23,85%,65%)"/></g>
+<g><title>~:0 &lt;method &#x27;rstrip&#x27; of &#x27;str&#x27; objects&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(60,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method _stat.S_ISDIR&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(32,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:373 &lt;genexpr&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(4,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/re/_parser.py:172 __setitem__ self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(41,85%,65%)"/></g>
+<g><title>~:0 &lt;built-in method posix.waitstatus_to_exitcode&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(13,85%,65%)"/></g>
+<g><title>/home/shiv/Pulse-Order/scripts/production/runtime.py:366 &lt;genexpr&gt; self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(50,85%,65%)"/></g>
+<g><title>/usr/lib/python3.14/contextlib.py:568 __enter__ self=0.000000s</title><rect x="1390.00" y="45" width="0.00" height="70" fill="hsl(22,85%,65%)"/></g>
+<text x="10" y="155">Hover for function and exclusive time. Full call statistics: profile.txt / profile.pstats.</text></svg>

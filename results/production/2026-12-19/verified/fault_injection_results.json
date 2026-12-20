@@ -1,0 +1,107 @@
+[
+  {
+    "scenario": "before_intent",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "uncommitted_intent",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "after_intent",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "after_partial_fill",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "during_cancel",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "during_replace",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "during_snapshot",
+    "status": "PASS",
+    "evidence": "recovery_results.json"
+  },
+  {
+    "scenario": "A/B loss/duplication/reordering",
+    "status": "PASS",
+    "evidence": "test_seeded_fault_arbitration"
+  },
+  {
+    "scenario": "Stale feeds",
+    "status": "PASS",
+    "evidence": "test_bounded_reorder_stale_reset_and_end"
+  },
+  {
+    "scenario": "Lost ACK and fill on reconnect",
+    "status": "PASS",
+    "evidence": "test_lost_ack_fill_replayed_from_durable_venue_without_resend"
+  },
+  {
+    "scenario": "Disk quota full",
+    "status": "PASS",
+    "evidence": "test_actual_sqlite_capacity_error_rolls_back_and_halts"
+  },
+  {
+    "scenario": "Journal corruption",
+    "status": "PASS",
+    "evidence": "test_journal_corruption_and_resource_fail_closed"
+  },
+  {
+    "scenario": "Full reorder window",
+    "status": "PASS",
+    "evidence": "test_full_reorder_window_accepts_the_gap_repair"
+  },
+  {
+    "scenario": "Kill while lock blocked",
+    "status": "PASS",
+    "evidence": "test_kill_barrier_precedes_journal_lock_wait"
+  },
+  {
+    "scenario": "Replica corruption",
+    "status": "PASS",
+    "evidence": "test_replication_corruption_and_directory_replacement_halt"
+  },
+  {
+    "scenario": "Host CPU contention campaign",
+    "status": "NOT TESTED",
+    "evidence": null
+  },
+  {
+    "scenario": "Host memory pressure campaign",
+    "status": "NOT TESTED",
+    "evidence": null
+  },
+  {
+    "scenario": "Multi-host network partition",
+    "status": "NOT TESTED",
+    "evidence": null
+  },
+  {
+    "scenario": "Disk power removal",
+    "status": "NOT TESTED",
+    "evidence": null
+  },
+  {
+    "scenario": "All mixed production workloads at 110/150/200%",
+    "status": "NOT TESTED",
+    "evidence": null
+  },
+  {
+    "scenario": "Broker submission after true remote disconnect",
+    "status": "NOT TESTED",
+    "evidence": null
+  }
+]

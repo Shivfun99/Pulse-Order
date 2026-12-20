@@ -1,0 +1,17 @@
+groups:
+  - name: pulse-order-local
+    rules:
+      - alert: PulseNotReady
+        expr: pulse_ready == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Pulse Order is gated; inspect feed, reconciliation and kill state"}
+      - alert: PulsePersistenceFailure
+        expr: pulse_persistence_failed == 1
+        labels: {severity: critical}
+        annotations: {summary: "Journal persistence failed; do not rearm until recovery"}
+      - alert: PulseUnresolvedAfterKill
+        expr: (pulse_kill_switch == 1) and (pulse_unresolved_orders > 0)
+        for: 5s
+        labels: {severity: critical}
+        annotations: {summary: "Kill is active with unresolved order liability"}

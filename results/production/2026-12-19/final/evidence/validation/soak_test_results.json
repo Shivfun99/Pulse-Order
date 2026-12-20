@@ -1,0 +1,14 @@
+{
+  "control": {
+    "status": "NOT_TESTED",
+    "requested_seconds": 0
+  },
+  "integrated": {},
+  "longer_runs": {
+    "1_hour": "NOT TESTED",
+    "6_hours": "NOT TESTED",
+    "24_hours": "NOT TESTED",
+    "72_hours": "NOT TESTED"
+  },
+  "previous_failures": []
+}

@@ -1,0 +1,4 @@
+component,status,reason
+integrated_AF_XDP,NOT_MEASURED,Privileged integrated engine run pending
+physical_wire,NOT_MEASURED,No hardware timestamp instrumentation
+external_exchange_execution,NOT_MEASURED,No external exchange connection

@@ -1,0 +1,10 @@
+scope,trial,offered_rate,requested_events,streaming_source,source_eof,pooled,offered,processed,drops,invalidated_after_gap,gap_events,orders,risk_rejections,peak_queue_occupancy,producer_backlog_peak,producer_wait_iterations,burst,drop_policy,source_records_scanned,warmup_book_events,wall_seconds,service_seconds,achieved_messages_per_second,peak_rss_kib,failed
+native_cached_load,load_100000_0,100000,100000,False,False,False,100000,100000,0,0,0,10781,0,6,3,0,1,False,6806785,5389277,1.01016,1.00007,99993.4,120948,False
+native_cached_load,load_250000_0,250000,100000,False,False,False,100000,100000,0,0,0,10781,0,24,9,0,1,False,6806785,5389277,0.410168,0.400093,249942,121068,False
+native_cached_load,load_500000_0,500000,100000,False,False,False,100000,100000,0,0,0,10781,0,58,19,0,1,False,6806785,5389277,0.210184,0.2001,499749,121068,False
+native_cached_load,load_750000_0,750000,100000,False,False,False,100000,100000,0,0,0,10781,0,57,27,0,1,False,6806785,5389277,0.143613,0.133401,749620,121000,False
+native_cached_load,load_900000_0,900000,100000,False,False,False,100000,100000,0,0,0,10781,0,83,47,0,1,False,6806785,5389277,0.121288,0.111208,899212,120940,False
+native_cached_load,load_1000000_0,1000000,100000,False,False,False,100000,100000,0,0,0,10781,0,175,47,0,1,False,6806785,5389277,0.110218,0.100121,998787,121068,False
+native_cached_load,load_1100000_0,1100000,100000,False,False,False,100000,100000,0,0,0,10781,0,884,40,0,1,False,6806785,5389277,0.10128,0.0910024,1098870.0,120912,False
+native_cached_load,load_1500000_0,1500000,100000,False,False,False,100000,100000,0,0,0,10781,0,8192,4395,37650,1,False,6806785,5389277,0.0857259,0.0756074,1322620.0,120940,False
+native_cached_load,load_2000000_0,2000000,100000,False,False,False,100000,100000,0,0,0,10781,0,8192,27243,52941,1,False,6806785,5389277,0.0853106,0.075115,1331290.0,120940,False

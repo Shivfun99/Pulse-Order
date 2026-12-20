@@ -1,0 +1,5 @@
+Mode: XDP_SKB + XDP_COPY; zero-copy=false
+Program ID: 193
+Kernel filter self-tests passed; normal traffic uses XDP_PASS.
+READY
+AF_XDP echo I/O reconciled. BPF link removed. No trading-path or wire latency measured.

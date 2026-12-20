@@ -1,0 +1,14 @@
+{
+  "origin": "Synthetic protocol fixture, not extracted historical data",
+  "records": 5,
+  "add_message_hex": "41000d0000010000000009010203040506070853000010e14141504c20202020002d9686",
+  "locate": 13,
+  "symbol": "AAPL",
+  "timestamp_ns": 1099511627785,
+  "reference": 72623859790382856,
+  "side": "S",
+  "quantity": 4321,
+  "price_ticks": 2987654,
+  "best_bid_ticks": 2987600,
+  "best_ask_ticks": 2987654
+}

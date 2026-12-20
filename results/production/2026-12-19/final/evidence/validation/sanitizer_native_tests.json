@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "__main__.NativeIntegration.test_close_keeps_fence_until_inflight_route_finishes",
+      "status": "PASS",
+      "elapsed_ns": 21843365
+    },
+    {
+      "test": "__main__.NativeIntegration.test_complete_itch_to_simulated_fill",
+      "status": "PASS",
+      "elapsed_ns": 32599382
+    },
+    {
+      "test": "__main__.NativeIntegration.test_durable_local_venue_and_complete_bundle_recovery",
+      "status": "PASS",
+      "elapsed_ns": 72365733
+    },
+    {
+      "test": "__main__.NativeIntegration.test_gateway_native_fills_cancels_kill_and_symbol_isolation",
+      "status": "PASS",
+      "elapsed_ns": 19667781
+    },
+    {
+      "test": "__main__.NativeIntegration.test_itch_ab_feed_native_reference_and_strategy",
+      "status": "PASS",
+      "elapsed_ns": 26237877
+    },
+    {
+      "test": "__main__.NativeIntegration.test_lost_ack_fill_replayed_from_durable_venue_without_resend",
+      "status": "PASS",
+      "elapsed_ns": 57768313
+    },
+    {
+      "test": "__main__.NativeIntegration.test_real_ouch_soup_native_matching_and_durable_fills",
+      "status": "PASS",
+      "elapsed_ns": 20319294
+    }
+  ]
+}

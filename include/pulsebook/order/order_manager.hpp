@@ -85,12 +85,12 @@ public:
         const bool active = order->leaves_quantity != 0 && !terminal(order->state);
         switch (report.type) {
             case ReportType::accepted:
-                if (!active || order->acknowledged) {
+                if ((!active && order->state != OrderState::filled) || order->acknowledged) {
                     return ReportStatus::invalid;
                 }
                 order->acknowledged = true;
-                if (!order->cancel_requested) {
-                    order->state = OrderState::live;
+                if (!order->cancel_requested && active) {
+                    order->state = order->filled_quantity ? OrderState::partially_filled : OrderState::live;
                 }
                 break;
             case ReportType::rejected:
@@ -103,7 +103,7 @@ public:
                 order->state = OrderState::rejected;
                 break;
             case ReportType::fill: {
-                if (!active || !order->acknowledged || report.last_quantity == 0 ||
+                if (!active || report.last_quantity == 0 ||
                     report.last_quantity > order->leaves_quantity || report.last_price_ticks <= 0 ||
                     (order->request.side == Side::buy
                         ? report.last_price_ticks > order->request.price_ticks

@@ -1,0 +1,296 @@
+diff --git a/.gitignore b/.gitignore
+index 8119b4a..32f85b7 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -12,6 +12,7 @@ results/local/
+ /Data/*.gz
+ 
+ # Compiler-generated files
++__pycache__/
+ *.o
+ *.a
+ *.so
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e0227e0..4ed5323 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -7,6 +7,7 @@ project(PulseBook
+ 
+ option(PULSEBOOK_ENABLE_DPDK "Build DPDK applications and benchmarks" ON)
+ option(PULSEBOOK_BUILD_BENCHMARKS "Build latency benchmark executables" ON)
++option(PULSEBOOK_ENABLE_AF_XDP "Build the selective AF_XDP generic/copy probe" OFF)
+ 
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+@@ -70,10 +71,30 @@ foreach(test_name IN ITEMS
+     itch_replay
+     order_manager
+     local_exchange
++    nic_probe_frame
++    afxdp_filter
++    historical_pipeline
++    price_time_exchange
++    spsc_queue
++    benchmark_statistics
++    itch_packet_engine
++    itch_decoder
+ )
+     pulsebook_add_test(pulsebook_test_${test_name} tests/test_${test_name}.cpp)
+ endforeach()
+ 
++if(BUILD_TESTING)
++    find_package(Python3 COMPONENTS Interpreter QUIET)
++    if(Python3_Interpreter_FOUND)
++        add_test(NAME pulsebook_test_hardware_probe_guard
++            COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_hardware_probe_guard.py)
++        add_test(NAME pulsebook_test_afxdp_probe_guard
++            COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_afxdp_probe_guard.py)
++        add_test(NAME pulsebook_test_afxdp_veth_guard
++            COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_afxdp_veth_guard.py)
++    endif()
++endif()
++
+ function(pulsebook_add_app target_name source_file)
+     add_executable(${target_name} ${PROJECT_SOURCE_DIR}/${source_file})
+     target_link_libraries(${target_name} PRIVATE pulsebook_headers ${ARGN})
+@@ -82,7 +103,41 @@ function(pulsebook_add_app target_name source_file)
+ endfunction()
+ 
+ pulsebook_add_app(pulsebook_itch_replay apps/pulsebook_itch_replay.cpp)
++pulsebook_add_app(pulsebook_itch_sample apps/pulsebook_itch_sample.cpp)
++pulsebook_add_app(pulsebook_historical_benchmark apps/pulsebook_historical_benchmark.cpp)
++pulsebook_add_app(pulsebook_component_benchmark apps/pulsebook_component_benchmark.cpp)
++pulsebook_add_app(pulsebook_itch_packet_check apps/pulsebook_itch_packet_check.cpp)
++pulsebook_add_app(pulsebook_loopback_latency apps/pulsebook_loopback_latency.cpp)
++pulsebook_add_app(pulsebook_load_benchmark apps/pulsebook_load_benchmark.cpp)
++if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
++    pulsebook_add_app(pulsebook_cache_benchmark apps/pulsebook_cache_benchmark.cpp)
++endif()
++if(BUILD_TESTING AND Python3_Interpreter_FOUND)
++    add_test(NAME pulsebook_test_itch_sample_export
++        COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_itch_sample_export.py
++            $<TARGET_FILE:pulsebook_itch_sample>)
++    add_test(NAME pulsebook_test_benchmark_integration
++        COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_benchmark_integration.py
++            $<TARGET_FILE:pulsebook_historical_benchmark> $<TARGET_FILE:pulsebook_load_benchmark>)
++endif()
+ pulsebook_add_app(pulsebook_exchange_scenarios apps/pulsebook_exchange_scenarios.cpp)
++
++if(PULSEBOOK_ENABLE_AF_XDP)
++    find_package(PkgConfig REQUIRED)
++    pkg_check_modules(LIBXDP REQUIRED IMPORTED_TARGET libxdp>=1.2.2 libbpf>=1.0)
++    find_program(PULSEBOOK_BPF_CLANG NAMES clang REQUIRED)
++    add_custom_command(
++        OUTPUT ${PROJECT_BINARY_DIR}/pulsebook_probe.bpf.o
++        COMMAND ${PULSEBOOK_BPF_CLANG} -target bpf -O2 -g -D__BPF__ -Wall -Werror
++            -I${PROJECT_SOURCE_DIR}/include -I/usr/include/${CMAKE_LIBRARY_ARCHITECTURE}
++            -c ${PROJECT_SOURCE_DIR}/bpf/pulsebook_probe.bpf.c
++            -o ${PROJECT_BINARY_DIR}/pulsebook_probe.bpf.o
++        DEPENDS bpf/pulsebook_probe.bpf.c include/pulsebook/xdp/probe_filter.h
++        VERBATIM)
++    add_custom_target(pulsebook_afxdp_filter DEPENDS ${PROJECT_BINARY_DIR}/pulsebook_probe.bpf.o)
++    pulsebook_add_app(pulsebook_afxdp_probe apps/pulsebook_afxdp_probe.cpp PkgConfig::LIBXDP)
++    add_dependencies(pulsebook_afxdp_probe pulsebook_afxdp_filter)
++endif()
+ if(BUILD_TESTING)
+     add_test(NAME pulsebook_test_exchange_scenarios COMMAND pulsebook_exchange_scenarios)
+ endif()
+@@ -136,6 +191,8 @@ if(PULSEBOOK_ENABLE_DPDK)
+     endfunction()
+ 
+     # Virtual Ring PMD correctness validation.
++    pulsebook_add_app(pulsebook_dpdk_nic_probe apps/pulsebook_dpdk_nic_probe.cpp PkgConfig::DPDK)
++
+     pulsebook_add_app(
+         pulsebook_dpdk_scenarios
+         apps/pulsebook_dpdk_scenarios.cpp
+diff --git a/README.md b/README.md
+index 2ab3c09..711aa99 100644
+--- a/README.md
++++ b/README.md
+@@ -4,9 +4,40 @@
+ 
+ Pulse Order (**PulseBook** in the code) is a C++20 project for studying the processing cost of an electronic trading system. It takes market data, maintains an order book, evaluates a liquidity-imbalance strategy, reserves risk exposure and produces orders. A local exchange simulator adds acceptance, rejection, partial execution and cancellation so the engine can track what actually filled.
+ 
+-There are three ways to run it: synthetic packets through DPDK Ring PMD, synthetic Ethernet frames through Linux AF_PACKET/veth, and a historical Nasdaq ITCH recording reconstructed into book snapshots. All run on one Linux machine. The packet protocol is the project's own format; the offline reader supports Nasdaq ITCH 5.0.
++Run synthetic packets through DPDK Ring PMD or Linux AF_PACKET/veth, reconstruct historical Nasdaq ITCH, or test the actual engine through selective AF_XDP generic/copy mode. The full historical suite supports both one symbol and the complete market, independent reference checks, bounded producer/consumer queues and a separate price-time matching simulator. All run on one Linux machine. Packet envelopes and outbound orders use the project's own protocol; market-data payloads can contain original Nasdaq ITCH 5.0 records.
+ 
+-The latest recorded CPU 0 run has a **160.301 ns median / 400.751 ns p99** for the virtual Ring PMD BUY packet path and a **3.116 µs median / 5.621 µs p99** for the kernel-backed AF_PACKET BUY path. These are application processing intervals after RX returns. The [results below](#current-measured-latency) explain the boundaries, environment and raw evidence.
++The complete AAPL historical benchmark measured **441 ns p50 / 2.435 µs p99** from an in-memory ITCH message to an encoded outgoing order, using the median of five per-run percentiles. Book mutation measured **161 ns p50**. These intervals include software timer overhead and exclude network transmission and exchange execution. See the [complete report](docs/COMPLETE_BENCHMARK_REPORT.md), [methodology and commands](docs/COMPLETE_BENCHMARKS.md), and the earlier packet results below.
++
++## Complete historical benchmark
++
++```bash
++./scripts/benchmark_all.sh --dataset Data/nasdaq_full.bin --symbol AAPL
++
++# Full-day multi-symbol reconstruction and throughput, with five throughput trials.
++./scripts/benchmark_all.sh --dataset Data/nasdaq_full.bin --full-market \
++  --cpu 0 --producer-cpu 1 --repetitions 5 \
++  --instrumented-repetitions 1 --uninstrumented-repetitions 5
++```
++
++The runner builds Release, checks correctness, validates/checksums the dataset and saves JSON, CSV, bounded raw latency samples, source snapshots, environment details, Markdown reports and SVG charts under `results/local/all_<timestamp>/`. Components can be selected with `--components validate,core,exchange,load,network`. The network component runs localhost UDP and attempts guarded AF_XDP diagnostics; sudo authentication blockers are recorded as NOT_MEASURED. Run `sudo -v` in your terminal first when including privileged diagnostics.
++
++Full-day reference checks reached EOF for **268,744,780 records / 8,251,407,909 bytes**, reconstructing **1,512,179 AAPL book events** or **263,241,937 full-market book events across 8,906 instruments**, with zero malformed/unsupported records or timestamp regressions. The full-market reference made **264 comparisons** against independent order/level state. The local file matches the official December 30, 2019 archive's decompressed 64 KiB prefix, full CRC and uncompressed size modulo 2³². A trusted full SHA-256 reference was unavailable; [the report](docs/COMPLETE_BENCHMARK_REPORT.md) states that provenance limit.
++
++| AAPL userspace stage | p50 | p99 |
++|---|---:|---:|
++| ITCH decoding | 30 ns | 181 ns |
++| Historical book mutation | 161 ns | 1.843 µs |
++| Best bid/ask lookup | 20 ns | 220 ns |
++| Strategy, including session gating | 20 ns | 80 ns |
++| Client admission and risk reservation | 30 ns | 191 ns |
++| Order encoding | 20 ns | 100 ns |
++| Raw ITCH → encoded order ready, order-producing events | **441 ns** | **2.435 µs** |
++
++Values are medians of five full-file default-allocator runs' individual percentiles, not percentiles of a merged distribution. Warmup is 10,000 selected book events. Full-run means, tails, extrema, retained/sample counts, variation, per-event categories, full-market throughput, load results and simulator timings are in the [measured report](docs/COMPLETE_BENCHMARK_REPORT.md). Quantiles use bounded uniform reservoirs; timer overhead is retained. Do not infer throughput by taking the reciprocal of a median.
++
++The new path is `ItchReader → decode_itch → HistoricalBook → top-five FixedL2Book → ImbalanceStrategy → OrderManager/RiskGuard → wire encoder`. It maintains per-symbol full-depth orders, aggregate levels and observable FIFO priority. Trade reports do not double-remove liquidity. Regular-session and trading-action gates suppress orders outside eligible conditions. The benchmark supplies immediate synthetic ACK/full fills after timing; its decisions are engineering examples, not proof of historical fills or profitability.
++
++An 8192-entry SPSC queue connects independently pinned producer/consumer threads for intended rates from 10k to 10M messages/second. Cached, streaming, burst, backpressure and explicit drop modes expose queueing and producer lateness. A separate fixed-capacity simulator supports market/limit, price-time matching, partial/full fills, cancels and replacements. Pooling is opt-in because its large reduction in allocations did not consistently improve AAPL latency. See [architecture and boundaries](docs/COMPLETE_BENCHMARKS.md).
+ 
+ ## Architecture
+ 
+@@ -31,7 +62,7 @@ flowchart TD
+     Risk --> Admission
+ ```
+ 
+-The packet applications and the replay application share `TradingEngine`. Transport code handles packets; the engine works with integer prices, quantities and instrument IDs. Replay replaces both sides of the book atomically, so the strategy sees a complete snapshot rather than intermediate refresh states.
++The original packet applications and `pulsebook_itch_replay` share `TradingEngine`. The new `TradingPipeline` reuses its book, strategy, risk, client-order and encoding components with separate state per instrument. Transport code handles packets; processing uses integer prices, quantities and instrument IDs. Replay replaces both sides of the visible book atomically, so the strategy sees a complete snapshot rather than intermediate refresh states.
+ 
+ | Component | What it does | Storage and scope |
+ |---|---|---|
+@@ -165,7 +196,7 @@ cmake --build build --parallel
+ ctest --test-dir build --output-on-failure
+ ```
+ 
+-The current DPDK build has 14 tests. They cover wire formats, malformed packets, engine outcomes, atomic snapshots, ITCH order reconstruction, risk reservations, report validation, cancel races, finite simulated liquidity, report-queue backpressure and shutdown reconciliation. Release tests keep assertions enabled. The core tests also passed under AddressSanitizer and UndefinedBehaviorSanitizer.
++With Python installed, CTest also covers independent ITCH decoder fixtures, randomized multi-symbol/reference lifecycles, FIFO priority, simulated price-time matching, SPSC concurrency/overflow, statistics and actual packet-engine processing/retry validation. Python tests check replay/load integration, payload/timing/cleanup guards and driver-restoration failure handling. Release tests keep assertions enabled. Exact final Release, DPDK and sanitizer results are retained in the [complete report](docs/COMPLETE_BENCHMARK_REPORT.md); sanitizer builds are separate from performance builds.
+ 
+ To build and test without DPDK or sudo:
+ 
+@@ -233,6 +264,47 @@ Place your uncompressed recording at `Data/nasdaq_full.bin`. Recordings are loca
+ 
+ Exchange-specific options require `--simulate`. Replay runs as fast as possible while the simulator uses feed timestamps as its clock. It does not sleep until historical arrival times. Local `.bin` and `.gz` files under `Data/` are ignored by Git; decompress `.gz` input before replay. Date provenance comes from the recording source, since ITCH timestamps encode time of day rather than a calendar date.
+ 
++## Physical NIC diagnostics
++
++A [hardware bypass probe](docs/HARDWARE_BYPASS.md) is also available for the RTL8168. It can temporarily bind an eligible wired NIC to VFIO, exchange tagged frames through the router using Wi-Fi as a peer, and restore the original driver. The first attempt on this laptop was blocked by a firmware-required 1:1 IOMMU mapping before the PMD could initialize; native DPDK hardware RX/TX remains unverified. The probe now detects that restriction before disconnecting the NIC. The guide records the failure and recovery details.
++
++The alternative [AF_XDP probe](docs/AF_XDP_PROBE.md) keeps `r8169` attached and explicitly uses **generic XDP / copy mode**. It installs a temporary filter for nonce-tagged test frames, passes ordinary traffic to Linux, and checks Ethernet connectivity before, during and after the run. The unpinned BPF link detaches when the process closes. This avoids VFIO ownership and its firmware blocker, while still using the Linux driver, SKBs and packet copies. On 19 December 2026, the physical test returned **97 validated echoes out of 100 probes** with all 97 AF_XDP RX/TX operations reconciled, zero wrong-token echoes and successful cleanup/connectivity checks. The result was `AF_XDP_GENERIC_COPY_VERIFIED`; no latency was measured. See the guide for the counters and limits.
++
++```bash
++cmake -S . -B build -DPULSEBOOK_ENABLE_AF_XDP=ON
++cmake --build build --parallel --target pulsebook_afxdp_probe
++python3 -B scripts/afxdp_probe.py
++sudo python3 -B scripts/afxdp_probe.py --run
++```
++
++Keep Ethernet and Wi-Fi connected to the same router. The default probe sends 100 tagged frames and five wrong-token controls, then removes its filter. Results go to `results/local/afxdp_<timestamp>_<pid>/`. Only `AF_XDP_GENERIC_COPY_VERIFIED` with successful postchecks establishes the intended echo path. This diagnostic cannot support a native/zero-copy NIC bypass claim.
++
++To measure software latency on that path:
++
++```bash
++sudo python3 -B scripts/afxdp_probe.py --run --latency
++```
++
++This sends 1,000 probes, excludes sequence numbers 0–99 as warmup, and prints p50/p95/p99 for **C++ echo RX-descriptor → TX-ring submission** and the **full Wi-Fi/router/Ethernet software round trip**. Raw nanosecond samples and separate timer-overhead distributions are saved in JSON. The C++ interval excludes kernel RX, polling/queue wait, TX kick/completion and the wire; the RTT includes both software processes, scheduling, Wi-Fi and router delays. Neither measures the trading strategy or physical-wire latency. The later Nasdaq echo run below measured both intervals. See the [measurement boundaries](docs/AF_XDP_PROBE.md#measure-software-latency) before interpreting results.
++
++To carry real historical Nasdaq records through this echo path with timing:
++
++```bash
++cmake --build build --parallel --target pulsebook_itch_sample pulsebook_afxdp_probe
++sudo python3 -B scripts/afxdp_probe.py --run --nasdaq Data/nasdaq_full.bin --symbol AAPL
++```
++
++This prepares 1,000 AAPL records from the start of the file and sends them in nonce-tagged 128-byte frames, checking each unique returned payload byte for byte. The **19 December 2026, 09:11 IST** physical run verified **1,000/1,000 payloads**, preserving 27,943 original ITCH bytes, with zero corrupted/wrong-token echoes and successful cleanup/network postchecks. The entire recording is not sent. The receiver echoes the data and does not execute the trading strategy. See the [Nasdaq transfer guide](docs/AF_XDP_PROBE.md#pass-historical-nasdaq-data-through-af_xdp).
++
++That run collected **900 timed observations after 100 warmup sequence numbers**:
++
++| Software interval | Median | p99 | Maximum |
++|---|---:|---:|---:|
++| AF_XDP userspace echo RX descriptor → TX-ring submission | **601 ns** | 1.703 µs | 18.705 µs |
++| Full Wi-Fi/router/Ethernet software round trip | **2.058 ms** | 4.116 ms | 11.918 ms |
++
++The first interval excludes kernel RX, polling/queue wait, TX kick/completion and the wire. The second includes Python, scheduling, Wi-Fi and router delays. Neither is trading-strategy or physical-wire latency. Timer overhead is included, with no subtraction. Raw evidence remains local under `results/local/afxdp_20261219_091127_62858/`; the [probe guide](docs/AF_XDP_PROBE.md#verified-nasdaq-transfer-and-software-timings) records the complete distributions and limits. This single low-rate run does not establish sustained throughput or production tail latency.
++
+ ## Project layout
+ 
+ | Path | Contents |
+@@ -244,6 +316,9 @@ Exchange-specific options require `--simulate`. Replay runs as fast as possible
+ | `apps/` | Replay, exchange demo, packet scenarios, latency engines and peers |
+ | `tests/` | Correctness tests |
+ | `scripts/benchmark.sh` | Build/test/latency runner |
++| `scripts/benchmark_all.sh` | Full historical, reference, stage, exchange, load, cache and network suite |
++| `docs/COMPLETE_BENCHMARKS.md`, `docs/COMPLETE_BENCHMARK_REPORT.md` | New suite architecture, methodology, reproduction and completed measurements |
++| `scripts/afxdp_probe.py`, `bpf/`, `include/pulsebook/xdp/` | Selective AF_XDP generic/copy diagnostic and filter |
+ | `scripts/level3/` | Manual veth setup and diagnostics |
+ | `results/2026-12-18/` | Retained current benchmark evidence |
+ | `results/level3/` | Earlier benchmark evidence |
+@@ -253,8 +328,8 @@ The [project review](docs/PROJECT_REVIEW.md), [custom wire protocol](docs/level3
+ 
+ ## Scope and next steps
+ 
+-Pulse Order currently handles one instrument per engine, fixed five-level strategy views and a local client lifecycle. The historical adapter reconstructs deeper price levels before selecting that view. The simulator shares finite visible liquidity across orders but refreshes it on changed snapshots; own orders do not alter the historical tape. It does not estimate historical passive queue position or model fees, auctions, halts, self-trade prevention, cash or P&L. Its internal reports are not an OUCH implementation.
++The original packet engine handles one instrument per engine instance; the new historical pipeline keeps separate book and client state per symbol with fixed five-level strategy views. The older quote-based simulator refreshes finite visible liquidity on changed snapshots; the new price-time venue maintains its own resting orders. Neither can establish hypothetical passive queue position in the historical tape. Fees, auction matching, self-trade prevention, cash and P&L are not implemented. Reports and outbound orders are not an OUCH implementation.
+ 
+-Live Nasdaq market-data access and authenticated exchange/broker order entry need separate connectivity, protocol adapters and operational controls. Connecting an Ethernet cable does not supply that feed or establish kernel bypass. Physical NIC/VFIO validation, hardware timestamps, wire/round-trip measurement, sequence-gap recovery, paced burst queues, multi-instrument state and client order replacement remain future work. See the roadmap for the intended progression.
++Live Nasdaq market-data access and authenticated exchange/broker order entry need separate connectivity, protocol adapters and operational controls. Connecting an Ethernet cable does not supply that feed or establish kernel bypass. Hardware timestamps, physical wire measurement, live-feed recovery and production operational controls remain future work. Firmware still blocks protected VFIO ownership on this NIC; generic/copy AF_XDP keeps kernel driver processing and copies. The actual AF_XDP engine extension is implemented and software-tested; new physical engine timings require a successful privileged run, distinct from the verified echo timings. See the [engine-mode commands](docs/AF_XDP_PROBE.md#actual-trading-engine-mode) and roadmap.
+ 
+ Licensed under [MIT](LICENSE).
+diff --git a/include/pulsebook/risk/risk_guard.hpp b/include/pulsebook/risk/risk_guard.hpp
+index 2fd2ec1..eae0c8d 100644
+--- a/include/pulsebook/risk/risk_guard.hpp
++++ b/include/pulsebook/risk/risk_guard.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cstdint>
++#include <limits>
+ 
+ #include "pulsebook/order/order_request.hpp"
+ 
+@@ -11,6 +12,7 @@ struct RiskLimits {
+     std::int64_t max_absolute_position{10000};
+     std::uint64_t max_notional_ticks{5'000'000'000ULL};
+     std::uint32_t max_outstanding_orders{1024};
++    std::uint64_t max_order_notional_ticks{std::numeric_limits<std::uint64_t>::max()};
+ };
+ 
+ // Aggregate reservations. OrderManager owns order identity and validates reports.
+@@ -37,6 +39,7 @@ public:
+             return false;
+         }
+         const auto price = static_cast<std::uint64_t>(order.price_ticks);
++        if (order.quantity > limits_.max_order_notional_ticks / price) { return false; }
+         // At submission, value filled position at this order's limit price and
+         // add gross pending notional at each pending order's own limit price.
+         if (absolute_position > limits_.max_notional_ticks / price) {
+diff --git a/upcoming_version.md b/upcoming_version.md
+index f94bca2..6362030 100644
+--- a/upcoming_version.md
++++ b/upcoming_version.md
+@@ -4,17 +4,16 @@ Offline ITCH 5.0 replay is available through `pulsebook_itch_replay`: one symbol
+ 
+ A [local exchange simulator](docs/LOCAL_EXCHANGE.md) now covers acknowledgements, rejects, partial fills, cancel races and separate filled/pending risk exposure. Use `--simulate` with replay or run `pulsebook_exchange_scenarios`.
+ 
+-The next useful step is to test how the engine behaves when packets arrive faster than it can process them. The DPDK benchmarks still feed controlled synthetic events; offline replay currently runs as fast as possible without a paced queue.
++The [complete benchmark suite](docs/COMPLETE_BENCHMARKS.md) now implements full-market historical state, exchange-clock/rate pacing, bounded SPSC load queues, bursts, explicit loss/backpressure, independent reference checks and a separate price-time venue with order replacement. The [measured report](docs/COMPLETE_BENCHMARK_REPORT.md) records full-day and load coverage. The actual AF_XDP trading-engine path is built and software-tested; its new physical timings require terminal sudo authentication.
+ 
+ Planned work:
+ 
+-- Add timestamp-paced replay, burst queues, sequence-gap detection and recovery.
+-- Measure sustained throughput, queue depth, drops and tail latency under load.
+-- Add a fixed instrument table with a separate book per symbol.
+-- Add order replacement and venue protocol adapters.
+-- Compare AF_PACKET with AF_XDP using the same workload and timing boundaries.
++- Add live-feed snapshot/gap recovery and redundant-feed arbitration; current gaps fail closed.
++- Add authenticated venue protocol adapters and client-level live cancel/replace reconciliation.
++- Extend fair transport comparisons to identical engine payloads and instrumented boundaries.
+ - Test a supported wired NIC with VFIO and external or hardware timestamps.
++- Add durable journaling, restart recovery, cash/P&L, fees and operational controls before live deployment.
+ 
+-A useful replay milestone would include at least one million events, per-path latency distributions, observed loss/queueing and correctness checks under pressure. A physical wire-latency result requires a separate hardware setup and measurement boundary.
++Full-day validation now exceeds 263 million book events. Short cached rate tests and sustained streaming tests have distinct coverage; neither certifies production capacity. Physical wire latency and external-exchange execution remain unmeasured and require appropriate external instrumentation/connectivity.
+ 
+ The original V2 pointer is [Pulse-Order-Version-2](https://github.com/Shivfun99/Pulse-Order-Version-2). This repository's build and run instructions describe the code present here.

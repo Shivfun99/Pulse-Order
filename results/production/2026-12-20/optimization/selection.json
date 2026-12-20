@@ -1,0 +1,251 @@
+{
+  "status": "PASS",
+  "screening": [
+    {
+      "batch": 1,
+      "window_us": 0,
+      "status": "PASS",
+      "throughput": 28.777126430553,
+      "p95_ns": 55353733.0,
+      "score": 4.40328732722169,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b1_w0"
+    },
+    {
+      "batch": 1,
+      "window_us": 25,
+      "status": "PASS",
+      "throughput": 66.861770881171,
+      "p95_ns": 15340801.0,
+      "score": 26.385026614261722,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b1_w25"
+    },
+    {
+      "batch": 1,
+      "window_us": 100,
+      "status": "PASS",
+      "throughput": 36.210849283451,
+      "p95_ns": 30736125.0,
+      "score": 8.889124648810117,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b1_w100"
+    },
+    {
+      "batch": 1,
+      "window_us": 500,
+      "status": "PASS",
+      "throughput": 75.268585170424,
+      "p95_ns": 12898856.0,
+      "score": 32.87001986930002,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b1_w500"
+    },
+    {
+      "batch": 4,
+      "window_us": 0,
+      "status": "PASS",
+      "throughput": 253.37647135061,
+      "p95_ns": 12239840.0,
+      "score": 113.92908912591548,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b4_w0"
+    },
+    {
+      "batch": 4,
+      "window_us": 25,
+      "status": "PASS",
+      "throughput": 134.84730639269,
+      "p95_ns": 21281735.0,
+      "score": 43.107361657750126,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b4_w25"
+    },
+    {
+      "batch": 4,
+      "window_us": 100,
+      "status": "PASS",
+      "throughput": 196.88895394702,
+      "p95_ns": 18238873.0,
+      "score": 69.72266702960137,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b4_w100"
+    },
+    {
+      "batch": 4,
+      "window_us": 500,
+      "status": "PASS",
+      "throughput": 61.488534814052,
+      "p95_ns": 66040146.0,
+      "score": 8.08632519117625,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b4_w500"
+    },
+    {
+      "batch": 16,
+      "window_us": 0,
+      "status": "PASS",
+      "throughput": 227.36963631342,
+      "p95_ns": 70327686.0,
+      "score": 28.30526405471458,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b16_w0"
+    },
+    {
+      "batch": 16,
+      "window_us": 25,
+      "status": "PASS",
+      "throughput": 467.10522823784,
+      "p95_ns": 20781346.0,
+      "score": 151.74944859066267,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b16_w25"
+    },
+    {
+      "batch": 16,
+      "window_us": 100,
+      "status": "PASS",
+      "throughput": 457.39927681101,
+      "p95_ns": 29978963.0,
+      "score": 114.40999027688888,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b16_w100"
+    },
+    {
+      "batch": 16,
+      "window_us": 500,
+      "status": "PASS",
+      "throughput": 577.94731009246,
+      "p95_ns": 23110158.0,
+      "score": 174.5528698752993,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b16_w500"
+    },
+    {
+      "batch": 64,
+      "window_us": 0,
+      "status": "PASS",
+      "throughput": 2044.0135848337,
+      "p95_ns": 28893897.0,
+      "score": 525.535814740729,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b64_w0"
+    },
+    {
+      "batch": 64,
+      "window_us": 25,
+      "status": "PASS",
+      "throughput": 2586.5130781729,
+      "p95_ns": 18615279.0,
+      "score": 903.8923150715741,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b64_w25"
+    },
+    {
+      "batch": 64,
+      "window_us": 100,
+      "status": "PASS",
+      "throughput": 1526.7256971182,
+      "p95_ns": 26503358.0,
+      "score": 418.24253459591307,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b64_w100"
+    },
+    {
+      "batch": 64,
+      "window_us": 500,
+      "status": "PASS",
+      "throughput": 1361.2677529122,
+      "p95_ns": 32001781.0,
+      "score": 324.0976264583161,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b64_w500"
+    }
+  ],
+  "finalists": [
+    {
+      "batch": 64,
+      "window_us": 25,
+      "status": "PASS",
+      "throughput": 2586.5130781729,
+      "p95_ns": 18615279.0,
+      "score": 903.8923150715741,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b64_w25",
+      "confirmed_score": 269.9432411612523,
+      "repetitions": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/finalists/0_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/finalists/0_1"
+      ]
+    },
+    {
+      "batch": 64,
+      "window_us": 0,
+      "status": "PASS",
+      "throughput": 2044.0135848337,
+      "p95_ns": 28893897.0,
+      "score": 525.535814740729,
+      "evidence": "/home/shiv/Pulse-Order/results/local/optimization_20261220/screen/b64_w0",
+      "confirmed_score": 339.72867203468684,
+      "repetitions": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/finalists/1_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/finalists/1_1"
+      ]
+    }
+  ],
+  "group": {
+    "batch": 4,
+    "journal_batch": 64,
+    "window_us": 100,
+    "repetitions": [
+      "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/bounded_groups/b4_0",
+      "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/bounded_groups/b4_1"
+    ],
+    "status": "PASS",
+    "worst_p50_ns": 3064643.0,
+    "worst_p99_ns": 11469243.0,
+    "throughput": 587.4334091582,
+    "targets_met": false,
+    "score": 273.61626544457107
+  },
+  "initial_screen_reused": true,
+  "criterion": "Separate owner group from writer batch: prefer both service p50 <3ms and p99 <10ms in two repeats, then maximize worse-run throughput; otherwise maximize throughput/(1+p99/10ms)",
+  "modes": {
+    "memory": {
+      "batch": 1,
+      "window_us": 100,
+      "journal_batch": 64
+    },
+    "strict": {
+      "batch": 1,
+      "window_us": 100,
+      "journal_batch": 64
+    },
+    "group": {
+      "batch": 4,
+      "window_us": 100,
+      "journal_batch": 64
+    },
+    "async": {
+      "batch": 1,
+      "window_us": 100,
+      "journal_batch": 64
+    }
+  },
+  "refined": true,
+  "bounded_group_confirmations": [
+    {
+      "batch": 4,
+      "journal_batch": 64,
+      "window_us": 100,
+      "repetitions": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/bounded_groups/b4_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/bounded_groups/b4_1"
+      ],
+      "status": "PASS",
+      "worst_p50_ns": 3064643.0,
+      "worst_p99_ns": 11469243.0,
+      "throughput": 587.4334091582,
+      "targets_met": false,
+      "score": 273.61626544457107
+    },
+    {
+      "batch": 16,
+      "journal_batch": 64,
+      "window_us": 100,
+      "repetitions": [
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/bounded_groups/b16_0",
+        "/home/shiv/Pulse-Order/results/local/optimization_final_20261220/bounded_groups/b16_1"
+      ],
+      "status": "PASS",
+      "worst_p50_ns": 9933710.0,
+      "worst_p99_ns": 21030604.0,
+      "throughput": 812.07700193066,
+      "targets_met": false,
+      "score": 261.7019642707116
+    }
+  ]
+}

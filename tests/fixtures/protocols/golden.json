@@ -1,0 +1,41 @@
+{
+  "provenance": "Local specification-derived fixtures, not exchange-certified or exchange-provided",
+  "messages": [
+    {
+      "protocol": "MoldUDP64",
+      "version": "V1.00",
+      "name": "two_messages",
+      "hex": "4c4f43414c30303030310000000000000001000200014100024243",
+      "expected": {
+        "sequence": 1,
+        "messages": [
+          "41",
+          "4243"
+        ]
+      }
+    },
+    {
+      "protocol": "SoupBinTCP",
+      "version": "3.00",
+      "name": "server_heartbeat",
+      "hex": "000148",
+      "expected": {
+        "type": "H",
+        "payload_bytes": 0
+      }
+    },
+    {
+      "protocol": "OUCH",
+      "version": "4.2",
+      "name": "enter_displayed_buy",
+      "hex": "4f3120202020202020202020202020420000000a4141504c20202020000000640001869e2020202059504e000000004e",
+      "expected": {
+        "type": "O",
+        "quantity": 10,
+        "price": 100,
+        "symbol": "AAPL",
+        "bytes": 48
+      }
+    }
+  ]
+}

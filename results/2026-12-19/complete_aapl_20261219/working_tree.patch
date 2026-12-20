@@ -1,0 +1,190 @@
+diff --git a/.gitignore b/.gitignore
+index 8119b4a..32f85b7 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -12,6 +12,7 @@ results/local/
+ /Data/*.gz
+ 
+ # Compiler-generated files
++__pycache__/
+ *.o
+ *.a
+ *.so
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e0227e0..7b673bf 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -7,6 +7,7 @@ project(PulseBook
+ 
+ option(PULSEBOOK_ENABLE_DPDK "Build DPDK applications and benchmarks" ON)
+ option(PULSEBOOK_BUILD_BENCHMARKS "Build latency benchmark executables" ON)
++option(PULSEBOOK_ENABLE_AF_XDP "Build the selective AF_XDP generic/copy probe" OFF)
+ 
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+@@ -70,10 +71,25 @@ foreach(test_name IN ITEMS
+     itch_replay
+     order_manager
+     local_exchange
++    nic_probe_frame
++    afxdp_filter
++    historical_pipeline
++    price_time_exchange
++    spsc_queue
+ )
+     pulsebook_add_test(pulsebook_test_${test_name} tests/test_${test_name}.cpp)
+ endforeach()
+ 
++if(BUILD_TESTING)
++    find_package(Python3 COMPONENTS Interpreter QUIET)
++    if(Python3_Interpreter_FOUND)
++        add_test(NAME pulsebook_test_hardware_probe_guard
++            COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_hardware_probe_guard.py)
++        add_test(NAME pulsebook_test_afxdp_probe_guard
++            COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_afxdp_probe_guard.py)
++    endif()
++endif()
++
+ function(pulsebook_add_app target_name source_file)
+     add_executable(${target_name} ${PROJECT_SOURCE_DIR}/${source_file})
+     target_link_libraries(${target_name} PRIVATE pulsebook_headers ${ARGN})
+@@ -82,7 +98,33 @@ function(pulsebook_add_app target_name source_file)
+ endfunction()
+ 
+ pulsebook_add_app(pulsebook_itch_replay apps/pulsebook_itch_replay.cpp)
++pulsebook_add_app(pulsebook_itch_sample apps/pulsebook_itch_sample.cpp)
++pulsebook_add_app(pulsebook_historical_benchmark apps/pulsebook_historical_benchmark.cpp)
++pulsebook_add_app(pulsebook_component_benchmark apps/pulsebook_component_benchmark.cpp)
++pulsebook_add_app(pulsebook_load_benchmark apps/pulsebook_load_benchmark.cpp)
++if(BUILD_TESTING AND Python3_Interpreter_FOUND)
++    add_test(NAME pulsebook_test_itch_sample_export
++        COMMAND ${Python3_EXECUTABLE} -B ${PROJECT_SOURCE_DIR}/tests/test_itch_sample_export.py
++            $<TARGET_FILE:pulsebook_itch_sample>)
++endif()
+ pulsebook_add_app(pulsebook_exchange_scenarios apps/pulsebook_exchange_scenarios.cpp)
++
++if(PULSEBOOK_ENABLE_AF_XDP)
++    find_package(PkgConfig REQUIRED)
++    pkg_check_modules(LIBXDP REQUIRED IMPORTED_TARGET libxdp>=1.2.2 libbpf>=1.0)
++    find_program(PULSEBOOK_BPF_CLANG NAMES clang REQUIRED)
++    add_custom_command(
++        OUTPUT ${PROJECT_BINARY_DIR}/pulsebook_probe.bpf.o
++        COMMAND ${PULSEBOOK_BPF_CLANG} -target bpf -O2 -g -D__BPF__ -Wall -Werror
++            -I${PROJECT_SOURCE_DIR}/include -I/usr/include/${CMAKE_LIBRARY_ARCHITECTURE}
++            -c ${PROJECT_SOURCE_DIR}/bpf/pulsebook_probe.bpf.c
++            -o ${PROJECT_BINARY_DIR}/pulsebook_probe.bpf.o
++        DEPENDS bpf/pulsebook_probe.bpf.c include/pulsebook/xdp/probe_filter.h
++        VERBATIM)
++    add_custom_target(pulsebook_afxdp_filter DEPENDS ${PROJECT_BINARY_DIR}/pulsebook_probe.bpf.o)
++    pulsebook_add_app(pulsebook_afxdp_probe apps/pulsebook_afxdp_probe.cpp PkgConfig::LIBXDP)
++    add_dependencies(pulsebook_afxdp_probe pulsebook_afxdp_filter)
++endif()
+ if(BUILD_TESTING)
+     add_test(NAME pulsebook_test_exchange_scenarios COMMAND pulsebook_exchange_scenarios)
+ endif()
+@@ -136,6 +178,8 @@ if(PULSEBOOK_ENABLE_DPDK)
+     endfunction()
+ 
+     # Virtual Ring PMD correctness validation.
++    pulsebook_add_app(pulsebook_dpdk_nic_probe apps/pulsebook_dpdk_nic_probe.cpp PkgConfig::DPDK)
++
+     pulsebook_add_app(
+         pulsebook_dpdk_scenarios
+         apps/pulsebook_dpdk_scenarios.cpp
+diff --git a/README.md b/README.md
+index 2ab3c09..e476694 100644
+--- a/README.md
++++ b/README.md
+@@ -165,7 +165,7 @@ cmake --build build --parallel
+ ctest --test-dir build --output-on-failure
+ ```
+ 
+-The current DPDK build has 14 tests. They cover wire formats, malformed packets, engine outcomes, atomic snapshots, ITCH order reconstruction, risk reservations, report validation, cancel races, finite simulated liquidity, report-queue backpressure and shutdown reconciliation. Release tests keep assertions enabled. The core tests also passed under AddressSanitizer and UndefinedBehaviorSanitizer.
++With Python installed, the current DPDK build has 19 tests (the retained packet-suite log records the earlier 14-test run). They cover wire formats, malformed packets, engine outcomes, atomic snapshots, ITCH order reconstruction and sample extraction, risk reservations, report validation, cancel races, finite simulated liquidity, report-queue backpressure, shutdown reconciliation, probe-frame filtering, AF_XDP payload/timing/cleanup guards and driver-restoration failure handling. Release tests keep assertions enabled. The core trading/replay tests and the AF_XDP packet filter also passed under AddressSanitizer and UndefinedBehaviorSanitizer.
+ 
+ To build and test without DPDK or sudo:
+ 
+@@ -233,6 +233,47 @@ Place your uncompressed recording at `Data/nasdaq_full.bin`. Recordings are loca
+ 
+ Exchange-specific options require `--simulate`. Replay runs as fast as possible while the simulator uses feed timestamps as its clock. It does not sleep until historical arrival times. Local `.bin` and `.gz` files under `Data/` are ignored by Git; decompress `.gz` input before replay. Date provenance comes from the recording source, since ITCH timestamps encode time of day rather than a calendar date.
+ 
++## Physical NIC diagnostics
++
++A [hardware bypass probe](docs/HARDWARE_BYPASS.md) is also available for the RTL8168. It can temporarily bind an eligible wired NIC to VFIO, exchange tagged frames through the router using Wi-Fi as a peer, and restore the original driver. The first attempt on this laptop was blocked by a firmware-required 1:1 IOMMU mapping before the PMD could initialize; native DPDK hardware RX/TX remains unverified. The probe now detects that restriction before disconnecting the NIC. The guide records the failure and recovery details.
++
++The alternative [AF_XDP probe](docs/AF_XDP_PROBE.md) keeps `r8169` attached and explicitly uses **generic XDP / copy mode**. It installs a temporary filter for nonce-tagged test frames, passes ordinary traffic to Linux, and checks Ethernet connectivity before, during and after the run. The unpinned BPF link detaches when the process closes. This avoids VFIO ownership and its firmware blocker, while still using the Linux driver, SKBs and packet copies. On 19 December 2026, the physical test returned **97 validated echoes out of 100 probes** with all 97 AF_XDP RX/TX operations reconciled, zero wrong-token echoes and successful cleanup/connectivity checks. The result was `AF_XDP_GENERIC_COPY_VERIFIED`; no latency was measured. See the guide for the counters and limits.
++
++```bash
++cmake -S . -B build -DPULSEBOOK_ENABLE_AF_XDP=ON
++cmake --build build --parallel --target pulsebook_afxdp_probe
++python3 -B scripts/afxdp_probe.py
++sudo python3 -B scripts/afxdp_probe.py --run
++```
++
++Keep Ethernet and Wi-Fi connected to the same router. The default probe sends 100 tagged frames and five wrong-token controls, then removes its filter. Results go to `results/local/afxdp_<timestamp>_<pid>/`. Only `AF_XDP_GENERIC_COPY_VERIFIED` with successful postchecks establishes the intended echo path. This diagnostic cannot support a native/zero-copy NIC bypass claim.
++
++To measure software latency on that path:
++
++```bash
++sudo python3 -B scripts/afxdp_probe.py --run --latency
++```
++
++This sends 1,000 probes, excludes sequence numbers 0–99 as warmup, and prints p50/p95/p99 for **C++ echo RX-descriptor → TX-ring submission** and the **full Wi-Fi/router/Ethernet software round trip**. Raw nanosecond samples and separate timer-overhead distributions are saved in JSON. The C++ interval excludes kernel RX, polling/queue wait, TX kick/completion and the wire; the RTT includes both software processes, scheduling, Wi-Fi and router delays. Neither measures the trading strategy or physical-wire latency. Timing mode is built and unit-tested; the earlier 97/100 I/O run contained no timing samples. See the [measurement boundaries](docs/AF_XDP_PROBE.md#measure-software-latency) before interpreting results.
++
++To carry real historical Nasdaq records through this echo path with timing:
++
++```bash
++cmake --build build --parallel --target pulsebook_itch_sample pulsebook_afxdp_probe
++sudo python3 -B scripts/afxdp_probe.py --run --nasdaq Data/nasdaq_full.bin --symbol AAPL
++```
++
++This prepares 1,000 AAPL records from the start of the file and sends them in nonce-tagged 128-byte frames, checking each unique returned payload byte for byte. The **19 December 2026, 09:11 IST** physical run verified **1,000/1,000 payloads**, preserving 27,943 original ITCH bytes, with zero corrupted/wrong-token echoes and successful cleanup/network postchecks. The entire recording is not sent. The receiver echoes the data and does not execute the trading strategy. See the [Nasdaq transfer guide](docs/AF_XDP_PROBE.md#pass-historical-nasdaq-data-through-af_xdp).
++
++That run collected **900 timed observations after 100 warmup sequence numbers**:
++
++| Software interval | Median | p99 | Maximum |
++|---|---:|---:|---:|
++| AF_XDP userspace echo RX descriptor → TX-ring submission | **601 ns** | 1.703 µs | 18.705 µs |
++| Full Wi-Fi/router/Ethernet software round trip | **2.058 ms** | 4.116 ms | 11.918 ms |
++
++The first interval excludes kernel RX, polling/queue wait, TX kick/completion and the wire. The second includes Python, scheduling, Wi-Fi and router delays. Neither is trading-strategy or physical-wire latency. Timer overhead is included, with no subtraction. Raw evidence remains local under `results/local/afxdp_20261219_091127_62858/`; the [probe guide](docs/AF_XDP_PROBE.md#verified-nasdaq-transfer-and-software-timings) records the complete distributions and limits. This single low-rate run does not establish sustained throughput or production tail latency.
++
+ ## Project layout
+ 
+ | Path | Contents |
+@@ -244,6 +285,7 @@ Exchange-specific options require `--simulate`. Replay runs as fast as possible
+ | `apps/` | Replay, exchange demo, packet scenarios, latency engines and peers |
+ | `tests/` | Correctness tests |
+ | `scripts/benchmark.sh` | Build/test/latency runner |
++| `scripts/afxdp_probe.py`, `bpf/`, `include/pulsebook/xdp/` | Selective AF_XDP generic/copy diagnostic and filter |
+ | `scripts/level3/` | Manual veth setup and diagnostics |
+ | `results/2026-12-18/` | Retained current benchmark evidence |
+ | `results/level3/` | Earlier benchmark evidence |
+diff --git a/include/pulsebook/risk/risk_guard.hpp b/include/pulsebook/risk/risk_guard.hpp
+index 2fd2ec1..eae0c8d 100644
+--- a/include/pulsebook/risk/risk_guard.hpp
++++ b/include/pulsebook/risk/risk_guard.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cstdint>
++#include <limits>
+ 
+ #include "pulsebook/order/order_request.hpp"
+ 
+@@ -11,6 +12,7 @@ struct RiskLimits {
+     std::int64_t max_absolute_position{10000};
+     std::uint64_t max_notional_ticks{5'000'000'000ULL};
+     std::uint32_t max_outstanding_orders{1024};
++    std::uint64_t max_order_notional_ticks{std::numeric_limits<std::uint64_t>::max()};
+ };
+ 
+ // Aggregate reservations. OrderManager owns order identity and validates reports.
+@@ -37,6 +39,7 @@ public:
+             return false;
+         }
+         const auto price = static_cast<std::uint64_t>(order.price_ticks);
++        if (order.quantity > limits_.max_order_notional_ticks / price) { return false; }
+         // At submission, value filled position at this order's limit price and
+         // add gross pending notional at each pending order's own limit price.
+         if (absolute_position > limits_.max_notional_ticks / price) {

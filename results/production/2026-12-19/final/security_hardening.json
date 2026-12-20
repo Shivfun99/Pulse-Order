@@ -1,0 +1,10 @@
+{
+  "segments_exit_code": 0,
+  "pie": true,
+  "relro": true,
+  "non_executable_stack": true,
+  "dynamic_exit_code": 0,
+  "bind_now": true,
+  "symbols_exit_code": 0,
+  "stack_protector": true
+}

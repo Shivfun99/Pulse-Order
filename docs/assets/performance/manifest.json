@@ -1,0 +1,182 @@
+{
+  "charts": [
+    {
+      "name": "native_components",
+      "title": "Native component timing",
+      "subtitle": "Selected async burst \u00b7 1,000 samples/stage \u00b7 overlapping scopes are not additive",
+      "columns": [
+        "index",
+        "component",
+        "p50_ns",
+        "p99_ns"
+      ],
+      "rows": 7
+    },
+    {
+      "name": "order_book",
+      "title": "Isolated historical book mutation",
+      "subtitle": "First 131,072 retained timings/run \u00b7 historical workload, separate from financial owner",
+      "columns": [
+        "index",
+        "workload",
+        "p50_ns",
+        "p99_ns",
+        "p999_ns",
+        "p9999_ns"
+      ],
+      "rows": 2
+    },
+    {
+      "name": "native_fill_cdf",
+      "title": "Native simulated fill distribution",
+      "subtitle": "Memory mode \u00b7 1,000 retained ticks \u00b7 service only; excludes input queue",
+      "columns": [
+        "service_us",
+        "fraction"
+      ],
+      "rows": 1000
+    },
+    {
+      "name": "durable_execution",
+      "title": "Execution publication with persistence",
+      "subtitle": "Separate configurations \u00b7 1,000 ticks/run \u00b7 async publication may precede execution sync",
+      "columns": [
+        "index",
+        "mode",
+        "p50_ms",
+        "p99_ms"
+      ],
+      "rows": 4
+    },
+    {
+      "name": "before_after_strict",
+      "title": "Before / after strict persistence",
+      "subtitle": "Same mode/batch/window/follower \u00b7 1,000 ticks each \u00b7 sequential runs, storage variation remains",
+      "columns": [
+        "index",
+        "version",
+        "p50_ms",
+        "p99_ms"
+      ],
+      "rows": 2
+    },
+    {
+      "name": "before_after_group",
+      "title": "Before / after group persistence",
+      "subtitle": "Same mode/batch/window/follower \u00b7 1,000 ticks each \u00b7 sequential runs, storage variation remains",
+      "columns": [
+        "index",
+        "version",
+        "p50_ms",
+        "p99_ms"
+      ],
+      "rows": 2
+    },
+    {
+      "name": "throughput_latency",
+      "title": "Paced achieved rate versus queue-inclusive p99",
+      "subtitle": "Two confirmations/mode \u00b7 finite operating points, not maximum capacities \u00b7 \u22651,000 samples each",
+      "columns": [
+        "achieved_ticks_s",
+        "arrival_p99_ms",
+        "mode",
+        "repeat"
+      ],
+      "rows": 8
+    },
+    {
+      "name": "queue_inclusive",
+      "title": "Queue-inclusive latency at confirmed operating points",
+      "subtitle": "Two independent repeats/mode \u00b7 \u22651,000 samples/run \u00b7 strict/group exceed 10 ms stretch target",
+      "columns": [
+        "index",
+        "mode_rate",
+        "p99_ms",
+        "repeat"
+      ],
+      "rows": 8
+    },
+    {
+      "name": "historical_throughput",
+      "title": "Full-market historical replay throughput",
+      "subtitle": "268,744,780 records/run \u00b7 uninstrumented \u00b7 file/book/strategy path, not durable trading throughput",
+      "columns": [
+        "index",
+        "run",
+        "million_records_s",
+        "wall_s"
+      ],
+      "rows": 3
+    },
+    {
+      "name": "memory",
+      "title": "Final soak process-tree memory",
+      "subtitle": "900 resource samples \u00b7 Python orchestrator + native child summed RSS; shared pages may count twice",
+      "columns": [
+        "elapsed_s",
+        "rss_mib"
+      ],
+      "rows": 900
+    },
+    {
+      "name": "local_failover",
+      "title": "Historical local fenced takeover",
+      "subtitle": "Python reference \u00b7 three SIGKILL trials \u00b7 prior timeout already suspected failure; not multi-host HA",
+      "columns": [
+        "index",
+        "run",
+        "total_ms"
+      ],
+      "rows": 3
+    },
+    {
+      "name": "soak_stability",
+      "title": "Final strict soak delivery and sampled backlog",
+      "subtitle": "900.230 s \u00b7 4 ticks/s \u00b7 3,601 completed, 0 rejected, peak queue 1 \u00b7 786 queue windows",
+      "columns": [
+        "elapsed_s",
+        "offered",
+        "completed",
+        "occupancy"
+      ],
+      "rows": 786
+    }
+  ],
+  "inputs": {
+    "results/production/2026-12-20/optimization/selected_async_run/latency.csv": "390f366a0532eb5f8c3460012052c0987a57a6f2d52c4a17a1217e017d4f8920",
+    "results/production/2026-12-19/final/evidence/historical/aapl_instrumented/latency.csv": "ed9b01d07a9afd89bd6a148f0e302448afcf2c8ac05ae8c2f5d94d0bb1376ccb",
+    "results/production/2026-12-19/final/evidence/historical/market_instrumented/latency.csv": "0c02bc5dea468b78d984a48bfd987d5ef69ab2b756c325ce598e811babaa0020",
+    "results/production/2026-12-20/optimization/after/memory/tick_to_fill_ns.bin": "82b21aafab189d3c0616556e5fb124b0dc092fd967ce7ba3ba82ded8266eb12a",
+    "results/production/2026-12-20/optimization/after/strict/latency.csv": "71545d5e137bdd9bb2143fb0a5d9de93b2aea766d6aa19f78ceaa9fd4aea2901",
+    "results/production/2026-12-20/optimization/bounded_groups/b4_0/latency.csv": "8f2ca884896935b81716c31d3f0d11e84085a82bb0d9548a63c57b1802a338bd",
+    "results/production/2026-12-20/optimization/bounded_groups/b4_1/latency.csv": "d780b97c25c9ac73a4d85282bae85641f18d56790d4709b8646a488fa1ff28f1",
+    "results/production/2026-12-20/optimization/loads/async_confirm_0_1/latency.csv": "17a089b25c91d240458ecf58aa64c87af87cee471c60f442a508afc3ff22d56a",
+    "results/production/2026-12-20/optimization/before/strict/latency.csv": "ef015bf9641534629896885325c8cc91a217672b033b031a79ed5e12e50f649d",
+    "results/production/2026-12-20/optimization/before/group/latency.csv": "adc1edb1e299b3a9320cb1b6996eba8049be26b06eb73214dfe519dbc8d0928d",
+    "results/production/2026-12-20/optimization/after/group/latency.csv": "184b65a929341546c4780b198ba8b869bfd28ce3469aec4cb286d104f7bc8b2d",
+    "results/production/2026-12-20/optimization/operating_rates.json": "f4f37e9b5d5ae3f214286be0f65ec7cc45095d68cf10d2ddc40063efd9c90c73",
+    "results/production/2026-12-20/optimization/loads/memory_confirm_0_0/native_execution.json": "f4e53fb3891de1593301919afd0856cefea5b8363a2376d23a4f05f6449c1891",
+    "results/production/2026-12-20/optimization/loads/memory_confirm_0_0/latency.csv": "e1e4fb3909ed9e7aa83cd55694dd8d0d000e9668c82f9123c7b6dcfb140b32ea",
+    "results/production/2026-12-20/optimization/loads/memory_confirm_0_1/native_execution.json": "3f4bf8c8fec6eece35b0a3e1d2d17d232a76f561c71db1cda6599ac9f483dc0f",
+    "results/production/2026-12-20/optimization/loads/memory_confirm_0_1/latency.csv": "3157361cdcaff027147ab3bc35a935eb9668670eb093fa8349067db73e6b7a10",
+    "results/production/2026-12-20/optimization/loads/strict_confirm_2_0/native_execution.json": "c4ec653140b4f0bc481ea1e9adac191423e6ddb287a83ffea8cb54380fd92575",
+    "results/production/2026-12-20/optimization/loads/strict_confirm_2_0/latency.csv": "4280db8261a73cd2a8e505f3ea6e2f8c25bae5b3c83e18e811352b116b9bb4a4",
+    "results/production/2026-12-20/optimization/loads/strict_confirm_2_1/native_execution.json": "f92da41f6aa737a2e3c809d8504f3347e0e2852741506b74ee36ccf3c68f5258",
+    "results/production/2026-12-20/optimization/loads/strict_confirm_2_1/latency.csv": "070659ab7695bc1f5e14e9d01d224bab3f8395d24eb5283758e7cfd3505cce7b",
+    "results/production/2026-12-20/optimization/loads/group_supported_16_0/native_execution.json": "1f3fe1f63d16f397e5de1b462e810ed964b59213b610222ee54189fec0fe0c08",
+    "results/production/2026-12-20/optimization/loads/group_supported_16_0/latency.csv": "506f2654f2ff1401759d4ab1f8d4a97fb488b979132b5e304acd72bc31c2daed",
+    "results/production/2026-12-20/optimization/loads/group_supported_16_1/native_execution.json": "42df476e6cd22774d30fcfa235868ac6f9f4bda7414c7e483ae01298aa9afcbd",
+    "results/production/2026-12-20/optimization/loads/group_supported_16_1/latency.csv": "14e0dacbc3effe8312e7e5578ba6a6512569cca3ae73c36242757592d0b66403",
+    "results/production/2026-12-20/optimization/loads/async_confirm_0_0/native_execution.json": "a930edd0cb5cd241ad6f4cc5699a1075316ff48e272efbc05108cb8e287fcebf",
+    "results/production/2026-12-20/optimization/loads/async_confirm_0_0/latency.csv": "f72adb97478d128d1332bbe318e782ed72897f753dce3974ab95733ce4766639",
+    "results/production/2026-12-20/optimization/loads/async_confirm_0_1/native_execution.json": "3604bda138c1f89fbafbd0edc8dbd4d59d7b6a2bab17d7ba5f9844bf35239077",
+    "results/production/2026-12-19/final/evidence/historical/market_throughput_0/counts.json": "04488396415509ff64aa1db974f6e0f78db7f116fac0bcbd2121dc8c5bd0e402",
+    "results/production/2026-12-19/final/evidence/historical/market_throughput_1/counts.json": "5499e0e707eee4ed53ab6b77c07a0f3f3348c706462e547c63202d7f726d32f6",
+    "results/production/2026-12-19/final/evidence/historical/market_throughput_2/counts.json": "c77cbb35f0d7e558b133fef38d20511e9922762c2a7adb211b3f0f52272acbdb",
+    "results/production/2026-12-20/optimization/final_soak/resources.json": "0a7b2c269fb7b0cf29d5e3bb7aab6ac007e229f175dd26d2199e792b00919567",
+    "results/production/2026-12-19/final/failover_results.json": "00227d01243be58abeb4c8cc8627fe8bd0b5f1a6f32e35752e2e1ac52f5a8427",
+    "results/production/2026-12-20/optimization/final_soak/queue_windows.csv": "2f4375d6b40e8af04330fd36795aa01810b03ab8e1fccc08d045050f291b3b66"
+  },
+  "generator_sha256": "b3db064a8cacf51bd5343c90d5c40494e9b149a6d0b61a6f2a9eded650237b78",
+  "generator": "scripts/release_charts.py; GNUplot SVG; no invented samples"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "raw_quantile_distributions_checked": 12,
+  "documentation_file_links": "PASS",
+  "final_source_manifest": "PASS",
+  "new_rate_trials": 90,
+  "new_rate_events": 23000000,
+  "release_ctests": 26,
+  "final_runner_integration": "PASS"
+}

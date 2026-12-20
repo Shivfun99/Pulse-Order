@@ -1,0 +1,3 @@
+Checks: '-*,bugprone-use-after-move,bugprone-dangling-handle,bugprone-sizeof-expression,performance-move-const-arg'
+WarningsAsErrors: ''
+HeaderFilterRegex: 'include/pulsebook/.*'

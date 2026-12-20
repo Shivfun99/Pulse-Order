@@ -1,0 +1,190 @@
+Timestamp: 2026-12-19T15:30:58.022322+05:30
+9cf7b6068b4b6f71329fa34ed8028e8db193cbd4
+
+ M .gitignore
+ M CMakeLists.txt
+ M README.md
+ M include/pulsebook/risk/risk_guard.hpp
+ M upcoming_version.md
+?? apps/pulsebook_afxdp_probe.cpp
+?? apps/pulsebook_cache_benchmark.cpp
+?? apps/pulsebook_component_benchmark.cpp
+?? apps/pulsebook_dpdk_nic_probe.cpp
+?? apps/pulsebook_historical_benchmark.cpp
+?? apps/pulsebook_itch_packet_check.cpp
+?? apps/pulsebook_itch_sample.cpp
+?? apps/pulsebook_load_benchmark.cpp
+?? apps/pulsebook_loopback_latency.cpp
+?? bpf/
+?? docs/AF_XDP_PROBE.md
+?? docs/BENCHMARK_IMPLEMENTATION_PLAN.md
+?? docs/COMPLETE_BENCHMARKS.md
+?? docs/COMPLETE_BENCHMARK_REPORT.md
+?? docs/HARDWARE_BYPASS.md
+?? include/pulsebook/bench/options.hpp
+?? include/pulsebook/bench/spsc_queue.hpp
+?? include/pulsebook/bench/statistics.hpp
+?? include/pulsebook/dpdk/nic_probe_frame.hpp
+?? include/pulsebook/replay/historical_book.hpp
+?? include/pulsebook/replay/itch_decoder.hpp
+?? include/pulsebook/replay/reference_book.hpp
+?? include/pulsebook/replay/trading_pipeline.hpp
+?? include/pulsebook/sim/price_time_exchange.hpp
+?? include/pulsebook/xdp/
+?? results/2026-12-19/
+?? scripts/afxdp_probe.py
+?? scripts/afxdp_veth_probe.py
+?? scripts/benchmark_all.py
+?? scripts/benchmark_all.sh
+?? scripts/hardware_bypass_probe.py
+?? tests/test_afxdp_filter.cpp
+?? tests/test_afxdp_probe_guard.py
+?? tests/test_afxdp_veth_guard.py
+?? tests/test_benchmark_integration.py
+?? tests/test_benchmark_statistics.cpp
+?? tests/test_hardware_probe_guard.py
+?? tests/test_historical_pipeline.cpp
+?? tests/test_itch_decoder.cpp
+?? tests/test_itch_packet_engine.cpp
+?? tests/test_itch_sample_export.py
+?? tests/test_nic_probe_frame.cpp
+?? tests/test_price_time_exchange.cpp
+?? tests/test_spsc_queue.cpp
+
+Linux shiv-Inspiron-15-3511 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 7445HS w/ Radeon 740M Graphics
+CPU family:                              25
+Model:                                   124
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+Stepping:                                0
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      32%
+CPU max MHz:                             4753.0000
+CPU min MHz:                             412.2500
+BogoMIPS:                                6388.17
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d amd_lbr_pmc_freeze
+Virtualization:                          AMD-V
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                6 MiB (6 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-11
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+CPU CORE NODE
+  0    0    0
+  1    1    0
+  2    2    0
+  3    3    0
+  4    4    0
+  5    5    0
+  6    0    0
+  7    1    0
+  8    2    0
+  9    3    0
+ 10    4    0
+ 11    5    0
+
+c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+/proc/meminfo
+MemTotal:       15087688 kB
+MemFree:          573568 kB
+MemAvailable:    7744340 kB
+Buffers:           91904 kB
+Cached:          6612860 kB
+SwapCached:            0 kB
+Active:          7812688 kB
+Inactive:        3505640 kB
+Active(anon):    4791040 kB
+Inactive(anon):        0 kB
+Active(file):    3021648 kB
+Inactive(file):  3505640 kB
+Unevictable:          32 kB
+Mlocked:              32 kB
+SwapTotal:       4194300 kB
+SwapFree:        4194300 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:              1596 kB
+Writeback:             0 kB
+AnonPages:       4614664 kB
+Mapped:          1354220 kB
+Shmem:            177296 kB
+KReclaimable:     981136 kB
+Slab:            1339272 kB
+SReclaimable:     981136 kB
+SUnreclaim:       358136 kB
+KernelStack:       26720 kB
+PageTables:        91604 kB
+SecPageTables:      4352 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    11738144 kB
+Committed_AS:   32538344 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:      164868 kB
+VmallocChunk:          0 kB
+Percpu:            16848 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:    251904 kB
+FilePmdMapped:         0 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+GPUActive:        575220 kB
+GPUReclaim:       518932 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:     1819556 kB
+DirectMap2M:    14192640 kB
+DirectMap1G:           0 kB
+
+/proc/sys/kernel/perf_event_paranoid
+4
+
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
+powersave
